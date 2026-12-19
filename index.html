@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BoardFlip — ME Board Exam Flashcards</title>
+<title>BoardFlip â€” ME Board Exam Flashcards</title>
 <style>
   /* ==================== DESIGN TOKENS ==================== */
   :root {
@@ -997,11 +997,11 @@
 
     <!-- First-connect decision banner (shown only when connecting an empty Sheet with local cards) -->
     <div id="firstConnectBanner" class="banner-connect hidden" style="margin-top:14px;">
-      <div style="font-weight:700;">Google Sheet is empty — what would you like to do with your local cards?</div>
-      <div class="muted" id="firstConnectText">You have local cards in this browser. Choose whether to upload them or start empty.</div>
+      <div style="font-weight:700;">Google Sheet is empty â€” what would you like to do with your local cards?</div>
+      <div class="muted" id="firstConnectText">You have local cards in this browser. Choose whether to upload them or keep them local.</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-primary btn-sm" id="btnPushLocalOnConnect">Push Local Cards to Google Sheet</button>
-        <button class="btn btn-sm" id="btnStartEmptyOnConnect">Start Empty (Pull Only)</button>
+        <button class="btn btn-sm" id="btnStartEmptyOnConnect">Keep local cards</button>
       </div>
     </div>
 
@@ -1051,7 +1051,7 @@
           </div>
         </div>
         <div class="tree-toolbar">
-          <input type="search" id="treeSearchInput" class="input" placeholder="Search folders or topics…" aria-label="Search folder tree">
+          <input type="search" id="treeSearchInput" class="input" placeholder="Search folders or topicsâ€¦" aria-label="Search folder tree">
         </div>
         <div id="folderTree" class="folder-tree"></div>
         <div id="emptyDecksMsg" class="hidden" style="text-align:center; padding:28px 12px;">
@@ -1129,12 +1129,12 @@
         </div>
 
         <div class="fc-actions-bar">
-          <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">← Prev</button>
+          <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">â† Prev</button>
           <button class="btn btn-amber" id="fcLearningBtn" aria-label="Mark Still Learning">Still Learning</button>
           <button class="btn btn-green" id="fcGotItBtn" aria-label="Mark Got It">Got It</button>
-          <button class="btn fc-nav-next" id="fcNextBtn" aria-label="Next card">Next →</button>
+          <button class="btn fc-nav-next" id="fcNextBtn" aria-label="Next card">Next â†’</button>
         </div>
-        <div class="shortcuts-hint">Shortcuts: <strong>Space</strong> Flip · <strong>1</strong> Still Learning · <strong>2</strong> Got It · <strong>← / →</strong> Navigate</div>
+        <div class="shortcuts-hint">Shortcuts: <strong>Space</strong> Flip Â· <strong>1</strong> Still Learning Â· <strong>2</strong> Got It Â· <strong>â† / â†’</strong> Navigate</div>
       </div>
 
       <!-- CLICK-NEXT MODE -->
@@ -1152,13 +1152,13 @@
           </div>
           <div class="quiz-footer">
             <div style="display:flex; gap:8px;">
-              <button class="btn" id="cnPrevBtn">← Prev</button>
+              <button class="btn" id="cnPrevBtn">â† Prev</button>
               <button class="btn" id="cnSkipBtn">Skip</button>
             </div>
-            <button class="btn btn-primary" id="cnNextBtn" disabled>Next →</button>
+            <button class="btn btn-primary" id="cnNextBtn" disabled>Next â†’</button>
           </div>
         </div>
-        <div class="shortcuts-hint">Shortcuts: <strong>A–D</strong> or <strong>1–4</strong> Answer · <strong>Enter / →</strong> Next · <strong>←</strong> Prev</div>
+        <div class="shortcuts-hint">Shortcuts: <strong>Aâ€“D</strong> or <strong>1â€“4</strong> Answer Â· <strong>Enter / â†’</strong> Next Â· <strong>â†</strong> Prev</div>
       </div>
 
       <!-- SESSION SUMMARY -->
@@ -1195,7 +1195,7 @@
           <label class="field-label" for="importPathInput">Folder Path</label>
           <input type="text" id="importPathInput" class="input" list="existingPathsList" placeholder="e.g. Machine Design > Prime Review > Shafts > Elements01">
           <datalist id="existingPathsList"></datalist>
-          <div class="soft" id="importBreadcrumbPreview" style="margin-top:5px;">Preview: —</div>
+          <div class="soft" id="importBreadcrumbPreview" style="margin-top:5px;">Preview: â€”</div>
           <div class="chip-row" id="recentPathChips"></div>
         </div>
 
@@ -1224,7 +1224,7 @@
 
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-primary" id="importValidBtn" disabled>Import 0 Valid Cards</button>
-            <button class="btn btn-green hidden" id="studyImportedFolderBtn">Study This Folder →</button>
+            <button class="btn btn-green hidden" id="studyImportedFolderBtn">Study This Folder â†’</button>
             <span class="soft" id="parseSummaryText"></span>
           </div>
 
@@ -1235,7 +1235,7 @@
         <div id="importSinglePane" class="hidden">
           <div class="field-group">
             <label class="field-label" for="singleQ">Question</label>
-            <textarea id="singleQ" class="textarea" rows="3" placeholder="Enter the multiple-choice question…"></textarea>
+            <textarea id="singleQ" class="textarea" rows="3" placeholder="Enter the multiple-choice questionâ€¦"></textarea>
           </div>
           <div class="grid-2">
             <div class="field-group"><label class="field-label" for="singleA">Option A</label><input id="singleA" class="input" type="text"></div>
@@ -1282,13 +1282,19 @@
         <div class="field-group">
           <label class="field-label" for="gasUrlInput">Google Apps Script Web App URL</label>
           <div style="display:flex; gap:8px;">
-            <input type="password" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/AKfycbwMtX7JfIOr_q4XnuZDOYu9-MqVCtHuXimcnS-EHn3S8NLiGMT6shhT4WHIT9-1R--u-w/exec" autocomplete="off">
+            <input type="password" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/â€¦/exec" autocomplete="off">
             <button class="btn btn-sm" id="toggleUrlVisBtn" aria-label="Show or hide URL">Show</button>
           </div>
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" id="saveUrlBtn">Save URL</button>
+          <div class="field-group" style="width:100%">
+            <label class="field-label" for="syncPin">BoardFlip sync PIN</label>
+            <input type="password" class="input" id="syncPin" autocomplete="off" placeholder="Enter the PIN from Apps Script">
+            <div class="soft">Enter again after reloading. Only the URL is saved.</div>
+            <div role="status" id="syncDetail" style="overflow-wrap:anywhere"></div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="saveUrlBtn">Save &amp; Connect</button>
           <button class="btn btn-sm" id="testConnBtn">Test Connection</button>
           <button class="btn btn-green btn-sm" id="syncNowBtn">Sync Now</button>
           <button class="btn btn-sm" id="pushAllLocalBtn">Push All Local Cards to Sheet</button>
@@ -1302,11 +1308,10 @@
         <div class="soft" id="lastSyncedText">Last synced: Never</div>
 
         <div class="notice-box">
-          Because Apps Script Web Apps use <em>"Who has access: Anyone"</em> for GitHub Pages sync, saving your URL here keeps it inside this browser's localStorage only—never committed to a public repo.
-        </div>
+          Use only your own Google Apps Script deployment. Clear the URL and save to disconnect.</div>
         <details class="notice-box" style="cursor:pointer;">
           <summary style="font-weight:600; color:var(--text);">Device Check</summary>
-          <p style="margin-top:6px;">Paste this same Web App URL once on each phone or laptop browser you use. Once saved, edits, imports, statuses, and left-off positions sync automatically.</p>
+          <p style="margin-top:6px;">Use the same deployment on each device. Enter your PIN and select Save &amp; Connect before syncing.</p>
         </details>
       </div>
 
@@ -1336,7 +1341,7 @@
           <span class="soft" id="manageCountLabel">0 cards</span>
         </div>
         <div class="grid-2" style="margin-bottom:10px;">
-          <input type="search" id="manageSearchInput" class="input" placeholder="Search question or choice text…">
+          <input type="search" id="manageSearchInput" class="input" placeholder="Search question or choice textâ€¦">
           <div style="display:flex; gap:8px;">
             <select id="manageFolderFilter" class="select" aria-label="Filter by folder"></select>
             <select id="manageStatusFilter" class="select" style="max-width:140px;" aria-label="Filter by status">
@@ -1389,7 +1394,7 @@
     <div class="modal-box">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
         <h3 id="modalTitle" style="font-size:1.08rem; font-weight:800;">Modal</h3>
-        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">âœ•</button>
       </div>
       <div id="modalBody"></div>
       <div class="modal-actions" id="modalActions"></div>
@@ -1430,10 +1435,10 @@ ANS: [A, B, C, or D]
       id: 'sample-md-1',
       path: 'Machine Design > Prime Review > Shafts > Elements01',
       q: 'What is the maximum torsional shear stress in a solid circular shaft of diameter d subjected to torque T?',
-      a: '8T / (π d³)',
-      b: '16T / (π d³)',
-      c: '32T / (π d⁴)',
-      d: '16T / (π d²)',
+      a: '8T / (Ï€ dÂ³)',
+      b: '16T / (Ï€ dÂ³)',
+      c: '32T / (Ï€ dâ´)',
+      d: '16T / (Ï€ dÂ²)',
       ans: 'B',
       status: 'unseen'
     },
@@ -1441,10 +1446,10 @@ ANS: [A, B, C, or D]
       id: 'sample-md-2',
       path: 'Machine Design > Prime Review > Shafts > Elements01',
       q: 'What is the polar moment of inertia J of a solid circular shaft with diameter d?',
-      a: 'π d⁴ / 64',
-      b: 'π d³ / 16',
-      c: 'π d⁴ / 32',
-      d: 'π d² / 4',
+      a: 'Ï€ dâ´ / 64',
+      b: 'Ï€ dÂ³ / 16',
+      c: 'Ï€ dâ´ / 32',
+      d: 'Ï€ dÂ² / 4',
       ans: 'C',
       status: 'unseen'
     },
@@ -1462,7 +1467,7 @@ ANS: [A, B, C, or D]
     {
       id: 'sample-pipe-1',
       path: 'PIPE > Capote & Mandawe > Boilers > Set 01',
-      q: 'What is the definition of a boiler’s factor of evaporation?',
+      q: 'What is the definition of a boilerâ€™s factor of evaporation?',
       a: 'Actual steam generated divided by fuel burned',
       b: 'Heat actually absorbed per kg of steam divided by 2257 kJ/kg (970.3 Btu/lb)',
       c: 'Boiler horsepower multiplied by 34.5',
@@ -1507,10 +1512,10 @@ ANS: [A, B, C, or D]
       id: 'sample-mesl-2',
       path: 'MESL > Thermo & Cycles > Basics > Set 01',
       q: 'Which formula gives the thermal efficiency of a Carnot heat engine operating between absolute temperatures T_H and T_L?',
-      a: '1 − (T_H / T_L)',
-      b: 'T_L / (T_H − T_L)',
-      c: '1 − (T_L / T_H)',
-      d: 'T_H / (T_H − T_L)',
+      a: '1 âˆ’ (T_H / T_L)',
+      b: 'T_L / (T_H âˆ’ T_L)',
+      c: '1 âˆ’ (T_L / T_H)',
+      d: 'T_H / (T_H âˆ’ T_L)',
       ans: 'C',
       status: 'unseen'
     }
@@ -1523,7 +1528,7 @@ ANS: [A, B, C, or D]
 
   function normalizePath(raw) {
     return String(raw || '')
-      .replace(/[›/]+/g, '>')
+      .replace(/[â€º/]+/g, '>')
       .split('>')
       .map(s => s.trim())
       .filter(Boolean)
@@ -1531,7 +1536,7 @@ ANS: [A, B, C, or D]
   }
   function displayPath(path) {
     if (!path || path === ALL_PATH) return 'All Cards';
-    return path.split(' > ').join(' › ');
+    return path.split(' > ').join(' â€º ');
   }
   function isPathUnder(cardPath, prefix) {
     if (!prefix || prefix === ALL_PATH) return true;
@@ -1554,23 +1559,23 @@ ANS: [A, B, C, or D]
       id: String(c.id || uid()),
       path: normalizePath(c.path || 'General'),
       q: String(c.q || c.question || '').trim(),
-      a: String(c.a ?? '').trim(),
-      b: String(c.b ?? '').trim(),
-      c: String(c.c ?? '').trim(),
-      d: String(c.d ?? '').trim(),
+      a: String(c.a ?? c.optA ?? c.options?.[0] ?? '').trim(),
+      b: String(c.b ?? c.optB ?? c.options?.[1] ?? '').trim(),
+      c: String(c.c ?? c.optC ?? c.options?.[2] ?? '').trim(),
+      d: String(c.d ?? c.optD ?? c.options?.[3] ?? '').trim(),
       ans: ['A', 'B', 'C', 'D'].includes(ans) ? ans : 'A',
       status: ['unseen', 'learning', 'mastered'].includes(c.status) ? c.status : 'unseen',
-      updatedAt: c.updatedAt || nowIso()
+      updatedAt: new Date(c.updatedAt || nowIso()).toISOString()
     };
   }
   function sanitizeProgress(p) {
     return {
-      path: p.path === ALL_PATH ? ALL_PATH : normalizePath(p.path),
+      path: (p.topicPath ?? p.path) === ALL_PATH ? ALL_PATH : normalizePath(p.topicPath ?? p.path),
       lastCardId: String(p.lastCardId || ''),
       lastIndex: Math.max(0, Number(p.lastIndex) || 0),
       lastMode: p.lastMode === 'click' ? 'click' : 'flashcard',
       statusFilter: ['all', 'unseen', 'learning', 'mastered'].includes(p.statusFilter) ? p.statusFilter : 'all',
-      updatedAt: p.updatedAt || nowIso()
+      updatedAt: new Date(p.updatedAt || nowIso()).toISOString()
     };
   }
   function emptyOutbox() {
@@ -1634,6 +1639,7 @@ ANS: [A, B, C, or D]
     cards: [],
     progress: {},
     outbox: emptyOutbox(),
+    pin: '',
     gasUrl: localStorage.getItem(LS_GAS_URL) || '',
     lastSync: localStorage.getItem(LS_LAST_SYNC) || '',
     syncState: 'local', // local | synced | pending | syncing | error
@@ -1732,14 +1738,17 @@ ANS: [A, B, C, or D]
     pill.className = 'sync-pill';
     badge.className = 'badge';
 
-    if (!state.gasUrl) {
+    $('syncDetail').textContent = state.syncError || (state.gasUrl && !state.pin ? 'Enter your PIN and select Save & Connect.' : '');
+    if (state.gasUrl && !state.pin) {
+      lbl.textContent = badge.textContent = 'PIN required';
+    } else if (!state.gasUrl) {
       lbl.textContent = 'Local Only';
       badge.textContent = 'Local Only';
     } else if (state.syncInFlight) {
       pill.classList.add('syncing');
       badge.classList.add('badge-primary');
-      lbl.textContent = 'Syncing…';
-      badge.textContent = 'Syncing…';
+      lbl.textContent = 'Syncingâ€¦';
+      badge.textContent = 'Syncingâ€¦';
     } else if (state.syncState === 'error') {
       pill.classList.add('error');
       badge.classList.add('badge-red');
@@ -1754,8 +1763,8 @@ ANS: [A, B, C, or D]
       pill.classList.add('synced');
       badge.classList.add('badge-green');
       const t = fmtTime(state.lastSync);
-      lbl.textContent = state.lastSync ? `Synced · ${t}` : 'Connected';
-      badge.textContent = state.lastSync ? `Synced · ${t}` : 'Connected';
+      lbl.textContent = state.lastSync ? `Synced Â· ${t}` : 'Connected';
+      badge.textContent = state.lastSync ? `Synced Â· ${t}` : 'Connected';
     }
 
     $('syncCardCount').textContent = state.cards.length;
@@ -1802,28 +1811,38 @@ ANS: [A, B, C, or D]
     if (!state.outbox.deleteProgressPaths.includes(path)) state.outbox.deleteProgressPaths.push(path);
   }
 
-  async function gasPost(payload) {
-    const res = await fetch(state.gasUrl, {
-      method: 'POST',
-      redirect: 'follow',
+  async function gasPost(payload, url = state.gasUrl, pin = state.pin) {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))
+      throw new Error('Paste the Google Apps Script web app URL ending in /exec.');
+    if (!pin) throw new Error('Enter the BoardFlip PIN.');
+    const res = await fetch(url, {
+      method: 'POST', redirect: 'follow', credentials: 'omit',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ ...payload, pin })
     });
-    const text = await res.text();
+    if (!res.ok) throw new Error('Apps Script HTTP error ' + res.status);
     let data;
-    try { data = JSON.parse(text); } catch { throw new Error('Invalid JSON response from Apps Script'); }
-    if (!data || !data.ok) throw new Error((data && data.error) || 'Apps Script error');
+    try { data = await res.json(); }
+    catch { throw new Error('Expected JSON. Check your deployment URL and access settings.'); }
+    if (!data?.ok) throw new Error(data?.code === 'AUTH_ERROR' ? 'Invalid BoardFlip PIN. Check APP_PIN in your deployed script.' : data?.error || 'Apps Script error');
+    if (payload.action !== 'ping' && (!Array.isArray(data.cards) || !Array.isArray(data.progress)))
+      throw new Error('Unexpected sync response. Check the Apps Script version.');
     return data;
   }
 
-  async function gasPing(url) {
-    const sep = url.includes('?') ? '&' : '?';
-    const res = await fetch(url + sep + 'action=ping', { redirect: 'follow' });
-    const text = await res.text();
-    let data;
-    try { data = JSON.parse(text); } catch { throw new Error('Invalid response. Check Web App URL ends with /exec.'); }
-    if (!data || !data.ok) throw new Error((data && data.error) || 'Ping failed');
-    return data;
+  function syncPayload(snap) {
+    const cards = new Map(snap.upsertCards.map(c => [c.id, c]));
+    const local = new Map(state.cards.map(c => [c.id,c]));
+    for (const change of snap.cardStatuses) {
+      const card = local.get(change.id);
+      if (card) cards.set(change.id, {...card, ...change});
+    }
+    // The backend supports progress updates but has no delete operation.
+    const resets = snap.deleteProgressPaths.map(path => ({
+      path, lastCardId: '', lastIndex: -1, updatedAt: nowIso()
+    }));
+    return {action:'sync', cards:[...cards.values()], deletedIds:snap.deleteIds,
+            progress:[...snap.progress, ...resets]};
   }
 
   function snapshotOutbox() {
@@ -1862,7 +1881,11 @@ ANS: [A, B, C, or D]
 
     (serverCards || []).forEach(raw => {
       const sc = sanitizeCard(raw);
-      if (pendingDelIds.has(sc.id)) return;
+      if (pendingDelIds.has(sc.id) || state.outbox.upsertCards[sc.id] || state.outbox.cardStatuses[sc.id]) return;
+      if (raw.deleted) {
+        cardMap.delete(sc.id);
+        return;
+      }
       const local = cardMap.get(sc.id);
       if (!local || (sc.updatedAt >= local.updatedAt)) {
         // Keep newer local status if outbox has un-synced status edit
@@ -1880,15 +1903,20 @@ ANS: [A, B, C, or D]
     const pendingDelPaths = new Set(state.outbox.deleteProgressPaths);
     (serverProgress || []).forEach(raw => {
       const sp = sanitizeProgress(raw);
-      if (pendingDelPaths.has(sp.path)) return;
+      if (pendingDelPaths.has(sp.path) || state.outbox.progress[sp.path]) return;
       const local = state.progress[sp.path];
       if (!local || sp.updatedAt >= local.updatedAt) {
-        state.progress[sp.path] = sp;
+        if (raw.lastIndex === -1 && !raw.lastCardId) delete state.progress[sp.path];
+        else state.progress[sp.path] = sp;
       }
     });
   }
 
   async function runFullSync(opts = {}) {
+    if (!state.pin) {
+      if (opts.toastOnDone) showToast('Enter your PIN and select Save & Connect.', 'error');
+      return;
+    }
     if (!state.gasUrl || state.syncInFlight) return;
     if (!navigator.onLine) {
       state.syncState = 'pending';
@@ -1902,28 +1930,17 @@ ANS: [A, B, C, or D]
 
     const snap = snapshotOutbox();
     try {
-      const data = await gasPost({
-        action: 'fullSync',
-        upsertCards: snap.upsertCards,
-        deleteIds: snap.deleteIds,
-        cardStatuses: snap.cardStatuses,
-        progress: snap.progress,
-        deleteProgressPaths: snap.deleteProgressPaths
-      });
-
+      const payload = syncPayload(snap);
+      const data = await gasPost(payload);
+      const returned = new Map(data.cards.map(c => [c.id,c]));
+      if (payload.cards.some(c => !returned.has(c.id) || Number(returned.get(c.id).updatedAt) < Date.parse(c.updatedAt)) ||
+          payload.deletedIds.some(id => returned.has(id) && !returned.get(id).deleted))
+        throw new Error('Sheet did not confirm card changes. Check the deployed script.');
+      data.cards.forEach(sanitizeCard);
+      data.progress.forEach(sanitizeProgress);
       clearAckedOutbox(snap);
-      if (!opts.replaceWithServer) {
-        mergeServerData(data.cards, data.progress);
-      } else {
-        state.cards = (data.cards || []).map(sanitizeCard);
-        state.progress = {};
-        (data.progress || []).forEach(p => {
-          const sp = sanitizeProgress(p);
-          state.progress[sp.path] = sp;
-        });
-      }
-
-      state.lastSync = data.serverTime || nowIso();
+      mergeServerData(data.cards, data.progress);
+      state.lastSync = new Date(data.serverTime || nowIso()).toISOString();
       localStorage.setItem(LS_LAST_SYNC, state.lastSync);
       state.syncState = 'synced';
       state.syncError = '';
@@ -1940,43 +1957,6 @@ ANS: [A, B, C, or D]
     }
   }
 
-  async function handleFirstConnectPull() {
-    if (!state.gasUrl) return;
-    try {
-      const data = await gasPost({
-        action: 'fullSync',
-        upsertCards: [],
-        deleteIds: [],
-        cardStatuses: [],
-        progress: [],
-        deleteProgressPaths: []
-      });
-      const remoteCards = data.cards || [];
-      if (remoteCards.length === 0 && state.cards.length > 0) {
-        $('firstConnectText').textContent = `You have ${state.cards.length} local card(s) in this browser. Push them to your Google Sheet or start empty?`;
-        $('firstConnectBanner').classList.remove('hidden');
-      } else {
-        state.outbox = emptyOutbox();
-        state.cards = remoteCards.map(sanitizeCard);
-        state.progress = {};
-        (data.progress || []).forEach(p => {
-          const sp = sanitizeProgress(p);
-          state.progress[sp.path] = sp;
-        });
-        state.lastSync = data.serverTime || nowIso();
-        localStorage.setItem(LS_LAST_SYNC, state.lastSync);
-        state.syncState = 'synced';
-        saveLocalData();
-        refreshActiveViews();
-        showToast(`Connected! Loaded ${state.cards.length} cards.`, 'success');
-      }
-    } catch (err) {
-      state.syncState = 'error';
-      updateSyncIndicator();
-      showToast('Could not pull from Sheet: ' + err.message, 'error');
-    }
-  }
-
   $('btnPushLocalOnConnect').addEventListener('click', async () => {
     $('firstConnectBanner').classList.add('hidden');
     state.cards.forEach(c => queueUpsertCard(c));
@@ -1986,12 +1966,7 @@ ANS: [A, B, C, or D]
   });
   $('btnStartEmptyOnConnect').addEventListener('click', () => {
     $('firstConnectBanner').classList.add('hidden');
-    state.cards = [];
-    state.progress = {};
-    state.outbox = emptyOutbox();
-    saveLocalData();
-    refreshActiveViews();
-    showToast('Started empty (synced with Sheet)');
+    showToast('Local cards kept on this device.');
   });
 
   window.addEventListener('online', () => {
@@ -2024,7 +1999,7 @@ ANS: [A, B, C, or D]
   });
   $('brandBtn').addEventListener('click', () => switchTab('decks'));
   $('headerSyncPill').addEventListener('click', () => {
-    if (!state.gasUrl) switchTab('manage');
+    if (!state.gasUrl || !state.pin) switchTab('manage');
     else runFullSync({ toastOnDone: true });
   });
 
@@ -2297,7 +2272,7 @@ ANS: [A, B, C, or D]
     }
     $('studyEmptyState').classList.add('hidden');
     $('studyCounter').textContent = `${state.studyIndex + 1} / ${state.studyDeckIds.length}`;
-    $('studySavedHint').textContent = state.gasUrl ? 'Progress auto-syncs online' : 'Progress saved locally';
+    $('studySavedHint').textContent = state.pin ? "Progress auto-syncs online" : 'Progress saved locally';
 
     if (state.studyMode === 'flashcard') {
       $('flashcardView').classList.remove('hidden');
@@ -2374,13 +2349,13 @@ ANS: [A, B, C, or D]
       verdict.classList.remove('hidden', 'correct', 'wrong', 'skipped');
       if (sessionAns.picked === 'SKIP') {
         verdict.classList.add('skipped');
-        $('cnVerdictText').textContent = `Skipped — Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
+        $('cnVerdictText').textContent = `Skipped â€” Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
       } else if (sessionAns.correct) {
         verdict.classList.add('correct');
         $('cnVerdictText').textContent = 'Correct!';
       } else {
         verdict.classList.add('wrong');
-        $('cnVerdictText').textContent = `Incorrect — Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
+        $('cnVerdictText').textContent = `Incorrect â€” Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
       }
       const ovBtn = $('cnOverrideBtn');
       ovBtn.textContent = card.status === 'mastered' ? 'Mark as Still Learning' : 'Mark as Got It';
@@ -2390,12 +2365,12 @@ ANS: [A, B, C, or D]
       };
       $('cnSkipBtn').disabled = true;
       $('cnNextBtn').disabled = false;
-      $('cnNextBtn').textContent = state.studyIndex >= state.studyDeckIds.length - 1 ? 'Finish Session →' : 'Next →';
+      $('cnNextBtn').textContent = state.studyIndex >= state.studyDeckIds.length - 1 ? 'Finish Session â†’' : 'Next â†’';
     } else {
       verdict.classList.add('hidden');
       $('cnSkipBtn').disabled = false;
       $('cnNextBtn').disabled = true;
-      $('cnNextBtn').textContent = 'Next →';
+      $('cnNextBtn').textContent = 'Next â†’';
     }
     $('cnPrevBtn').disabled = state.studyIndex === 0;
   }
@@ -2617,7 +2592,7 @@ ANS: [A, B, C, or D]
   }
   function updateBreadcrumbPreview() {
     const norm = normalizePath($('importPathInput').value);
-    $('importBreadcrumbPreview').textContent = norm ? 'Preview: ' + displayPath(norm) : 'Preview: —';
+    $('importBreadcrumbPreview').textContent = norm ? 'Preview: ' + displayPath(norm) : 'Preview: â€”';
   }
   $('importPathInput').addEventListener('input', () => {
     updateBreadcrumbPreview();
@@ -2676,7 +2651,7 @@ ANS: [A, B, C, or D]
             const q = String(item.q ?? item.question ?? '').trim();
             const ans = ansMatch ? ansMatch[0] : '';
             const valid = !!(q && a && b && c && d && ans);
-            return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing question, options A–D, or valid ANS (A–D)' };
+            return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing question, options Aâ€“D, or valid ANS (Aâ€“D)' };
           });
         }
       } catch { /* fall through to plain text parser */ }
@@ -2746,7 +2721,7 @@ ANS: [A, B, C, or D]
       const d = opts.D.join(' ').trim();
       const missing = [];
       if (!q) missing.push('question');
-      if (!a || !b || !c || !d) missing.push('options A–D');
+      if (!a || !b || !c || !d) missing.push('options Aâ€“D');
       if (!['A', 'B', 'C', 'D'].includes(ans)) missing.push('valid ANS');
       const valid = missing.length === 0;
       return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing ' + missing.join(', ') };
@@ -2777,7 +2752,7 @@ ANS: [A, B, C, or D]
     $('importValidBtn').disabled = validCount === 0;
     $('importValidBtn').textContent = `Import ${validCount} Valid Card${validCount === 1 ? '' : 's'}`;
     $('parseSummaryText').textContent = parsed.length
-      ? `${validCount} ready · ${flaggedCount} flagged · ${dupeCount} duplicate`
+      ? `${validCount} ready Â· ${flaggedCount} flagged Â· ${dupeCount} duplicate`
       : '';
 
     const list = $('previewList');
@@ -2868,7 +2843,7 @@ ANS: [A, B, C, or D]
     const c = $('singleC').value.trim();
     const d = $('singleD').value.trim();
     if (!q || !a || !b || !c || !d) {
-      showToast('Please fill the question and all options A–D', 'error');
+      showToast('Please fill the question and all options Aâ€“D', 'error');
       return;
     }
     const card = sanitizeCard({
@@ -3055,9 +3030,6 @@ ANS: [A, B, C, or D]
     renderManage();
 
     if (state.gasUrl && navigator.onLine) {
-      try {
-        await gasPost({ action: 'renamePath', oldPrefix, newPrefix });
-      } catch { /* fullSync below reconciles safely */ }
       runFullSync({ toastOnDone: false });
     }
     showToast(`Renamed ${count} card(s)`, 'success');
@@ -3097,31 +3069,51 @@ ANS: [A, B, C, or D]
     $('toggleUrlVisBtn').textContent = isPass ? 'Hide' : 'Show';
   });
 
-  $('saveUrlBtn').addEventListener('click', async () => {
+  async function connect(testOnly) {
+    if (state.syncInFlight) return showToast('Wait for the current sync to finish.');
     const url = $('gasUrlInput').value.trim();
-    const isNew = url && url !== state.gasUrl;
-    state.gasUrl = url;
-    if (url) localStorage.setItem(LS_GAS_URL, url);
-    else localStorage.removeItem(LS_GAS_URL);
+    const pin = $('syncPin').value.trim();
+    if (!url && !testOnly) {
+      state.gasUrl = state.pin = state.syncError = $('syncPin').value = '';
+      localStorage.removeItem(LS_GAS_URL);
+      updateSyncIndicator();
+      return showToast('Disconnected');
+    }
+    state.syncInFlight = true;
+    state.syncError = '';
     updateSyncIndicator();
-    if (!url) {
-      showToast('Disconnected — Local Only mode');
-      return;
-    }
-    showToast('URL saved', 'success');
-    if (isNew) await handleFirstConnectPull();
-  });
-
-  $('testConnBtn').addEventListener('click', async () => {
-    const url = $('gasUrlInput').value.trim() || state.gasUrl;
-    if (!url) return showToast('Paste your Apps Script URL first', 'error');
     try {
-      const res = await gasPing(url);
-      showToast(`Connected! ${res.cardCount} cards, ${res.progressCount} progress rows`, 'success');
+      if (testOnly) {
+        const data = await gasPost({action:'ping'},url,pin);
+        return showToast('PIN accepted Â· ' + data.cardCount + ' cards');
+      }
+      const data = await gasPost({action:'pull'},url,pin);
+      data.cards.forEach(sanitizeCard);
+      data.progress.forEach(sanitizeProgress);
+      const changed = state.gasUrl !== url;
+      if (changed && state.gasUrl && outboxCount() &&
+          !confirm('Send pending local changes to this different Google Sheet?')) return;
+      localStorage.setItem(LS_GAS_URL,url);
+      state.gasUrl = url;
+      state.pin = pin;
+      $('syncPin').value = '';
+      mergeServerData(data.cards,data.progress);
+      saveLocalData();
+      refreshActiveViews();
+      $('firstConnectBanner').classList.toggle('hidden', !(changed && !data.cards.length && state.cards.length && !outboxCount()));
     } catch (err) {
-      showToast('Ping failed: ' + err.message, 'error');
+      state.syncError = err.message;
+      state.syncState = 'error';
+      showToast(err.message,'error');
+      return;
+    } finally {
+      state.syncInFlight = false;
+      updateSyncIndicator();
     }
-  });
+    await runFullSync({toastOnDone:true});
+  }
+  $('saveUrlBtn').addEventListener('click', () => connect(false));
+  $('testConnBtn').addEventListener('click', () => connect(true));
 
   $('syncNowBtn').addEventListener('click', () => {
     if (!state.gasUrl) return showToast('Save your Apps Script URL first', 'error');
@@ -3133,7 +3125,7 @@ ANS: [A, B, C, or D]
     state.cards.forEach(c => queueUpsertCard(c));
     Object.values(state.progress).forEach(p => queueProgress(p));
     scheduleSync(true);
-    showToast('Pushing all local cards to Sheet…');
+    showToast('Pushing all local cards to Sheetâ€¦');
   });
 
   // Backup & Reset
