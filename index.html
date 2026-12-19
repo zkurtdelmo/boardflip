@@ -1,0 +1,3255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BoardFlip — ME Board Exam Flashcards</title>
+<style>
+  /* ==================== DESIGN TOKENS ==================== */
+  :root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #f0f2f7;
+    --surface-3: #e6eaf2;
+    --border: #dfe4ee;
+    --border-strong: #c6cede;
+    --text: #111827;
+    --text-muted: #5b667a;
+    --text-soft: #7c879b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: rgba(37, 99, 235, 0.10);
+    --green: #059669;
+    --green-bg: rgba(5, 150, 105, 0.11);
+    --green-border: rgba(5, 150, 105, 0.35);
+    --amber: #d97706;
+    --amber-bg: rgba(217, 119, 6, 0.12);
+    --amber-border: rgba(217, 119, 6, 0.38);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.11);
+    --red-border: rgba(220, 38, 38, 0.35);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-xs: 7px;
+    --nav-h: 64px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #131c2e;
+    --surface-2: #19243b;
+    --surface-3: #22304d;
+    --border: #253350;
+    --border-strong: #36496e;
+    --text: #eef2f8;
+    --text-muted: #9aa7bd;
+    --text-soft: #73829c;
+    --primary: #4f86ff;
+    --primary-hover: #3b74f2;
+    --primary-soft: rgba(79, 134, 255, 0.15);
+    --green: #34d399;
+    --green-bg: rgba(52, 211, 153, 0.14);
+    --green-border: rgba(52, 211, 153, 0.38);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251, 191, 36, 0.14);
+    --amber-border: rgba(251, 191, 36, 0.38);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.14);
+    --red-border: rgba(248, 113, 113, 0.38);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* ==================== RESET & BASE ==================== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+  button { cursor: pointer; }
+  h1, h2, h3, h4, p { margin: 0; }
+  a { color: var(--primary); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap;
+  }
+  .hidden { display: none !important; }
+
+  /* ==================== APP SHELL & HEADER ==================== */
+  .app-shell {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px 96px;
+  }
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    background: none;
+    border: none;
+    padding: 4px 2px;
+    color: var(--text);
+  }
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+  }
+  .desktop-nav button {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .15s, color .15s;
+  }
+  .desktop-nav button:hover { color: var(--text); }
+  .desktop-nav button.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    transition: border-color .15s, background .15s;
+  }
+  .sync-pill:hover { border-color: var(--border-strong); }
+  .sync-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--text-soft);
+    flex-shrink: 0;
+  }
+  .sync-pill.synced { color: var(--green); border-color: var(--green-border); background: var(--green-bg); }
+  .sync-pill.synced .sync-dot { background: var(--green); }
+  .sync-pill.pending { color: var(--amber); border-color: var(--amber-border); background: var(--amber-bg); }
+  .sync-pill.pending .sync-dot { background: var(--amber); }
+  .sync-pill.syncing { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
+  .sync-pill.syncing .sync-dot { background: var(--primary); animation: pulse 1s infinite; }
+  .sync-pill.error { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
+  .sync-pill.error .sync-dot { background: var(--red); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* Mobile Bottom Nav */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 45;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  }
+  .mobile-nav button {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .mobile-nav button.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* ==================== SURFACES & BUTTONS ==================== */
+  .tab-panel { padding-top: 18px; }
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-box + .card-box { margin-top: 14px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .section-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+  .muted { color: var(--text-muted); font-size: 0.86rem; }
+  .soft { color: var(--text-soft); font-size: 0.8rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    transition: all .15s;
+    min-height: 40px;
+    white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-strong); }
+  .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; min-height: 32px; border-radius: var(--radius-xs); }
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .btn-green {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green);
+  }
+  .btn-green:hover:not(:disabled) { background: var(--green); color: #fff; }
+  .btn-amber {
+    background: var(--amber-bg);
+    border-color: var(--amber-border);
+    color: var(--amber);
+  }
+  .btn-amber:hover:not(:disabled) { background: var(--amber); color: #fff; }
+  .btn-red {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red);
+  }
+  .btn-red:hover:not(:disabled) { background: var(--red); color: #fff; }
+
+  .input, .select, .textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, background .15s;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--primary);
+    background: var(--surface);
+  }
+  .textarea { resize: vertical; min-height: 92px; line-height: 1.5; }
+  .field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .field-group { margin-bottom: 13px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: rgba(37, 99, 235, 0.25); }
+  .badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+  .badge-red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+  /* ==================== PROGRESS BAR ==================== */
+  .prog-track {
+    width: 100%;
+    height: 7px;
+    background: var(--surface-3);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+  }
+  .prog-mastered { background: var(--green); height: 100%; transition: width .25s ease; }
+  .prog-learning { background: var(--amber); height: 100%; transition: width .25s ease; }
+
+  /* ==================== DECKS TAB ==================== */
+  .resume-card {
+    background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+    border: 1px solid rgba(37, 99, 235, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .resume-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+  .resume-path {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat-tile {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .stat-num { font-size: 1.25rem; font-weight: 800; line-height: 1.15; }
+  .stat-lbl { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+
+  .tree-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tree-toolbar .input { flex: 1; min-width: 180px; }
+
+  .folder-tree { display: flex; flex-direction: column; gap: 6px; }
+  .tree-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    transition: border-color .15s, background .15s;
+  }
+  .tree-row:hover { border-color: var(--primary); background: var(--surface-2); }
+  .tree-chevron {
+    width: 28px; height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform .18s, background .15s;
+  }
+  .tree-chevron:hover { background: var(--surface-3); color: var(--text); }
+  .tree-chevron.open { transform: rotate(90deg); }
+  .tree-chevron.spacer { visibility: hidden; pointer-events: none; }
+  .tree-main {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 2px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .tree-top-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tree-name {
+    font-weight: 700;
+    font-size: 0.93rem;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tree-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tree-children {
+    margin-left: 18px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  /* ==================== STUDY TAB ==================== */
+  .study-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .breadcrumb-btn {
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-align: left;
+    word-break: break-word;
+  }
+  .breadcrumb-btn:hover { text-decoration: underline; }
+  .study-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .segmented {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .segmented button {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    transition: all .15s;
+  }
+  .segmented button.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all .15s;
+  }
+  .pill-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .pill-btn.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* 3D Flashcard */
+  .flip-scene {
+    perspective: 1200px;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .flip-card {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+  }
+  .flip-card.flipped { transform: rotateY(180deg); }
+  .flip-face {
+    position: relative;
+    width: 100%;
+    min-height: 360px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .flip-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background: var(--surface);
+  }
+  .fc-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fc-question {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.48;
+    color: var(--text);
+  }
+  .fc-options-ro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    pointer-events: none;
+    user-select: none;
+  }
+  .ro-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+  .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: var(--surface-3);
+    color: var(--text-muted);
+    font-weight: 800;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .fc-back-answer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 16px 8px;
+  }
+  .ans-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border-radius: 14px;
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    font-size: 1.18rem;
+    font-weight: 800;
+    max-width: 100%;
+    word-break: break-word;
+  }
+  .ans-hero-letter {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+  .fc-actions-bar {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Click-Next Quiz Mode */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.96rem;
+    font-weight: 500;
+    transition: border-color .14s, background .14s, transform .08s;
+    min-height: 52px;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .quiz-opt:active:not(:disabled) { transform: scale(0.992); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt.correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--text);
+  }
+  .quiz-opt.correct .opt-letter { background: var(--green); color: #fff; }
+  .quiz-opt.wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: var(--text);
+  }
+  .quiz-opt.wrong .opt-letter { background: var(--red); color: #fff; }
+  .quiz-opt.dim { opacity: 0.55; }
+  .quiz-opt-text { flex: 1; }
+  .quiz-opt-icon { flex-shrink: 0; display: inline-flex; }
+
+  .verdict-banner {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .verdict-banner.correct { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
+  .verdict-banner.wrong { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red); }
+  .verdict-banner.skipped { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+
+  .quiz-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .shortcuts-hint {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--text-soft);
+    margin-top: 12px;
+  }
+
+  /* Summary Card */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  /* ==================== IMPORT TAB ==================== */
+  .prompt-box {
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+
+  .preview-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .preview-item {
+    border: 1px solid var(--green-border);
+    background: var(--green-bg);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .preview-item.flagged {
+    border-color: var(--amber-border);
+    background: var(--amber-bg);
+  }
+  .preview-q { font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
+  .preview-opts { font-size: 0.83rem; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
+
+  .ans-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .ans-selector button {
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .ans-selector button.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  /* ==================== MANAGE & SYNC TAB ==================== */
+  .sync-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .notice-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+  .banner-connect {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .manage-card-row {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    padding: 11px 13px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .status-dot {
+    width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+    background: var(--text-soft);
+  }
+  .status-dot.mastered { background: var(--green); }
+  .status-dot.learning { background: var(--amber); }
+
+  /* ==================== MODAL & TOAST ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(10, 15, 28, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .toast-wrap {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+    width: min(92vw, 420px);
+  }
+  .toast {
+    background: var(--text);
+    color: var(--surface);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    animation: toastIn .18s ease;
+  }
+  .toast.error { background: var(--red); color: #fff; }
+  .toast.success { background: var(--green); color: #fff; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 680px) {
+    .desktop-nav { display: none; }
+    .mobile-nav { display: flex; }
+    .stats-grid, .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .grid-2, .preview-opts { grid-template-columns: 1fr; }
+    .sync-stats { grid-template-columns: 1fr 1fr 1fr; }
+    .fc-actions-bar { grid-template-columns: 1fr 1fr; }
+    .fc-actions-bar .fc-nav-prev { order: 3; }
+    .fc-actions-bar .fc-nav-next { order: 4; }
+    .shortcuts-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button class="brand" id="brandBtn" aria-label="Go to Decks">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="14" height="14" rx="2.5"></rect>
+            <path d="M7 20h11a2 2 0 0 0 2-2V8"></path>
+          </svg>
+        </span>
+        <span>BoardFlip</span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button data-tab="decks" class="active">Decks</button>
+        <button data-tab="study">Study</button>
+        <button data-tab="import">Import</button>
+        <button data-tab="manage">Manage &amp; Sync</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="sync-pill" id="headerSyncPill" aria-label="Cloud sync status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="headerSyncLabel">Local Only</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+
+    <!-- First-connect decision banner (shown only when connecting an empty Sheet with local cards) -->
+    <div id="firstConnectBanner" class="banner-connect hidden" style="margin-top:14px;">
+      <div style="font-weight:700;">Google Sheet is empty — what would you like to do with your local cards?</div>
+      <div class="muted" id="firstConnectText">You have local cards in this browser. Choose whether to upload them or start empty.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="btnPushLocalOnConnect">Push Local Cards to Google Sheet</button>
+        <button class="btn btn-sm" id="btnStartEmptyOnConnect">Start Empty (Pull Only)</button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: DECKS ==================== -->
+    <section id="tab-decks" class="tab-panel" aria-label="Decks and Folders">
+      <!-- Pick Up Where You Left Off -->
+      <div id="resumeCard" class="card-box resume-card hidden">
+        <div class="resume-meta">
+          <div class="soft" style="font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Pick Up Where You Left Off</div>
+          <div class="resume-path" id="resumePathText"></div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-primary" id="resumePosBadge">Card 1 of 1</span>
+            <span class="badge" id="resumeModeBadge">Flashcard</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="resumeBtn">Resume</button>
+      </div>
+
+      <!-- Overall Stats -->
+      <div class="card-box">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Board Exam Progress</h2>
+            <p class="soft">Nested folders sync with Google Sheets automatically when connected.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="studyAllBtn">Study All Cards</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-tile"><div class="stat-num" id="statTotal">0</div><div class="stat-lbl">Total</div></div>
+          <div class="stat-tile"><div class="stat-num" style="color:var(--green);" id="statMastered">0</div><div class="stat-lbl">Got It</div></div>
+          <div class="stat-tile"><div class="stat-num" style="color:var(--amber);" id="statLearning">0</div><div class="stat-lbl">Learning</div></div>
+          <div class="stat-tile"><div class="stat-num" style="color:var(--text-muted);" id="statUnseen">0</div><div class="stat-lbl">Unseen</div></div>
+        </div>
+        <div class="prog-track" aria-label="Overall mastery progress">
+          <div class="prog-mastered" id="overallProgMastered" style="width:0%"></div>
+          <div class="prog-learning" id="overallProgLearning" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Folder Tree -->
+      <div class="card-box">
+        <div class="section-head">
+          <h2 class="section-title">Folders &amp; Subtopics</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" id="expandAllBtn">Expand All</button>
+            <button class="btn btn-sm" id="collapseAllBtn">Collapse All</button>
+          </div>
+        </div>
+        <div class="tree-toolbar">
+          <input type="search" id="treeSearchInput" class="input" placeholder="Search folders or topics…" aria-label="Search folder tree">
+        </div>
+        <div id="folderTree" class="folder-tree"></div>
+        <div id="emptyDecksMsg" class="hidden" style="text-align:center; padding:28px 12px;">
+          <p class="muted" style="margin-bottom:10px;">No flashcards yet.</p>
+          <button class="btn btn-primary btn-sm" id="emptyGoImportBtn">Import Your First Questions</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STUDY ==================== -->
+    <section id="tab-study" class="tab-panel hidden" aria-label="Study Session">
+      <div class="study-topbar">
+        <button class="breadcrumb-btn" id="studyBackBtn" aria-label="Back to Decks">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span id="studyBreadcrumb">All Cards</span>
+        </button>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span class="badge" id="studyCounter">0 / 0</span>
+          <button class="btn btn-sm" id="shuffleBtn" aria-label="Toggle shuffle">Shuffle</button>
+          <button class="btn btn-sm" id="restartTopicBtn" aria-label="Restart topic">Restart</button>
+        </div>
+      </div>
+
+      <div class="study-controls-row">
+        <div class="segmented" role="tablist" aria-label="Study mode">
+          <button id="modeFlashcardBtn" role="tab" aria-selected="true" class="active">Flashcard</button>
+          <button id="modeClickBtn" role="tab" aria-selected="false">Click-Next</button>
+        </div>
+        <div class="soft" id="studySavedHint"></div>
+      </div>
+
+      <div class="filter-pills" id="studyFilterPills" role="group" aria-label="Filter cards by status">
+        <button class="pill-btn active" data-filter="all">All (<span id="fCountAll">0</span>)</button>
+        <button class="pill-btn" data-filter="learning">Still Learning (<span id="fCountLearning">0</span>)</button>
+        <button class="pill-btn" data-filter="unseen">Unseen (<span id="fCountUnseen">0</span>)</button>
+        <button class="pill-btn" data-filter="mastered">Got It (<span id="fCountMastered">0</span>)</button>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="studyEmptyState" class="card-box hidden" style="text-align:center; padding:36px 18px;">
+        <p style="font-weight:700; margin-bottom:6px;">No cards match this filter.</p>
+        <p class="muted" style="margin-bottom:14px;">Switch back to "All" or pick another folder in Decks.</p>
+        <button class="btn btn-primary btn-sm" id="studyResetFilterBtn">Show All Cards</button>
+      </div>
+
+      <!-- FLASHCARD MODE -->
+      <div id="flashcardView">
+        <div class="flip-scene">
+          <div class="flip-card" id="flipCardEl" role="button" tabindex="0" aria-label="Flashcard. Press Space or click to flip.">
+            <!-- Front Face -->
+            <div class="flip-face">
+              <div class="fc-meta">
+                <span class="badge badge-primary" id="fcFrontPath"></span>
+                <span class="badge" id="fcFrontStatus">Unseen</span>
+              </div>
+              <div class="fc-question" id="fcFrontQ"></div>
+              <div class="fc-options-ro" id="fcFrontOpts"></div>
+              <div class="soft" style="text-align:center;">Tap anywhere on card to flip and reveal answer</div>
+            </div>
+            <!-- Back Face -->
+            <div class="flip-face flip-back">
+              <div class="fc-meta">
+                <span class="badge badge-green">Correct Answer</span>
+                <span class="badge" id="fcBackNum"></span>
+              </div>
+              <div class="fc-back-answer">
+                <div class="ans-hero">
+                  <span class="ans-hero-letter" id="fcBackLetter">A</span>
+                  <span id="fcBackText"></span>
+                </div>
+              </div>
+              <div class="soft" style="text-align:center;">Tap card to flip back</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-actions-bar">
+          <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">← Prev</button>
+          <button class="btn btn-amber" id="fcLearningBtn" aria-label="Mark Still Learning">Still Learning</button>
+          <button class="btn btn-green" id="fcGotItBtn" aria-label="Mark Got It">Got It</button>
+          <button class="btn fc-nav-next" id="fcNextBtn" aria-label="Next card">Next →</button>
+        </div>
+        <div class="shortcuts-hint">Shortcuts: <strong>Space</strong> Flip · <strong>1</strong> Still Learning · <strong>2</strong> Got It · <strong>← / →</strong> Navigate</div>
+      </div>
+
+      <!-- CLICK-NEXT MODE -->
+      <div id="clickModeView" class="hidden">
+        <div class="quiz-card">
+          <div class="fc-meta">
+            <span class="badge badge-primary" id="cnPath"></span>
+            <span class="badge" id="cnStatus">Unseen</span>
+          </div>
+          <div class="fc-question" id="cnQuestion"></div>
+          <div class="quiz-options" id="cnOptions"></div>
+          <div id="cnVerdict" class="verdict-banner hidden">
+            <span id="cnVerdictText"></span>
+            <button class="btn btn-sm" id="cnOverrideBtn"></button>
+          </div>
+          <div class="quiz-footer">
+            <div style="display:flex; gap:8px;">
+              <button class="btn" id="cnPrevBtn">← Prev</button>
+              <button class="btn" id="cnSkipBtn">Skip</button>
+            </div>
+            <button class="btn btn-primary" id="cnNextBtn" disabled>Next →</button>
+          </div>
+        </div>
+        <div class="shortcuts-hint">Shortcuts: <strong>A–D</strong> or <strong>1–4</strong> Answer · <strong>Enter / →</strong> Next · <strong>←</strong> Prev</div>
+      </div>
+
+      <!-- SESSION SUMMARY -->
+      <div id="sessionSummary" class="card-box hidden" style="text-align:center; padding:28px 20px;">
+        <h2 style="font-size:1.35rem; font-weight:800; margin-bottom:4px;">Session Complete</h2>
+        <p class="muted" id="summarySub"></p>
+        <div class="summary-grid">
+          <div class="stat-tile"><div class="stat-num" style="color:var(--green);" id="sumCorrect">0</div><div class="stat-lbl">Correct</div></div>
+          <div class="stat-tile"><div class="stat-num" style="color:var(--red);" id="sumIncorrect">0</div><div class="stat-lbl">Incorrect</div></div>
+          <div class="stat-tile"><div class="stat-num" style="color:var(--amber);" id="sumSkipped">0</div><div class="stat-lbl">Skipped</div></div>
+          <div class="stat-tile"><div class="stat-num" style="color:var(--primary);" id="sumAccuracy">0%</div><div class="stat-lbl">Accuracy</div></div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-amber" id="sumRetryMissedBtn">Retry Missed</button>
+          <button class="btn btn-primary" id="sumStudyAgainBtn">Study Again</button>
+          <button class="btn" id="sumBackDecksBtn">Back to Decks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: IMPORT ==================== -->
+    <section id="tab-import" class="tab-panel hidden" aria-label="Import and Add Cards">
+      <div class="card-box">
+        <div class="section-head" style="margin-bottom:14px;">
+          <h2 class="section-title">Add Flashcards</h2>
+          <div class="segmented" role="tablist" aria-label="Import mode">
+            <button id="impModePasteBtn" role="tab" aria-selected="true" class="active">Paste AI Format</button>
+            <button id="impModeSingleBtn" role="tab" aria-selected="false">Add Single Card</button>
+          </div>
+        </div>
+
+        <!-- Shared Folder Path Input -->
+        <div class="field-group">
+          <label class="field-label" for="importPathInput">Folder Path</label>
+          <input type="text" id="importPathInput" class="input" list="existingPathsList" placeholder="e.g. Machine Design > Prime Review > Shafts > Elements01">
+          <datalist id="existingPathsList"></datalist>
+          <div class="soft" id="importBreadcrumbPreview" style="margin-top:5px;">Preview: —</div>
+          <div class="chip-row" id="recentPathChips"></div>
+        </div>
+
+        <!-- PASTE AI FORMAT -->
+        <div id="importPastePane">
+          <div class="field-group">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <label class="field-label" style="margin:0;">AI Prompt (Copy to Gemini / ChatGPT)</label>
+              <button class="btn btn-primary btn-sm" id="copyPromptBtn">Copy AI Prompt</button>
+            </div>
+            <div class="prompt-box" id="aiPromptText" aria-readonly="true"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="pasteTextarea">Paste AI Output Here</label>
+            <textarea id="pasteTextarea" class="textarea" rows="8" placeholder="1. Your question here?&#10;A) Option A&#10;B) Option B&#10;C) Option C&#10;D) Option D&#10;ANS: B&#10;---"></textarea>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+            <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.86rem; cursor:pointer;">
+              <input type="checkbox" id="skipDupesCheckbox" checked>
+              Skip duplicates already in this folder
+            </label>
+            <button class="btn btn-sm" id="clearPasteBtn">Clear</button>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="importValidBtn" disabled>Import 0 Valid Cards</button>
+            <button class="btn btn-green hidden" id="studyImportedFolderBtn">Study This Folder →</button>
+            <span class="soft" id="parseSummaryText"></span>
+          </div>
+
+          <div id="previewList" class="preview-list"></div>
+        </div>
+
+        <!-- ADD SINGLE CARD -->
+        <div id="importSinglePane" class="hidden">
+          <div class="field-group">
+            <label class="field-label" for="singleQ">Question</label>
+            <textarea id="singleQ" class="textarea" rows="3" placeholder="Enter the multiple-choice question…"></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field-group"><label class="field-label" for="singleA">Option A</label><input id="singleA" class="input" type="text"></div>
+            <div class="field-group"><label class="field-label" for="singleB">Option B</label><input id="singleB" class="input" type="text"></div>
+            <div class="field-group"><label class="field-label" for="singleC">Option C</label><input id="singleC" class="input" type="text"></div>
+            <div class="field-group"><label class="field-label" for="singleD">Option D</label><input id="singleD" class="input" type="text"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <span class="field-label">Correct Answer</span>
+              <div class="ans-selector" id="singleAnsSelector" role="group" aria-label="Correct answer letter">
+                <button type="button" data-ans="A" class="active">A</button>
+                <button type="button" data-ans="B">B</button>
+                <button type="button" data-ans="C">C</button>
+                <button type="button" data-ans="D">D</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="singleStatus">Initial Status</label>
+              <select id="singleStatus" class="select">
+                <option value="unseen">Unseen</option>
+                <option value="learning">Still Learning</option>
+                <option value="mastered">Got It</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+            <button class="btn btn-primary" id="saveSingleBtn">Save Card</button>
+            <button class="btn" id="saveSingleAnotherBtn">Save &amp; Add Another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANAGE & SYNC ==================== -->
+    <section id="tab-manage" class="tab-panel hidden" aria-label="Manage Cards and Google Sheets Sync">
+      <!-- Google Sheets Cloud Sync -->
+      <div class="card-box">
+        <div class="section-head">
+          <h2 class="section-title">Google Sheets Cloud Sync</h2>
+          <span class="badge" id="syncStatusBadge">Local Only</span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="gasUrlInput">Google Apps Script Web App URL</label>
+          <div style="display:flex; gap:8px;">
+            <input type="password" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+            <button class="btn btn-sm" id="toggleUrlVisBtn" aria-label="Show or hide URL">Show</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="saveUrlBtn">Save URL</button>
+          <button class="btn btn-sm" id="testConnBtn">Test Connection</button>
+          <button class="btn btn-green btn-sm" id="syncNowBtn">Sync Now</button>
+          <button class="btn btn-sm" id="pushAllLocalBtn">Push All Local Cards to Sheet</button>
+        </div>
+
+        <div class="sync-stats">
+          <div class="stat-tile"><div class="stat-num" id="syncCardCount">0</div><div class="stat-lbl">Cards</div></div>
+          <div class="stat-tile"><div class="stat-num" id="syncProgCount">0</div><div class="stat-lbl">Progress Rows</div></div>
+          <div class="stat-tile"><div class="stat-num" id="syncPendingCount">0</div><div class="stat-lbl">Pending Outbox</div></div>
+        </div>
+        <div class="soft" id="lastSyncedText">Last synced: Never</div>
+
+        <div class="notice-box">
+          Because Apps Script Web Apps use <em>"Who has access: Anyone"</em> for GitHub Pages sync, saving your URL here keeps it inside this browser's localStorage only—never committed to a public repo.
+        </div>
+        <details class="notice-box" style="cursor:pointer;">
+          <summary style="font-weight:600; color:var(--text);">Device Check</summary>
+          <p style="margin-top:6px;">Paste this same Web App URL once on each phone or laptop browser you use. Once saved, edits, imports, statuses, and left-off positions sync automatically.</p>
+        </details>
+      </div>
+
+      <!-- Folder & Path Manager -->
+      <div class="card-box">
+        <div class="section-head"><h2 class="section-title">Folder &amp; Path Manager</h2></div>
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="field-label" for="renameOldSelect">Folder Prefix to Rename / Move</label>
+            <select id="renameOldSelect" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="renameNewInput">New Folder Prefix</label>
+            <input type="text" id="renameNewInput" class="input" placeholder="e.g. Machine Design > Prime Review">
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="renameFolderBtn">Rename / Move Folder</button>
+          <button class="btn btn-red btn-sm" id="deleteFolderBtn">Delete Selected Folder Branch</button>
+        </div>
+      </div>
+
+      <!-- Card Manager -->
+      <div class="card-box">
+        <div class="section-head">
+          <h2 class="section-title">Card Manager</h2>
+          <span class="soft" id="manageCountLabel">0 cards</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input type="search" id="manageSearchInput" class="input" placeholder="Search question or choice text…">
+          <div style="display:flex; gap:8px;">
+            <select id="manageFolderFilter" class="select" aria-label="Filter by folder"></select>
+            <select id="manageStatusFilter" class="select" style="max-width:140px;" aria-label="Filter by status">
+              <option value="all">All Status</option>
+              <option value="unseen">Unseen</option>
+              <option value="learning">Learning</option>
+              <option value="mastered">Got It</option>
+            </select>
+          </div>
+        </div>
+        <div id="manageCardList" class="card-list"></div>
+      </div>
+
+      <!-- Backup & Reset -->
+      <div class="card-box">
+        <div class="section-head"><h2 class="section-title">Backup &amp; Reset</h2></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-sm" id="exportJsonBtn">Export JSON</button>
+          <button class="btn btn-sm" id="importJsonTriggerBtn">Import JSON</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" class="hidden">
+          <button class="btn btn-sm" id="loadSamplesBtn">Load 8 Sample Cards</button>
+          <button class="btn btn-red btn-sm" id="resetMasteryBtn">Reset All Mastery Progress</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button data-tab="decks" class="active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Decks
+    </button>
+    <button data-tab="study">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+      Study
+    </button>
+    <button data-tab="import">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      Import
+    </button>
+    <button data-tab="manage">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      Sync
+    </button>
+  </nav>
+
+  <!-- Generic In-Page Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h3 id="modalTitle" style="font-size:1.08rem; font-weight:800;">Modal</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== CONSTANTS & KEYS ==================== */
+  const LS_CARDS = 'boardflip_cards';
+  const LS_PROGRESS = 'boardflip_progress';
+  const LS_OUTBOX = 'boardflip_outbox';
+  const LS_GAS_URL = 'boardflip_gas_url';
+  const LS_THEME = 'boardflip_theme';
+  const LS_EXPANDED = 'boardflip_expanded';
+  const LS_LAST_SYNC = 'boardflip_last_sync';
+  const LS_RECENT_PATHS = 'boardflip_recent_paths';
+  const LS_INIT = 'boardflip_initialized';
+  const ALL_PATH = '__ALL__';
+
+  const AI_PROMPT = `Convert the multiple-choice questions below into plain text using this exact format for every item. Do not include explanations, intros, or closing text.
+
+1. [Question text]
+A) [Option A]
+B) [Option B]
+C) [Option C]
+D) [Option D]
+ANS: [A, B, C, or D]
+---`;
+
+  const SAMPLE_CARDS = [
+    {
+      id: 'sample-md-1',
+      path: 'Machine Design > Prime Review > Shafts > Elements01',
+      q: 'What is the maximum torsional shear stress in a solid circular shaft of diameter d subjected to torque T?',
+      a: '8T / (π d³)',
+      b: '16T / (π d³)',
+      c: '32T / (π d⁴)',
+      d: '16T / (π d²)',
+      ans: 'B',
+      status: 'unseen'
+    },
+    {
+      id: 'sample-md-2',
+      path: 'Machine Design > Prime Review > Shafts > Elements01',
+      q: 'What is the polar moment of inertia J of a solid circular shaft with diameter d?',
+      a: 'π d⁴ / 64',
+      b: 'π d³ / 16',
+      c: 'π d⁴ / 32',
+      d: 'π d² / 4',
+      ans: 'C',
+      status: 'unseen'
+    },
+    {
+      id: 'sample-md-3',
+      path: 'Machine Design > Prime Review > Shafts > Elements01',
+      q: 'In designing a square key of width w = d/4 and length L, which two failure modes are checked?',
+      a: 'Bending and buckling',
+      b: 'Shearing and crushing (bearing)',
+      c: 'Torsion and fatigue',
+      d: 'Creep and impact',
+      ans: 'B',
+      status: 'unseen'
+    },
+    {
+      id: 'sample-pipe-1',
+      path: 'PIPE > Capote & Mandawe > Boilers > Set 01',
+      q: 'What is the definition of a boiler’s factor of evaporation?',
+      a: 'Actual steam generated divided by fuel burned',
+      b: 'Heat actually absorbed per kg of steam divided by 2257 kJ/kg (970.3 Btu/lb)',
+      c: 'Boiler horsepower multiplied by 34.5',
+      d: 'Feedwater enthalpy minus steam enthalpy',
+      ans: 'B',
+      status: 'unseen'
+    },
+    {
+      id: 'sample-pipe-2',
+      path: 'PIPE > Capote & Mandawe > Boilers > Set 01',
+      q: 'What is the primary function of an economizer in a steam boiler?',
+      a: 'Convert saturated steam into superheated steam',
+      b: 'Preheat incoming combustion air using flue gas',
+      c: 'Preheat feedwater using waste heat from flue gas',
+      d: 'Remove dissolved oxygen from feedwater',
+      ans: 'C',
+      status: 'unseen'
+    },
+    {
+      id: 'sample-pipe-3',
+      path: 'PIPE > Capote & Mandawe > Boilers > Set 01',
+      q: 'What is the main purpose of a superheater in a steam power plant?',
+      a: 'Raise steam temperature above saturation at constant pressure',
+      b: 'Condense exhaust steam back to saturated liquid',
+      c: 'Reduce boiler drum operating pressure',
+      d: 'Filter fly ash out of the stack gas',
+      ans: 'A',
+      status: 'unseen'
+    },
+    {
+      id: 'sample-mesl-1',
+      path: 'MESL > Thermo & Cycles > Basics > Set 01',
+      q: 'One mechanical horsepower (1 hp) is approximately equivalent to how many Btu/min?',
+      a: '33.4 Btu/min',
+      b: '42.4 Btu/min',
+      c: '55.0 Btu/min',
+      d: '25.4 Btu/min',
+      ans: 'B',
+      status: 'unseen'
+    },
+    {
+      id: 'sample-mesl-2',
+      path: 'MESL > Thermo & Cycles > Basics > Set 01',
+      q: 'Which formula gives the thermal efficiency of a Carnot heat engine operating between absolute temperatures T_H and T_L?',
+      a: '1 − (T_H / T_L)',
+      b: 'T_L / (T_H − T_L)',
+      c: '1 − (T_L / T_H)',
+      d: 'T_H / (T_H − T_L)',
+      ans: 'C',
+      status: 'unseen'
+    }
+  ];
+
+  /* ==================== HELPERS ==================== */
+  const $ = (id) => document.getElementById(id);
+  const nowIso = () => new Date().toISOString();
+  const uid = () => 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+
+  function normalizePath(raw) {
+    return String(raw || '')
+      .replace(/[›/]+/g, '>')
+      .split('>')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .join(' > ');
+  }
+  function displayPath(path) {
+    if (!path || path === ALL_PATH) return 'All Cards';
+    return path.split(' > ').join(' › ');
+  }
+  function isPathUnder(cardPath, prefix) {
+    if (!prefix || prefix === ALL_PATH) return true;
+    return cardPath === prefix || cardPath.startsWith(prefix + ' > ');
+  }
+  function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+  function parseJson(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch { return fallback; }
+  }
+  function sanitizeCard(c) {
+    const ans = String(c.ans || c.answer || 'A').trim().toUpperCase().charAt(0);
+    return {
+      id: String(c.id || uid()),
+      path: normalizePath(c.path || 'General'),
+      q: String(c.q || c.question || '').trim(),
+      a: String(c.a ?? '').trim(),
+      b: String(c.b ?? '').trim(),
+      c: String(c.c ?? '').trim(),
+      d: String(c.d ?? '').trim(),
+      ans: ['A', 'B', 'C', 'D'].includes(ans) ? ans : 'A',
+      status: ['unseen', 'learning', 'mastered'].includes(c.status) ? c.status : 'unseen',
+      updatedAt: c.updatedAt || nowIso()
+    };
+  }
+  function sanitizeProgress(p) {
+    return {
+      path: p.path === ALL_PATH ? ALL_PATH : normalizePath(p.path),
+      lastCardId: String(p.lastCardId || ''),
+      lastIndex: Math.max(0, Number(p.lastIndex) || 0),
+      lastMode: p.lastMode === 'click' ? 'click' : 'flashcard',
+      statusFilter: ['all', 'unseen', 'learning', 'mastered'].includes(p.statusFilter) ? p.statusFilter : 'all',
+      updatedAt: p.updatedAt || nowIso()
+    };
+  }
+  function emptyOutbox() {
+    return { upsertCards: {}, deleteIds: [], cardStatuses: {}, progress: {}, deleteProgressPaths: [] };
+  }
+  function outboxCount() {
+    return (
+      Object.keys(state.outbox.upsertCards).length +
+      state.outbox.deleteIds.length +
+      Object.keys(state.outbox.cardStatuses).length +
+      Object.keys(state.outbox.progress).length +
+      state.outbox.deleteProgressPaths.length
+    );
+  }
+  function fmtTime(iso) {
+    if (!iso) return 'Never';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return 'Never';
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+  function showToast(msg, type = '') {
+    const wrap = $('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast' + (type ? ' ' + type : '');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => el.remove(), 2600);
+  }
+
+  /* ==================== MODAL ==================== */
+  function openModal(title, bodyHtml, buttons = []) {
+    $('modalTitle').textContent = title;
+    $('modalBody').innerHTML = bodyHtml;
+    const actions = $('modalActions');
+    actions.innerHTML = '';
+    buttons.forEach(b => {
+      const btn = document.createElement('button');
+      btn.className = 'btn ' + (b.className || '');
+      btn.textContent = b.label;
+      btn.onclick = () => {
+        if (b.onClick) b.onClick();
+        if (b.close !== false) closeModal();
+      };
+      actions.appendChild(btn);
+    });
+    $('modalBackdrop').classList.remove('hidden');
+  }
+  function closeModal() {
+    $('modalBackdrop').classList.add('hidden');
+    $('modalBody').innerHTML = '';
+    $('modalActions').innerHTML = '';
+  }
+  $('modalCloseBtn').addEventListener('click', closeModal);
+  $('modalBackdrop').addEventListener('click', e => {
+    if (e.target === $('modalBackdrop')) closeModal();
+  });
+
+  /* ==================== STATE ==================== */
+  const state = {
+    activeTab: 'decks',
+    cards: [],
+    progress: {},
+    outbox: emptyOutbox(),
+    gasUrl: localStorage.getItem(LS_GAS_URL) || '',
+    lastSync: localStorage.getItem(LS_LAST_SYNC) || '',
+    syncState: 'local', // local | synced | pending | syncing | error
+    syncError: '',
+    expandedPaths: new Set(parseJson(LS_EXPANDED, [])),
+    recentPaths: parseJson(LS_RECENT_PATHS, []),
+    // Study state
+    studyPath: ALL_PATH,
+    studyMode: 'flashcard', // flashcard | click
+    studyFilter: 'all',
+    studyShuffled: false,
+    studyDeckIds: [],
+    studyIndex: 0,
+    isFlipped: false,
+    clickSession: {}, // { [cardId]: { picked: 'A'|'SKIP', correct: bool } }
+    summaryOpen: false,
+    // Import state
+    parsedCards: [],
+    lastImportedPath: '',
+    singleAns: 'A',
+    syncTimer: null,
+    syncInFlight: false
+  };
+
+  function loadLocalData() {
+    const initialized = localStorage.getItem(LS_INIT);
+    if (!initialized) {
+      const ts = nowIso();
+      state.cards = SAMPLE_CARDS.map(c => sanitizeCard({ ...c, updatedAt: ts }));
+      state.progress = {};
+      state.outbox = emptyOutbox();
+      // Expand top-level folders by default
+      state.expandedPaths = new Set(['Machine Design', 'PIPE', 'MESL']);
+      saveLocalData();
+      localStorage.setItem(LS_INIT, '1');
+      localStorage.setItem(LS_EXPANDED, JSON.stringify([...state.expandedPaths]));
+    } else {
+      state.cards = parseJson(LS_CARDS, []).map(sanitizeCard);
+      const rawProg = parseJson(LS_PROGRESS, {});
+      state.progress = {};
+      Object.values(rawProg).forEach(p => {
+        const sp = sanitizeProgress(p);
+        state.progress[sp.path] = sp;
+      });
+      const ob = parseJson(LS_OUTBOX, emptyOutbox());
+      state.outbox = {
+        upsertCards: ob.upsertCards || {},
+        deleteIds: Array.isArray(ob.deleteIds) ? ob.deleteIds : [],
+        cardStatuses: ob.cardStatuses || {},
+        progress: ob.progress || {},
+        deleteProgressPaths: Array.isArray(ob.deleteProgressPaths) ? ob.deleteProgressPaths : []
+      };
+    }
+    updateSyncIndicator();
+  }
+
+  function saveLocalData() {
+    localStorage.setItem(LS_CARDS, JSON.stringify(state.cards));
+    localStorage.setItem(LS_PROGRESS, JSON.stringify(state.progress));
+    localStorage.setItem(LS_OUTBOX, JSON.stringify(state.outbox));
+    localStorage.setItem(LS_EXPANDED, JSON.stringify([...state.expandedPaths]));
+    localStorage.setItem(LS_RECENT_PATHS, JSON.stringify(state.recentPaths));
+  }
+
+  function rememberRecentPath(path) {
+    const norm = normalizePath(path);
+    if (!norm) return;
+    state.recentPaths = [norm, ...state.recentPaths.filter(p => p !== norm)].slice(0, 6);
+    localStorage.setItem(LS_RECENT_PATHS, JSON.stringify(state.recentPaths));
+  }
+
+  /* ==================== THEME ==================== */
+  function initTheme() {
+    const saved = localStorage.getItem(LS_THEME);
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (prefersDark ? 'dark' : 'light'));
+  }
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(LS_THEME, theme);
+    $('themeIconSun').classList.toggle('hidden', theme !== 'dark');
+    $('themeIconMoon').classList.toggle('hidden', theme === 'dark');
+  }
+  $('themeToggleBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(cur);
+  });
+
+  /* ==================== SYNC ENGINE ==================== */
+  function updateSyncIndicator() {
+    const pill = $('headerSyncPill');
+    const lbl = $('headerSyncLabel');
+    const badge = $('syncStatusBadge');
+    const count = outboxCount();
+
+    pill.className = 'sync-pill';
+    badge.className = 'badge';
+
+    if (!state.gasUrl) {
+      lbl.textContent = 'Local Only';
+      badge.textContent = 'Local Only';
+    } else if (state.syncInFlight) {
+      pill.classList.add('syncing');
+      badge.classList.add('badge-primary');
+      lbl.textContent = 'Syncing…';
+      badge.textContent = 'Syncing…';
+    } else if (state.syncState === 'error') {
+      pill.classList.add('error');
+      badge.classList.add('badge-red');
+      lbl.textContent = 'Sync Error';
+      badge.textContent = 'Sync Error';
+    } else if (count > 0) {
+      pill.classList.add('pending');
+      badge.classList.add('badge-amber');
+      lbl.textContent = `Pending (${count})`;
+      badge.textContent = `Pending (${count})`;
+    } else {
+      pill.classList.add('synced');
+      badge.classList.add('badge-green');
+      const t = fmtTime(state.lastSync);
+      lbl.textContent = state.lastSync ? `Synced · ${t}` : 'Connected';
+      badge.textContent = state.lastSync ? `Synced · ${t}` : 'Connected';
+    }
+
+    $('syncCardCount').textContent = state.cards.length;
+    $('syncProgCount').textContent = Object.keys(state.progress).length;
+    $('syncPendingCount').textContent = count;
+    $('lastSyncedText').textContent = 'Last synced: ' + (state.lastSync ? new Date(state.lastSync).toLocaleString() : 'Never');
+  }
+
+  function scheduleSync(immediate = false) {
+    saveLocalData();
+    updateSyncIndicator();
+    if (!state.gasUrl) return;
+    if (state.syncTimer) clearTimeout(state.syncTimer);
+    if (immediate) {
+      runFullSync();
+    } else {
+      state.syncTimer = setTimeout(() => runFullSync(), 1500);
+    }
+  }
+
+  function queueUpsertCard(card) {
+    state.outbox.upsertCards[card.id] = { ...card };
+    state.outbox.deleteIds = state.outbox.deleteIds.filter(id => id !== card.id);
+    delete state.outbox.cardStatuses[card.id];
+  }
+  function queueDeleteCard(id) {
+    delete state.outbox.upsertCards[id];
+    delete state.outbox.cardStatuses[id];
+    if (!state.outbox.deleteIds.includes(id)) state.outbox.deleteIds.push(id);
+  }
+  function queueCardStatus(card) {
+    if (state.outbox.upsertCards[card.id]) {
+      state.outbox.upsertCards[card.id] = { ...card };
+    } else {
+      state.outbox.cardStatuses[card.id] = { id: card.id, status: card.status, updatedAt: card.updatedAt };
+    }
+  }
+  function queueProgress(prog) {
+    state.outbox.progress[prog.path] = { ...prog };
+    state.outbox.deleteProgressPaths = state.outbox.deleteProgressPaths.filter(p => p !== prog.path);
+  }
+  function queueDeleteProgress(path) {
+    delete state.outbox.progress[path];
+    if (!state.outbox.deleteProgressPaths.includes(path)) state.outbox.deleteProgressPaths.push(path);
+  }
+
+  async function gasPost(payload) {
+    const res = await fetch(state.gasUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch { throw new Error('Invalid JSON response from Apps Script'); }
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Apps Script error');
+    return data;
+  }
+
+  async function gasPing(url) {
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(url + sep + 'action=ping', { redirect: 'follow' });
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch { throw new Error('Invalid response. Check Web App URL ends with /exec.'); }
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Ping failed');
+    return data;
+  }
+
+  function snapshotOutbox() {
+    return {
+      upsertCards: Object.values(state.outbox.upsertCards).map(c => ({ ...c })),
+      deleteIds: [...state.outbox.deleteIds],
+      cardStatuses: Object.values(state.outbox.cardStatuses).map(s => ({ ...s })),
+      progress: Object.values(state.outbox.progress).map(p => ({ ...p })),
+      deleteProgressPaths: [...state.outbox.deleteProgressPaths]
+    };
+  }
+
+  function clearAckedOutbox(snap) {
+    snap.upsertCards.forEach(sc => {
+      const cur = state.outbox.upsertCards[sc.id];
+      if (cur && cur.updatedAt === sc.updatedAt) delete state.outbox.upsertCards[sc.id];
+    });
+    const delSet = new Set(snap.deleteIds);
+    state.outbox.deleteIds = state.outbox.deleteIds.filter(id => !delSet.has(id));
+    snap.cardStatuses.forEach(ss => {
+      const cur = state.outbox.cardStatuses[ss.id];
+      if (cur && cur.updatedAt === ss.updatedAt) delete state.outbox.cardStatuses[ss.id];
+    });
+    snap.progress.forEach(sp => {
+      const cur = state.outbox.progress[sp.path];
+      if (cur && cur.updatedAt === sp.updatedAt) delete state.outbox.progress[sp.path];
+    });
+    const delProgSet = new Set(snap.deleteProgressPaths);
+    state.outbox.deleteProgressPaths = state.outbox.deleteProgressPaths.filter(p => !delProgSet.has(p));
+  }
+
+  function mergeServerData(serverCards, serverProgress) {
+    // Cards: last-write-wins using updatedAt; skip cards currently pending deletion
+    const pendingDelIds = new Set(state.outbox.deleteIds);
+    const cardMap = new Map(state.cards.map(c => [c.id, c]));
+
+    (serverCards || []).forEach(raw => {
+      const sc = sanitizeCard(raw);
+      if (pendingDelIds.has(sc.id)) return;
+      const local = cardMap.get(sc.id);
+      if (!local || (sc.updatedAt >= local.updatedAt)) {
+        // Keep newer local status if outbox has un-synced status edit
+        const pendingSt = state.outbox.cardStatuses[sc.id];
+        if (pendingSt && pendingSt.updatedAt > sc.updatedAt) {
+          sc.status = pendingSt.status;
+          sc.updatedAt = pendingSt.updatedAt;
+        }
+        cardMap.set(sc.id, sc);
+      }
+    });
+    state.cards = [...cardMap.values()];
+
+    // Progress: last-write-wins
+    const pendingDelPaths = new Set(state.outbox.deleteProgressPaths);
+    (serverProgress || []).forEach(raw => {
+      const sp = sanitizeProgress(raw);
+      if (pendingDelPaths.has(sp.path)) return;
+      const local = state.progress[sp.path];
+      if (!local || sp.updatedAt >= local.updatedAt) {
+        state.progress[sp.path] = sp;
+      }
+    });
+  }
+
+  async function runFullSync(opts = {}) {
+    if (!state.gasUrl || state.syncInFlight) return;
+    if (!navigator.onLine) {
+      state.syncState = 'pending';
+      updateSyncIndicator();
+      return;
+    }
+
+    state.syncInFlight = true;
+    state.syncState = 'syncing';
+    updateSyncIndicator();
+
+    const snap = snapshotOutbox();
+    try {
+      const data = await gasPost({
+        action: 'fullSync',
+        upsertCards: snap.upsertCards,
+        deleteIds: snap.deleteIds,
+        cardStatuses: snap.cardStatuses,
+        progress: snap.progress,
+        deleteProgressPaths: snap.deleteProgressPaths
+      });
+
+      clearAckedOutbox(snap);
+      if (!opts.replaceWithServer) {
+        mergeServerData(data.cards, data.progress);
+      } else {
+        state.cards = (data.cards || []).map(sanitizeCard);
+        state.progress = {};
+        (data.progress || []).forEach(p => {
+          const sp = sanitizeProgress(p);
+          state.progress[sp.path] = sp;
+        });
+      }
+
+      state.lastSync = data.serverTime || nowIso();
+      localStorage.setItem(LS_LAST_SYNC, state.lastSync);
+      state.syncState = 'synced';
+      state.syncError = '';
+      saveLocalData();
+      refreshActiveViews();
+      if (opts.toastOnDone) showToast('Synced with Google Sheets', 'success');
+    } catch (err) {
+      state.syncState = 'error';
+      state.syncError = err.message || 'Sync failed';
+      if (opts.toastOnDone) showToast('Sync error: ' + state.syncError, 'error');
+    } finally {
+      state.syncInFlight = false;
+      updateSyncIndicator();
+    }
+  }
+
+  async function handleFirstConnectPull() {
+    if (!state.gasUrl) return;
+    try {
+      const data = await gasPost({
+        action: 'fullSync',
+        upsertCards: [],
+        deleteIds: [],
+        cardStatuses: [],
+        progress: [],
+        deleteProgressPaths: []
+      });
+      const remoteCards = data.cards || [];
+      if (remoteCards.length === 0 && state.cards.length > 0) {
+        $('firstConnectText').textContent = `You have ${state.cards.length} local card(s) in this browser. Push them to your Google Sheet or start empty?`;
+        $('firstConnectBanner').classList.remove('hidden');
+      } else {
+        state.outbox = emptyOutbox();
+        state.cards = remoteCards.map(sanitizeCard);
+        state.progress = {};
+        (data.progress || []).forEach(p => {
+          const sp = sanitizeProgress(p);
+          state.progress[sp.path] = sp;
+        });
+        state.lastSync = data.serverTime || nowIso();
+        localStorage.setItem(LS_LAST_SYNC, state.lastSync);
+        state.syncState = 'synced';
+        saveLocalData();
+        refreshActiveViews();
+        showToast(`Connected! Loaded ${state.cards.length} cards.`, 'success');
+      }
+    } catch (err) {
+      state.syncState = 'error';
+      updateSyncIndicator();
+      showToast('Could not pull from Sheet: ' + err.message, 'error');
+    }
+  }
+
+  $('btnPushLocalOnConnect').addEventListener('click', async () => {
+    $('firstConnectBanner').classList.add('hidden');
+    state.cards.forEach(c => queueUpsertCard(c));
+    Object.values(state.progress).forEach(p => queueProgress(p));
+    saveLocalData();
+    await runFullSync({ toastOnDone: true });
+  });
+  $('btnStartEmptyOnConnect').addEventListener('click', () => {
+    $('firstConnectBanner').classList.add('hidden');
+    state.cards = [];
+    state.progress = {};
+    state.outbox = emptyOutbox();
+    saveLocalData();
+    refreshActiveViews();
+    showToast('Started empty (synced with Sheet)');
+  });
+
+  window.addEventListener('online', () => {
+    if (state.gasUrl && outboxCount() > 0) runFullSync();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && state.gasUrl && outboxCount() > 0) {
+      runFullSync();
+    }
+  });
+
+  /* ==================== TAB SWITCHING ==================== */
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    $('tab-' + tab).classList.remove('hidden');
+    document.querySelectorAll('[data-tab]').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === tab);
+    });
+    refreshActiveViews();
+  }
+  function refreshActiveViews() {
+    if (state.activeTab === 'decks') renderDecks();
+    if (state.activeTab === 'study') renderStudy();
+    if (state.activeTab === 'import') renderImportMeta();
+    if (state.activeTab === 'manage') renderManage();
+  }
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  $('brandBtn').addEventListener('click', () => switchTab('decks'));
+  $('headerSyncPill').addEventListener('click', () => {
+    if (!state.gasUrl) switchTab('manage');
+    else runFullSync({ toastOnDone: true });
+  });
+
+  /* ==================== DECKS & FOLDER TREE ==================== */
+  function getAllUniquePaths() {
+    const set = new Set();
+    state.cards.forEach(c => {
+      const parts = c.path.split(' > ');
+      let acc = '';
+      parts.forEach(p => {
+        acc = acc ? acc + ' > ' + p : p;
+        set.add(acc);
+      });
+    });
+    return [...set].sort((a, b) => a.localeCompare(b));
+  }
+
+  function buildFolderTree(cards) {
+    const root = { children: new Map(), cards: [] };
+    cards.forEach(c => {
+      const parts = c.path.split(' > ');
+      let node = root;
+      let acc = '';
+      parts.forEach(seg => {
+        acc = acc ? acc + ' > ' + seg : seg;
+        if (!node.children.has(seg)) {
+          node.children.set(seg, { name: seg, fullPath: acc, children: new Map(), cards: [] });
+        }
+        node = node.children.get(seg);
+        node.cards.push(c);
+      });
+    });
+    return root;
+  }
+
+  function renderDecks() {
+    const total = state.cards.length;
+    const mastered = state.cards.filter(c => c.status === 'mastered').length;
+    const learning = state.cards.filter(c => c.status === 'learning').length;
+    const unseen = total - mastered - learning;
+
+    $('statTotal').textContent = total;
+    $('statMastered').textContent = mastered;
+    $('statLearning').textContent = learning;
+    $('statUnseen').textContent = unseen;
+    $('overallProgMastered').style.width = total ? `${(mastered / total) * 100}%` : '0%';
+    $('overallProgLearning').style.width = total ? `${(learning / total) * 100}%` : '0%';
+
+    // Pick Up Where You Left Off
+    const progs = Object.values(state.progress)
+      .filter(p => state.cards.some(c => isPathUnder(c.path, p.path)))
+      .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+
+    if (progs.length > 0) {
+      const latest = progs[0];
+      const scopeCards = state.cards.filter(c => isPathUnder(c.path, latest.path));
+      const pos = Math.min(latest.lastIndex + 1, scopeCards.length || 1);
+      $('resumePathText').textContent = displayPath(latest.path);
+      $('resumePosBadge').textContent = `Card ${pos} of ${scopeCards.length}`;
+      $('resumeModeBadge').textContent = latest.lastMode === 'click' ? 'Click-Next' : 'Flashcard';
+      $('resumeCard').classList.remove('hidden');
+      $('resumeBtn').onclick = () => startStudy(latest.path);
+    } else {
+      $('resumeCard').classList.add('hidden');
+    }
+
+    // Folder Tree
+    const query = ($('treeSearchInput').value || '').trim().toLowerCase();
+    const filteredCards = query
+      ? state.cards.filter(c => c.path.toLowerCase().includes(query))
+      : state.cards;
+
+    const treeEl = $('folderTree');
+    treeEl.innerHTML = '';
+
+    if (state.cards.length === 0) {
+      $('emptyDecksMsg').classList.remove('hidden');
+      return;
+    }
+    $('emptyDecksMsg').classList.add('hidden');
+
+    if (filteredCards.length === 0) {
+      treeEl.innerHTML = `<div class="muted" style="text-align:center; padding:18px;">No folders match "${escapeHtml(query)}".</div>`;
+      return;
+    }
+
+    const root = buildFolderTree(filteredCards);
+    function renderNode(node, container) {
+      const keys = [...node.children.keys()].sort((a, b) => a.localeCompare(b));
+      keys.forEach(k => {
+        const child = node.children.get(k);
+        const hasKids = child.children.size > 0;
+        const isOpen = query ? true : state.expandedPaths.has(child.fullPath);
+        const tot = child.cards.length;
+        const mast = child.cards.filter(c => c.status === 'mastered').length;
+        const learn = child.cards.filter(c => c.status === 'learning').length;
+        const prog = state.progress[child.fullPath];
+        const leftOffHtml = prog
+          ? `<span class="badge badge-primary">Left off: ${Math.min(prog.lastIndex + 1, tot)}/${tot}</span>`
+          : '';
+
+        const row = document.createElement('div');
+        row.className = 'tree-row';
+        row.innerHTML = `
+          <button class="tree-chevron ${hasKids ? (isOpen ? 'open' : '') : 'spacer'}" aria-label="Toggle folder ${escapeHtml(child.name)}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="tree-main" aria-label="Study ${escapeHtml(child.fullPath)}">
+            <div class="tree-top-line">
+              <span class="tree-name">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary); flex-shrink:0;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                ${escapeHtml(child.name)}
+              </span>
+              <span class="tree-right">
+                ${leftOffHtml}
+                <span class="badge">${mast}/${tot} mastered</span>
+              </span>
+            </div>
+            <div class="prog-track" style="height:5px;">
+              <div class="prog-mastered" style="width:${tot ? (mast / tot) * 100 : 0}%"></div>
+              <div class="prog-learning" style="width:${tot ? (learn / tot) * 100 : 0}%"></div>
+            </div>
+          </button>`;
+
+        if (hasKids) {
+          row.querySelector('.tree-chevron').addEventListener('click', e => {
+            e.stopPropagation();
+            if (state.expandedPaths.has(child.fullPath)) state.expandedPaths.delete(child.fullPath);
+            else state.expandedPaths.add(child.fullPath);
+            saveLocalData();
+            renderDecks();
+          });
+        }
+        row.querySelector('.tree-main').addEventListener('click', () => startStudy(child.fullPath));
+        container.appendChild(row);
+
+        if (hasKids && isOpen) {
+          const kidsWrap = document.createElement('div');
+          kidsWrap.className = 'tree-children';
+          renderNode(child, kidsWrap);
+          container.appendChild(kidsWrap);
+        }
+      });
+    }
+    renderNode(root, treeEl);
+  }
+
+  $('studyAllBtn').addEventListener('click', () => startStudy(ALL_PATH));
+  $('emptyGoImportBtn').addEventListener('click', () => switchTab('import'));
+  $('treeSearchInput').addEventListener('input', renderDecks);
+  $('expandAllBtn').addEventListener('click', () => {
+    state.expandedPaths = new Set(getAllUniquePaths());
+    saveLocalData();
+    renderDecks();
+  });
+  $('collapseAllBtn').addEventListener('click', () => {
+    state.expandedPaths.clear();
+    saveLocalData();
+    renderDecks();
+  });
+
+  /* ==================== STUDY ENGINE ==================== */
+  function getScopeCards(path) {
+    return state.cards.filter(c => isPathUnder(c.path, path));
+  }
+
+  function buildStudyDeck(preserveCardId = null) {
+    const scope = getScopeCards(state.studyPath);
+    let filtered = scope;
+    if (state.studyFilter !== 'all') filtered = scope.filter(c => c.status === state.studyFilter);
+    let ids = filtered.map(c => c.id);
+    if (state.studyShuffled) {
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+    }
+    state.studyDeckIds = ids;
+    if (preserveCardId) {
+      const idx = ids.indexOf(preserveCardId);
+      state.studyIndex = idx >= 0 ? idx : Math.min(state.studyIndex, Math.max(0, ids.length - 1));
+    } else if (state.studyIndex >= ids.length) {
+      state.studyIndex = Math.max(0, ids.length - 1);
+    }
+  }
+
+  function startStudy(path) {
+    state.studyPath = path || ALL_PATH;
+    const saved = state.progress[state.studyPath];
+    state.studyMode = saved ? saved.lastMode : 'flashcard';
+    state.studyFilter = saved ? saved.statusFilter : 'all';
+    state.studyShuffled = false;
+    state.clickSession = {};
+    state.isFlipped = false;
+    state.summaryOpen = false;
+
+    buildStudyDeck(saved ? saved.lastCardId : null);
+    if (saved && state.studyDeckIds.indexOf(saved.lastCardId) === -1) {
+      state.studyIndex = Math.min(saved.lastIndex || 0, Math.max(0, state.studyDeckIds.length - 1));
+    }
+    switchTab('study');
+  }
+
+  function persistCurrentProgress() {
+    if (state.studyDeckIds.length === 0) return;
+    const cardId = state.studyDeckIds[state.studyIndex] || '';
+    const prog = {
+      path: state.studyPath,
+      lastCardId: cardId,
+      lastIndex: state.studyIndex,
+      lastMode: state.studyMode,
+      statusFilter: state.studyFilter,
+      updatedAt: nowIso()
+    };
+    state.progress[state.studyPath] = prog;
+    queueProgress(prog);
+    scheduleSync(false);
+  }
+
+  function getCurrentCard() {
+    const id = state.studyDeckIds[state.studyIndex];
+    return state.cards.find(c => c.id === id) || null;
+  }
+
+  function renderStudy() {
+    $('studyBreadcrumb').textContent = displayPath(state.studyPath);
+    const scope = getScopeCards(state.studyPath);
+    const counts = {
+      all: scope.length,
+      learning: scope.filter(c => c.status === 'learning').length,
+      unseen: scope.filter(c => c.status === 'unseen').length,
+      mastered: scope.filter(c => c.status === 'mastered').length
+    };
+    $('fCountAll').textContent = counts.all;
+    $('fCountLearning').textContent = counts.learning;
+    $('fCountUnseen').textContent = counts.unseen;
+    $('fCountMastered').textContent = counts.mastered;
+
+    document.querySelectorAll('#studyFilterPills .pill-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === state.studyFilter);
+    });
+    $('modeFlashcardBtn').classList.toggle('active', state.studyMode === 'flashcard');
+    $('modeFlashcardBtn').setAttribute('aria-selected', state.studyMode === 'flashcard');
+    $('modeClickBtn').classList.toggle('active', state.studyMode === 'click');
+    $('modeClickBtn').setAttribute('aria-selected', state.studyMode === 'click');
+    $('shuffleBtn').classList.toggle('btn-primary', state.studyShuffled);
+
+    // Ensure deck reflects current cards
+    if (state.studyDeckIds.length === 0 && scope.length > 0 && state.studyFilter === 'all') {
+      buildStudyDeck();
+    }
+
+    if (state.summaryOpen) {
+      $('studyEmptyState').classList.add('hidden');
+      $('flashcardView').classList.add('hidden');
+      $('clickModeView').classList.add('hidden');
+      $('sessionSummary').classList.remove('hidden');
+      renderSummary();
+      return;
+    }
+    $('sessionSummary').classList.add('hidden');
+
+    const card = getCurrentCard();
+    if (!card) {
+      $('studyCounter').textContent = '0 / 0';
+      $('studyEmptyState').classList.remove('hidden');
+      $('flashcardView').classList.add('hidden');
+      $('clickModeView').classList.add('hidden');
+      return;
+    }
+    $('studyEmptyState').classList.add('hidden');
+    $('studyCounter').textContent = `${state.studyIndex + 1} / ${state.studyDeckIds.length}`;
+    $('studySavedHint').textContent = state.gasUrl ? 'Progress auto-syncs online' : 'Progress saved locally';
+
+    if (state.studyMode === 'flashcard') {
+      $('flashcardView').classList.remove('hidden');
+      $('clickModeView').classList.add('hidden');
+      renderFlashcard(card);
+    } else {
+      $('flashcardView').classList.add('hidden');
+      $('clickModeView').classList.remove('hidden');
+      renderClickCard(card);
+    }
+  }
+
+  function statusBadge(el, status) {
+    el.className = 'badge';
+    if (status === 'mastered') { el.textContent = 'Got It'; el.classList.add('badge-green'); }
+    else if (status === 'learning') { el.textContent = 'Still Learning'; el.classList.add('badge-amber'); }
+    else { el.textContent = 'Unseen'; }
+  }
+
+  function renderFlashcard(card) {
+    $('fcFrontPath').textContent = displayPath(card.path);
+    statusBadge($('fcFrontStatus'), card.status);
+    $('fcFrontQ').textContent = card.q;
+    $('fcFrontOpts').innerHTML = ['A', 'B', 'C', 'D'].map(L => `
+      <div class="ro-opt">
+        <span class="opt-letter">${L}</span>
+        <span>${escapeHtml(card[L.toLowerCase()])}</span>
+      </div>`).join('');
+
+    $('fcBackNum').textContent = `Card ${state.studyIndex + 1}`;
+    $('fcBackLetter').textContent = card.ans;
+    $('fcBackText').textContent = card[card.ans.toLowerCase()] || '';
+    $('flipCardEl').classList.toggle('flipped', state.isFlipped);
+    $('fcPrevBtn').disabled = state.studyIndex === 0;
+  }
+
+  function renderClickCard(card) {
+    $('cnPath').textContent = displayPath(card.path);
+    statusBadge($('cnStatus'), card.status);
+    $('cnQuestion').textContent = card.q;
+
+    const sessionAns = state.clickSession[card.id];
+    const optsWrap = $('cnOptions');
+    optsWrap.innerHTML = '';
+
+    ['A', 'B', 'C', 'D'].forEach(L => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.disabled = !!sessionAns;
+      let iconHtml = '';
+
+      if (sessionAns) {
+        if (L === card.ans) {
+          btn.classList.add('correct');
+          iconHtml = `<span class="quiz-opt-icon" style="color:var(--green);" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`;
+        } else if (sessionAns.picked === L) {
+          btn.classList.add('wrong');
+          iconHtml = `<span class="quiz-opt-icon" style="color:var(--red);" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>`;
+        } else {
+          btn.classList.add('dim');
+        }
+      }
+
+      btn.innerHTML = `
+        <span class="opt-letter">${L}</span>
+        <span class="quiz-opt-text">${escapeHtml(card[L.toLowerCase()])}</span>
+        ${iconHtml}`;
+      btn.addEventListener('click', () => handleQuizAnswer(card, L));
+      optsWrap.appendChild(btn);
+    });
+
+    const verdict = $('cnVerdict');
+    if (sessionAns) {
+      verdict.classList.remove('hidden', 'correct', 'wrong', 'skipped');
+      if (sessionAns.picked === 'SKIP') {
+        verdict.classList.add('skipped');
+        $('cnVerdictText').textContent = `Skipped — Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
+      } else if (sessionAns.correct) {
+        verdict.classList.add('correct');
+        $('cnVerdictText').textContent = 'Correct!';
+      } else {
+        verdict.classList.add('wrong');
+        $('cnVerdictText').textContent = `Incorrect — Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
+      }
+      const ovBtn = $('cnOverrideBtn');
+      ovBtn.textContent = card.status === 'mastered' ? 'Mark as Still Learning' : 'Mark as Got It';
+      ovBtn.onclick = () => {
+        setCardStatus(card, card.status === 'mastered' ? 'learning' : 'mastered');
+        renderStudy();
+      };
+      $('cnSkipBtn').disabled = true;
+      $('cnNextBtn').disabled = false;
+      $('cnNextBtn').textContent = state.studyIndex >= state.studyDeckIds.length - 1 ? 'Finish Session →' : 'Next →';
+    } else {
+      verdict.classList.add('hidden');
+      $('cnSkipBtn').disabled = false;
+      $('cnNextBtn').disabled = true;
+      $('cnNextBtn').textContent = 'Next →';
+    }
+    $('cnPrevBtn').disabled = state.studyIndex === 0;
+  }
+
+  function setCardStatus(card, status) {
+    card.status = status;
+    card.updatedAt = nowIso();
+    queueCardStatus(card);
+    scheduleSync(false);
+  }
+
+  function handleQuizAnswer(card, letter) {
+    if (state.clickSession[card.id]) return;
+    const isCorrect = letter === card.ans;
+    state.clickSession[card.id] = { picked: letter, correct: isCorrect };
+    setCardStatus(card, isCorrect ? 'mastered' : 'learning');
+    persistCurrentProgress();
+    renderStudy();
+  }
+
+  function renderSummary() {
+    let correct = 0, incorrect = 0, skipped = 0;
+    state.studyDeckIds.forEach(id => {
+      const r = state.clickSession[id];
+      if (!r || r.picked === 'SKIP') skipped++;
+      else if (r.correct) correct++;
+      else incorrect++;
+    });
+    const answered = correct + incorrect;
+    const acc = answered ? Math.round((correct / answered) * 100) : 0;
+    $('summarySub').textContent = displayPath(state.studyPath);
+    $('sumCorrect').textContent = correct;
+    $('sumIncorrect').textContent = incorrect;
+    $('sumSkipped').textContent = skipped;
+    $('sumAccuracy').textContent = acc + '%';
+    $('sumRetryMissedBtn').classList.toggle('hidden', incorrect + skipped === 0);
+  }
+
+  function goNextCard() {
+    if (state.studyIndex < state.studyDeckIds.length - 1) {
+      state.studyIndex++;
+      state.isFlipped = false;
+      persistCurrentProgress();
+      renderStudy();
+    } else {
+      state.summaryOpen = true;
+      renderStudy();
+    }
+  }
+  function goPrevCard() {
+    if (state.studyIndex > 0) {
+      state.studyIndex--;
+      state.isFlipped = false;
+      persistCurrentProgress();
+      renderStudy();
+    }
+  }
+
+  $('studyBackBtn').addEventListener('click', () => switchTab('decks'));
+  $('modeFlashcardBtn').addEventListener('click', () => {
+    state.studyMode = 'flashcard';
+    state.isFlipped = false;
+    persistCurrentProgress();
+    renderStudy();
+  });
+  $('modeClickBtn').addEventListener('click', () => {
+    state.studyMode = 'click';
+    state.summaryOpen = false;
+    persistCurrentProgress();
+    renderStudy();
+  });
+  $('shuffleBtn').addEventListener('click', () => {
+    state.studyShuffled = !state.studyShuffled;
+    const cur = getCurrentCard();
+    buildStudyDeck(cur ? cur.id : null);
+    renderStudy();
+    showToast(state.studyShuffled ? 'Cards shuffled' : 'Shuffle off');
+  });
+  $('restartTopicBtn').addEventListener('click', () => {
+    state.studyIndex = 0;
+    state.isFlipped = false;
+    state.clickSession = {};
+    state.summaryOpen = false;
+    persistCurrentProgress();
+    renderStudy();
+    showToast('Restarted from Card 1');
+  });
+  document.querySelectorAll('#studyFilterPills .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.studyFilter = btn.dataset.filter;
+      state.studyIndex = 0;
+      state.isFlipped = false;
+      state.summaryOpen = false;
+      buildStudyDeck();
+      persistCurrentProgress();
+      renderStudy();
+    });
+  });
+  $('studyResetFilterBtn').addEventListener('click', () => {
+    state.studyFilter = 'all';
+    state.studyIndex = 0;
+    buildStudyDeck();
+    persistCurrentProgress();
+    renderStudy();
+  });
+
+  // Flashcard controls
+  $('flipCardEl').addEventListener('click', () => {
+    state.isFlipped = !state.isFlipped;
+    $('flipCardEl').classList.toggle('flipped', state.isFlipped);
+  });
+  $('fcPrevBtn').addEventListener('click', goPrevCard);
+  $('fcNextBtn').addEventListener('click', goNextCard);
+  $('fcLearningBtn').addEventListener('click', () => {
+    const c = getCurrentCard();
+    if (!c) return;
+    setCardStatus(c, 'learning');
+    goNextCard();
+  });
+  $('fcGotItBtn').addEventListener('click', () => {
+    const c = getCurrentCard();
+    if (!c) return;
+    setCardStatus(c, 'mastered');
+    goNextCard();
+  });
+
+  // Click-Next controls
+  $('cnPrevBtn').addEventListener('click', goPrevCard);
+  $('cnNextBtn').addEventListener('click', goNextCard);
+  $('cnSkipBtn').addEventListener('click', () => {
+    const c = getCurrentCard();
+    if (!c || state.clickSession[c.id]) return;
+    state.clickSession[c.id] = { picked: 'SKIP', correct: false };
+    persistCurrentProgress();
+    renderStudy();
+  });
+
+  // Summary controls
+  $('sumRetryMissedBtn').addEventListener('click', () => {
+    state.studyDeckIds = state.studyDeckIds.filter(id => {
+      const r = state.clickSession[id];
+      return !r || !r.correct;
+    });
+    state.studyIndex = 0;
+    state.clickSession = {};
+    state.summaryOpen = false;
+    renderStudy();
+  });
+  $('sumStudyAgainBtn').addEventListener('click', () => {
+    state.studyIndex = 0;
+    state.clickSession = {};
+    state.summaryOpen = false;
+    state.isFlipped = false;
+    renderStudy();
+  });
+  $('sumBackDecksBtn').addEventListener('click', () => switchTab('decks'));
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (state.activeTab !== 'study') return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+    if (state.summaryOpen) return;
+    const card = getCurrentCard();
+    if (!card) return;
+
+    if (state.studyMode === 'flashcard') {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        state.isFlipped = !state.isFlipped;
+        $('flipCardEl').classList.toggle('flipped', state.isFlipped);
+      } else if (e.key === '1') {
+        setCardStatus(card, 'learning');
+        goNextCard();
+      } else if (e.key === '2') {
+        setCardStatus(card, 'mastered');
+        goNextCard();
+      } else if (e.key === 'ArrowRight') {
+        goNextCard();
+      } else if (e.key === 'ArrowLeft') {
+        goPrevCard();
+      }
+    } else {
+      const upper = e.key.toUpperCase();
+      const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D' };
+      if (map[upper] && !state.clickSession[card.id]) {
+        handleQuizAnswer(card, map[upper]);
+      } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && state.clickSession[card.id]) {
+        e.preventDefault();
+        goNextCard();
+      } else if (e.key === 'ArrowLeft') {
+        goPrevCard();
+      }
+    }
+  });
+
+  /* ==================== IMPORT TAB ==================== */
+  $('aiPromptText').textContent = AI_PROMPT;
+
+  function renderImportMeta() {
+    const paths = getAllUniquePaths();
+    $('existingPathsList').innerHTML = paths.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
+    updateBreadcrumbPreview();
+    const recent = [...new Set([...state.recentPaths, ...paths])].slice(0, 6);
+    const chips = $('recentPathChips');
+    chips.innerHTML = '';
+    recent.forEach(p => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = displayPath(p);
+      btn.onclick = () => {
+        $('importPathInput').value = p;
+        updateBreadcrumbPreview();
+        runImportPreview();
+      };
+      chips.appendChild(btn);
+    });
+  }
+  function updateBreadcrumbPreview() {
+    const norm = normalizePath($('importPathInput').value);
+    $('importBreadcrumbPreview').textContent = norm ? 'Preview: ' + displayPath(norm) : 'Preview: —';
+  }
+  $('importPathInput').addEventListener('input', () => {
+    updateBreadcrumbPreview();
+    runImportPreview();
+  });
+
+  $('impModePasteBtn').addEventListener('click', () => {
+    $('impModePasteBtn').classList.add('active');
+    $('impModeSingleBtn').classList.remove('active');
+    $('importPastePane').classList.remove('hidden');
+    $('importSinglePane').classList.add('hidden');
+  });
+  $('impModeSingleBtn').addEventListener('click', () => {
+    $('impModeSingleBtn').classList.add('active');
+    $('impModePasteBtn').classList.remove('active');
+    $('importSinglePane').classList.remove('hidden');
+    $('importPastePane').classList.add('hidden');
+  });
+
+  $('copyPromptBtn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(AI_PROMPT);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = AI_PROMPT;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast('AI prompt copied!', 'success');
+    const btn = $('copyPromptBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy AI Prompt', 1600);
+  });
+
+  function parsePlainOrJson(raw) {
+    let text = String(raw || '').replace(/\r\n/g, '\n').trim();
+    if (!text) return [];
+    // Strip markdown code fences
+    text = text.replace(/```[a-zA-Z]*\n?/g, '').replace(/```/g, '').trim();
+
+    // Silent JSON array fallback (ignores any explanation/exp fields)
+    if (text.startsWith('[')) {
+      try {
+        const arr = JSON.parse(text);
+        if (Array.isArray(arr)) {
+          return arr.map(item => {
+            const choices = item.choices || item.options || {};
+            const a = String(item.a ?? choices.A ?? choices.a ?? choices[0] ?? '').trim();
+            const b = String(item.b ?? choices.B ?? choices.b ?? choices[1] ?? '').trim();
+            const c = String(item.c ?? choices.C ?? choices.c ?? choices[2] ?? '').trim();
+            const d = String(item.d ?? choices.D ?? choices.d ?? choices[3] ?? '').trim();
+            const ansRaw = String(item.ans ?? item.answer ?? '').trim().toUpperCase();
+            const ansMatch = ansRaw.match(/^[A-D]/);
+            const q = String(item.q ?? item.question ?? '').trim();
+            const ans = ansMatch ? ansMatch[0] : '';
+            const valid = !!(q && a && b && c && d && ans);
+            return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing question, options A–D, or valid ANS (A–D)' };
+          });
+        }
+      } catch { /* fall through to plain text parser */ }
+    }
+
+    // Plain-text parser
+    const lines = text.split('\n');
+    const blocks = [];
+    let current = [];
+    let sawAns = false;
+
+    const flush = () => {
+      if (current.some(l => l.trim())) blocks.push(current);
+      current = [];
+      sawAns = false;
+    };
+
+    const qStartRe = /^(?:Q\s*)?\(?\d+[\)\.\:]\s+/i;
+    lines.forEach(line => {
+      const trimmed = line.trim();
+      if (/^-{3,}$/.test(trimmed)) {
+        flush();
+        return;
+      }
+      if (sawAns && qStartRe.test(trimmed)) {
+        flush();
+      }
+      current.push(line);
+      if (/^(?:ANS|ANSWER|KEY)\s*[:\-]/i.test(trimmed)) {
+        sawAns = true;
+      }
+    });
+    flush();
+
+    return blocks.map(bLines => {
+      let qLines = [], opts = { A: [], B: [], C: [], D: [] }, ans = '';
+      let mode = 'q';
+
+      bLines.forEach(rawLine => {
+        const line = rawLine.trim();
+        if (!line) return;
+
+        const ansMatch = line.match(/^(?:ANS|ANSWER|KEY)\s*[:\-]\s*\(?([A-Da-d])\)?(?:[\.\)\s].*)?$/i);
+        if (ansMatch) {
+          ans = ansMatch[1].toUpperCase();
+          mode = 'done';
+          return;
+        }
+        const optMatch = line.match(/^\(?([A-Da-d])[\)\.\:]\s+(.*)$/);
+        if (optMatch) {
+          mode = optMatch[1].toUpperCase();
+          opts[mode].push(optMatch[2].trim());
+          return;
+        }
+        if (mode === 'q') {
+          const cleaned = qLines.length === 0 ? line.replace(qStartRe, '') : line;
+          qLines.push(cleaned);
+        } else if (['A', 'B', 'C', 'D'].includes(mode)) {
+          opts[mode].push(line);
+        }
+      });
+
+      const q = qLines.join(' ').trim();
+      const a = opts.A.join(' ').trim();
+      const b = opts.B.join(' ').trim();
+      const c = opts.C.join(' ').trim();
+      const d = opts.D.join(' ').trim();
+      const missing = [];
+      if (!q) missing.push('question');
+      if (!a || !b || !c || !d) missing.push('options A–D');
+      if (!['A', 'B', 'C', 'D'].includes(ans)) missing.push('valid ANS');
+      const valid = missing.length === 0;
+      return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing ' + missing.join(', ') };
+    });
+  }
+
+  function runImportPreview() {
+    const raw = $('pasteTextarea').value;
+    const normPath = normalizePath($('importPathInput').value);
+    const skipDupes = $('skipDupesCheckbox').checked;
+    const parsed = parsePlainOrJson(raw);
+
+    const existingQSet = new Set(
+      state.cards
+        .filter(c => c.path === normPath)
+        .map(c => c.q.trim().toLowerCase())
+    );
+
+    state.parsedCards = parsed.map(item => {
+      const isDupe = skipDupes && item.valid && existingQSet.has(item.q.toLowerCase());
+      return { ...item, isDupe };
+    });
+
+    const validCount = state.parsedCards.filter(c => c.valid && !c.isDupe).length;
+    const flaggedCount = state.parsedCards.filter(c => !c.valid).length;
+    const dupeCount = state.parsedCards.filter(c => c.isDupe).length;
+
+    $('importValidBtn').disabled = validCount === 0;
+    $('importValidBtn').textContent = `Import ${validCount} Valid Card${validCount === 1 ? '' : 's'}`;
+    $('parseSummaryText').textContent = parsed.length
+      ? `${validCount} ready · ${flaggedCount} flagged · ${dupeCount} duplicate`
+      : '';
+
+    const list = $('previewList');
+    list.innerHTML = '';
+    state.parsedCards.forEach((item, idx) => {
+      const el = document.createElement('div');
+      el.className = 'preview-item' + ((!item.valid || item.isDupe) ? ' flagged' : '');
+      const statusTxt = !item.valid
+        ? `<span class="badge badge-amber">Flagged: ${escapeHtml(item.issue)}</span>`
+        : item.isDupe
+          ? `<span class="badge badge-amber">Duplicate skipped</span>`
+          : `<span class="badge badge-green">ANS: ${escapeHtml(item.ans)}</span>`;
+
+      el.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+          ${statusTxt}
+          <button class="btn btn-sm" data-rm="${idx}">Remove</button>
+        </div>
+        <div class="preview-q">${escapeHtml(item.q || '(empty question)')}</div>
+        <div class="preview-opts">
+          <div><strong>A)</strong> ${escapeHtml(item.a)}</div>
+          <div><strong>B)</strong> ${escapeHtml(item.b)}</div>
+          <div><strong>C)</strong> ${escapeHtml(item.c)}</div>
+          <div><strong>D)</strong> ${escapeHtml(item.d)}</div>
+        </div>`;
+      el.querySelector('[data-rm]').addEventListener('click', () => {
+        state.parsedCards.splice(idx, 1);
+        el.remove();
+        const vc = state.parsedCards.filter(c => c.valid && !c.isDupe).length;
+        $('importValidBtn').disabled = vc === 0;
+        $('importValidBtn').textContent = `Import ${vc} Valid Card${vc === 1 ? '' : 's'}`;
+      });
+      list.appendChild(el);
+    });
+  }
+
+  $('pasteTextarea').addEventListener('input', runImportPreview);
+  $('skipDupesCheckbox').addEventListener('change', runImportPreview);
+  $('clearPasteBtn').addEventListener('click', () => {
+    $('pasteTextarea').value = '';
+    $('studyImportedFolderBtn').classList.add('hidden');
+    runImportPreview();
+  });
+
+  $('importValidBtn').addEventListener('click', () => {
+    const path = normalizePath($('importPathInput').value) || 'General';
+    const toImport = state.parsedCards.filter(c => c.valid && !c.isDupe);
+    if (!toImport.length) return;
+    const ts = nowIso();
+    toImport.forEach(item => {
+      const card = sanitizeCard({
+        id: uid(),
+        path,
+        q: item.q, a: item.a, b: item.b, c: item.c, d: item.d, ans: item.ans,
+        status: 'unseen',
+        updatedAt: ts
+      });
+      state.cards.push(card);
+      queueUpsertCard(card);
+    });
+    rememberRecentPath(path);
+    state.lastImportedPath = path;
+    $('pasteTextarea').value = '';
+    runImportPreview();
+    $('studyImportedFolderBtn').classList.remove('hidden');
+    renderImportMeta();
+    scheduleSync(true);
+    showToast(`Imported ${toImport.length} card${toImport.length === 1 ? '' : 's'} into ${displayPath(path)}`, 'success');
+  });
+
+  $('studyImportedFolderBtn').addEventListener('click', () => {
+    if (state.lastImportedPath) startStudy(state.lastImportedPath);
+  });
+
+  // Single Card Add
+  document.querySelectorAll('#singleAnsSelector button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.singleAns = btn.dataset.ans;
+      document.querySelectorAll('#singleAnsSelector button').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  function saveSingleCard(stayOnTab) {
+    const path = normalizePath($('importPathInput').value) || 'General';
+    const q = $('singleQ').value.trim();
+    const a = $('singleA').value.trim();
+    const b = $('singleB').value.trim();
+    const c = $('singleC').value.trim();
+    const d = $('singleD').value.trim();
+    if (!q || !a || !b || !c || !d) {
+      showToast('Please fill the question and all options A–D', 'error');
+      return;
+    }
+    const card = sanitizeCard({
+      id: uid(), path, q, a, b, c, d,
+      ans: state.singleAns,
+      status: $('singleStatus').value,
+      updatedAt: nowIso()
+    });
+    state.cards.push(card);
+    queueUpsertCard(card);
+    rememberRecentPath(path);
+    scheduleSync(false);
+    showToast('Card saved!', 'success');
+
+    ['singleQ', 'singleA', 'singleB', 'singleC', 'singleD'].forEach(id => $(id).value = '');
+    renderImportMeta();
+    if (!stayOnTab) startStudy(path);
+    else $('singleQ').focus();
+  }
+  $('saveSingleBtn').addEventListener('click', () => saveSingleCard(false));
+  $('saveSingleAnotherBtn').addEventListener('click', () => saveSingleCard(true));
+
+  /* ==================== MANAGE & SYNC TAB ==================== */
+  function renderManage() {
+    $('gasUrlInput').value = state.gasUrl;
+    updateSyncIndicator();
+
+    const paths = getAllUniquePaths();
+    const renameSel = $('renameOldSelect');
+    const filterSel = $('manageFolderFilter');
+    const prevFilter = filterSel.value || ALL_PATH;
+
+    renameSel.innerHTML = paths.length
+      ? paths.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(displayPath(p))}</option>`).join('')
+      : `<option value="">No folders</option>`;
+
+    filterSel.innerHTML = `<option value="${ALL_PATH}">All Folders</option>` +
+      paths.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(displayPath(p))}</option>`).join('');
+    if ([...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
+
+    renderManageCardList();
+  }
+
+  function renderManageCardList() {
+    const q = ($('manageSearchInput').value || '').trim().toLowerCase();
+    const fPath = $('manageFolderFilter').value || ALL_PATH;
+    const fStatus = $('manageStatusFilter').value || 'all';
+
+    const list = state.cards.filter(c => {
+      if (!isPathUnder(c.path, fPath)) return false;
+      if (fStatus !== 'all' && c.status !== fStatus) return false;
+      if (q && !(c.q + ' ' + c.a + ' ' + c.b + ' ' + c.c + ' ' + c.d + ' ' + c.path).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    $('manageCountLabel').textContent = `${list.length} card${list.length === 1 ? '' : 's'}`;
+    const wrap = $('manageCardList');
+    wrap.innerHTML = '';
+
+    if (!list.length) {
+      wrap.innerHTML = `<div class="muted" style="text-align:center; padding:18px;">No cards match your filters.</div>`;
+      return;
+    }
+
+    list.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'manage-card-row';
+      row.innerHTML = `
+        <div style="flex:1; min-width:200px;">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:4px;">
+            <span class="status-dot ${c.status}" title="${c.status}"></span>
+            <span class="badge">${escapeHtml(displayPath(c.path))}</span>
+            <span class="badge badge-green">ANS: ${escapeHtml(c.ans)}</span>
+          </div>
+          <div style="font-size:0.92rem; font-weight:600;">${escapeHtml(c.q)}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" data-edit="${escapeHtml(c.id)}">Edit</button>
+          <button class="btn btn-red btn-sm" data-del="${escapeHtml(c.id)}">Delete</button>
+        </div>`;
+      row.querySelector('[data-edit]').addEventListener('click', () => openEditCardModal(c));
+      row.querySelector('[data-del]').addEventListener('click', () => {
+        openModal('Delete Card?', `<p class="muted">Remove this question permanently?</p><p style="margin-top:8px; font-weight:600;">${escapeHtml(c.q)}</p>`, [
+          { label: 'Cancel' },
+          {
+            label: 'Delete',
+            className: 'btn-red',
+            onClick: () => {
+              state.cards = state.cards.filter(x => x.id !== c.id);
+              queueDeleteCard(c.id);
+              scheduleSync(true);
+              renderManage();
+              showToast('Card deleted');
+            }
+          }
+        ]);
+      });
+      wrap.appendChild(row);
+    });
+  }
+
+  $('manageSearchInput').addEventListener('input', renderManageCardList);
+  $('manageFolderFilter').addEventListener('change', renderManageCardList);
+  $('manageStatusFilter').addEventListener('change', renderManageCardList);
+
+  function openEditCardModal(card) {
+    let pickedAns = card.ans;
+    const html = `
+      <div class="field-group"><label class="field-label">Folder Path</label><input id="edPath" class="input" value="${escapeHtml(card.path)}"></div>
+      <div class="field-group"><label class="field-label">Question</label><textarea id="edQ" class="textarea" rows="3">${escapeHtml(card.q)}</textarea></div>
+      <div class="grid-2">
+        <div class="field-group"><label class="field-label">Option A</label><input id="edA" class="input" value="${escapeHtml(card.a)}"></div>
+        <div class="field-group"><label class="field-label">Option B</label><input id="edB" class="input" value="${escapeHtml(card.b)}"></div>
+        <div class="field-group"><label class="field-label">Option C</label><input id="edC" class="input" value="${escapeHtml(card.c)}"></div>
+        <div class="field-group"><label class="field-label">Option D</label><input id="edD" class="input" value="${escapeHtml(card.d)}"></div>
+      </div>
+      <div class="field-group"><label class="field-label">Correct Answer</label>
+        <div class="ans-selector" id="edAnsSel">
+          ${['A','B','C','D'].map(L => `<button type="button" data-ans="${L}" class="${L === pickedAns ? 'active' : ''}">${L}</button>`).join('')}
+        </div>
+      </div>`;
+
+    openModal('Edit Card', html, [
+      { label: 'Cancel' },
+      {
+        label: 'Save Changes',
+        className: 'btn-primary',
+        onClick: () => {
+          card.path = normalizePath($('edPath').value) || 'General';
+          card.q = $('edQ').value.trim();
+          card.a = $('edA').value.trim();
+          card.b = $('edB').value.trim();
+          card.c = $('edC').value.trim();
+          card.d = $('edD').value.trim();
+          card.ans = pickedAns;
+          card.updatedAt = nowIso();
+          queueUpsertCard(card);
+          scheduleSync(false);
+          renderManage();
+          showToast('Card updated', 'success');
+        }
+      }
+    ]);
+    document.querySelectorAll('#edAnsSel button').forEach(b => {
+      b.addEventListener('click', () => {
+        pickedAns = b.dataset.ans;
+        document.querySelectorAll('#edAnsSel button').forEach(x => x.classList.toggle('active', x === b));
+      });
+    });
+  }
+
+  // Folder Rename / Delete
+  $('renameFolderBtn').addEventListener('click', async () => {
+    const oldPrefix = normalizePath($('renameOldSelect').value);
+    const newPrefix = normalizePath($('renameNewInput').value);
+    if (!oldPrefix || !newPrefix || oldPrefix === newPrefix) {
+      showToast('Enter a different new folder prefix', 'error');
+      return;
+    }
+    const ts = nowIso();
+    let count = 0;
+    state.cards.forEach(c => {
+      if (isPathUnder(c.path, oldPrefix)) {
+        c.path = newPrefix + c.path.slice(oldPrefix.length);
+        c.updatedAt = ts;
+        queueUpsertCard(c);
+        count++;
+      }
+    });
+    // Move matching progress keys
+    Object.keys({ ...state.progress }).forEach(pKey => {
+      if (pKey !== ALL_PATH && isPathUnder(pKey, oldPrefix)) {
+        const newKey = newPrefix + pKey.slice(oldPrefix.length);
+        const moved = { ...state.progress[pKey], path: newKey, updatedAt: ts };
+        delete state.progress[pKey];
+        state.progress[newKey] = moved;
+        queueDeleteProgress(pKey);
+        queueProgress(moved);
+      }
+    });
+
+    $('renameNewInput').value = '';
+    saveLocalData();
+    renderManage();
+
+    if (state.gasUrl && navigator.onLine) {
+      try {
+        await gasPost({ action: 'renamePath', oldPrefix, newPrefix });
+      } catch { /* fullSync below reconciles safely */ }
+      runFullSync({ toastOnDone: false });
+    }
+    showToast(`Renamed ${count} card(s)`, 'success');
+  });
+
+  $('deleteFolderBtn').addEventListener('click', () => {
+    const prefix = normalizePath($('renameOldSelect').value);
+    if (!prefix) return;
+    const targets = state.cards.filter(c => isPathUnder(c.path, prefix));
+    openModal('Delete Folder Branch?', `<p class="muted">Delete <strong>${escapeHtml(displayPath(prefix))}</strong> and all <strong>${targets.length}</strong> card(s) inside it?</p>`, [
+      { label: 'Cancel' },
+      {
+        label: 'Delete Branch',
+        className: 'btn-red',
+        onClick: () => {
+          targets.forEach(c => queueDeleteCard(c.id));
+          state.cards = state.cards.filter(c => !isPathUnder(c.path, prefix));
+          Object.keys({ ...state.progress }).forEach(k => {
+            if (k !== ALL_PATH && isPathUnder(k, prefix)) {
+              delete state.progress[k];
+              queueDeleteProgress(k);
+            }
+          });
+          scheduleSync(true);
+          renderManage();
+          showToast(`Deleted ${targets.length} card(s)`);
+        }
+      }
+    ]);
+  });
+
+  // Cloud Sync Buttons
+  $('toggleUrlVisBtn').addEventListener('click', () => {
+    const inp = $('gasUrlInput');
+    const isPass = inp.type === 'password';
+    inp.type = isPass ? 'text' : 'password';
+    $('toggleUrlVisBtn').textContent = isPass ? 'Hide' : 'Show';
+  });
+
+  $('saveUrlBtn').addEventListener('click', async () => {
+    const url = $('gasUrlInput').value.trim();
+    const isNew = url && url !== state.gasUrl;
+    state.gasUrl = url;
+    if (url) localStorage.setItem(LS_GAS_URL, url);
+    else localStorage.removeItem(LS_GAS_URL);
+    updateSyncIndicator();
+    if (!url) {
+      showToast('Disconnected — Local Only mode');
+      return;
+    }
+    showToast('URL saved', 'success');
+    if (isNew) await handleFirstConnectPull();
+  });
+
+  $('testConnBtn').addEventListener('click', async () => {
+    const url = $('gasUrlInput').value.trim() || state.gasUrl;
+    if (!url) return showToast('Paste your Apps Script URL first', 'error');
+    try {
+      const res = await gasPing(url);
+      showToast(`Connected! ${res.cardCount} cards, ${res.progressCount} progress rows`, 'success');
+    } catch (err) {
+      showToast('Ping failed: ' + err.message, 'error');
+    }
+  });
+
+  $('syncNowBtn').addEventListener('click', () => {
+    if (!state.gasUrl) return showToast('Save your Apps Script URL first', 'error');
+    runFullSync({ toastOnDone: true });
+  });
+
+  $('pushAllLocalBtn').addEventListener('click', () => {
+    if (!state.gasUrl) return showToast('Save your Apps Script URL first', 'error');
+    state.cards.forEach(c => queueUpsertCard(c));
+    Object.values(state.progress).forEach(p => queueProgress(p));
+    scheduleSync(true);
+    showToast('Pushing all local cards to Sheet…');
+  });
+
+  // Backup & Reset
+  $('exportJsonBtn').addEventListener('click', () => {
+    const payload = { version: 1, exportedAt: nowIso(), cards: state.cards, progress: state.progress };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'boardflip-backup.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast('Exported boardflip-backup.json', 'success');
+  });
+
+  $('importJsonTriggerBtn').addEventListener('click', () => $('importJsonFile').click());
+  $('importJsonFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(reader.result);
+        const incoming = Array.isArray(data) ? data : (data.cards || []);
+        if (!Array.isArray(incoming)) throw new Error('Invalid backup format');
+        openModal('Import JSON Backup', `<p class="muted">Found <strong>${incoming.length}</strong> card(s). Choose how to import:</p>`, [
+          { label: 'Cancel' },
+          {
+            label: 'Merge',
+            className: 'btn-primary',
+            onClick: () => {
+              const map = new Map(state.cards.map(c => [c.id, c]));
+              incoming.forEach(r => {
+                const sc = sanitizeCard(r);
+                map.set(sc.id, sc);
+                queueUpsertCard(sc);
+              });
+              state.cards = [...map.values()];
+              scheduleSync(true);
+              renderManage();
+              showToast(`Merged ${incoming.length} cards`, 'success');
+            }
+          },
+          {
+            label: 'Replace All',
+            className: 'btn-red',
+            onClick: () => {
+              state.cards.forEach(c => queueDeleteCard(c.id));
+              state.cards = incoming.map(r => {
+                const sc = sanitizeCard(r);
+                queueUpsertCard(sc);
+                return sc;
+              });
+              scheduleSync(true);
+              renderManage();
+              showToast('Replaced all cards', 'success');
+            }
+          }
+        ]);
+      } catch (err) {
+        showToast('Invalid JSON: ' + err.message, 'error');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  $('loadSamplesBtn').addEventListener('click', () => {
+    const existingQ = new Set(state.cards.map(c => c.q.toLowerCase()));
+    const ts = nowIso();
+    let added = 0;
+    SAMPLE_CARDS.forEach(s => {
+      if (!existingQ.has(s.q.toLowerCase())) {
+        const sc = sanitizeCard({ ...s, id: uid(), updatedAt: ts });
+        state.cards.push(sc);
+        queueUpsertCard(sc);
+        added++;
+      }
+    });
+    if (added > 0) {
+      scheduleSync(false);
+      renderManage();
+      showToast(`Loaded ${added} sample card(s)`, 'success');
+    } else {
+      showToast('All 8 sample cards already exist');
+    }
+  });
+
+  $('resetMasteryBtn').addEventListener('click', () => {
+    openModal('Reset All Mastery Progress?', '<p class="muted">Sets every card back to Unseen. Cards and folders remain untouched.</p>', [
+      { label: 'Cancel' },
+      {
+        label: 'Reset All',
+        className: 'btn-red',
+        onClick: () => {
+          const ts = nowIso();
+          state.cards.forEach(c => {
+            c.status = 'unseen';
+            c.updatedAt = ts;
+            queueCardStatus(c);
+          });
+          scheduleSync(true);
+          renderManage();
+          showToast('All mastery progress reset');
+        }
+      }
+    ]);
+  });
+
+  /* ==================== INIT ==================== */
+  initTheme();
+  loadLocalData();
+  renderDecks();
+  if (state.gasUrl && navigator.onLine) {
+    runFullSync();
+  }
+})();
+</script>
+</body>
+</html>
