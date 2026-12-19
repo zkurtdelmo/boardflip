@@ -7,7 +7,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>BoardFlip &#8212; ME Board Exam Flashcards</title>
+<meta name="author" content="Zkurt">
+<title>BoardFlip by Zkurt &#8212; ME Board Exam Flashcards</title>
 <style>
   /* ==================== DESIGN TOKENS ==================== */
   :root {
@@ -962,6 +963,9 @@ body.locked {background:#0a1225}
 #loginForm {width:min(360px,100%);min-width:0;animation:arrive .32s ease-out}
 .gate-art {display:block;width:265px;max-width:85%;margin:0 auto 9px;filter:drop-shadow(0 18px 28px #06163655)}
 #gateTitle {font-size:40px;letter-spacing:-2px;text-align:center;font-weight:850;line-height:1.12}
+#gateTitle small {display:block;font-size:15px;font-weight:600;letter-spacing:.025em;color:#9dbeff;margin-top:5px}
+.wordmark {text-align:left;line-height:1.08;white-space:nowrap}
+.wordmark small {display:block;font-size:11px;letter-spacing:.02em;font-weight:600;margin-top:3px;color:var(--text-secondary,currentColor);opacity:.82}
 #gateIntro {color:#afc0dc;text-align:center;margin:12px 0 28px}
 #gate label {display:block;font-size:14px;font-weight:600;margin:14px 0 7px}
 #gate input:not([type=checkbox]) {background:#152440;border:1px solid #395071;border-radius:13px;padding:15px 46px 15px 16px;width:100%;font-size:16px;color:white}
@@ -1202,7 +1206,7 @@ math{font-size:1.18em}
       </g>
       <path fill="#91e6e2" d="M252 24q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13"/><path fill="#9dbeff" d="M68 110q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9"/>
     </svg>
-    <h1 id="gateTitle">BoardFlip</h1>
+    <h1 id="gateTitle">BoardFlip <small>by Zkurt</small></h1>
     <p id="gateIntro">Enter your PIN to open your study decks.</p>
     <div id="setupUrl" class="hidden"><label for="gateUrl">Apps Script web app URL</label>
     <input id="gateUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
@@ -1222,14 +1226,14 @@ math{font-size:1.18em}
   <!-- ==================== STICKY HEADER ==================== -->
   <header class="app-header">
     <div class="header-inner">
-      <button class="brand" id="brandBtn" aria-label="Go to Home">
+      <button class="brand" id="brandBtn" aria-label="BoardFlip by Zkurt, go to Home">
         <span class="brand-badge" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="14" height="14" rx="2.5"></rect>
             <path d="M7 20h11a2 2 0 0 0 2-2V8"></path>
           </svg>
         </span>
-        <span>BoardFlip</span>
+        <span class="wordmark">BoardFlip <small>by Zkurt</small></span>
       </button>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
@@ -4560,5 +4564,5 @@ FORMULA: [yes or no]
   startLocked();
 })();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c454ad4a9b4e13',t:'MTc5NzY2MTUzNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c454ad4a9b4e13',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
