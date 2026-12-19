@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>BoardFlip â€” ME Board Exam Flashcards</title>
+<title>BoardFlip &#8212; ME Board Exam Flashcards</title>
 <style>
   /* ==================== DESIGN TOKENS ==================== */
   :root {
@@ -997,7 +997,7 @@
 
     <!-- First-connect decision banner (shown only when connecting an empty Sheet with local cards) -->
     <div id="firstConnectBanner" class="banner-connect hidden" style="margin-top:14px;">
-      <div style="font-weight:700;">Google Sheet is empty â€” what would you like to do with your local cards?</div>
+      <div style="font-weight:700;">Google Sheet is empty &#8212; what would you like to do with your local cards?</div>
       <div class="muted" id="firstConnectText">You have local cards in this browser. Choose whether to upload them or keep them local.</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-primary btn-sm" id="btnPushLocalOnConnect">Push Local Cards to Google Sheet</button>
@@ -1051,7 +1051,7 @@
           </div>
         </div>
         <div class="tree-toolbar">
-          <input type="search" id="treeSearchInput" class="input" placeholder="Search folders or topicsâ€¦" aria-label="Search folder tree">
+          <input type="search" id="treeSearchInput" class="input" placeholder="Search folders or topics&#8230;" aria-label="Search folder tree">
         </div>
         <div id="folderTree" class="folder-tree"></div>
         <div id="emptyDecksMsg" class="hidden" style="text-align:center; padding:28px 12px;">
@@ -1129,12 +1129,12 @@
         </div>
 
         <div class="fc-actions-bar">
-          <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">â† Prev</button>
+          <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">&#8592; Prev</button>
           <button class="btn btn-amber" id="fcLearningBtn" aria-label="Mark Still Learning">Still Learning</button>
           <button class="btn btn-green" id="fcGotItBtn" aria-label="Mark Got It">Got It</button>
-          <button class="btn fc-nav-next" id="fcNextBtn" aria-label="Next card">Next â†’</button>
+          <button class="btn fc-nav-next" id="fcNextBtn" aria-label="Next card">Next &#8594;</button>
         </div>
-        <div class="shortcuts-hint">Shortcuts: <strong>Space</strong> Flip Â· <strong>1</strong> Still Learning Â· <strong>2</strong> Got It Â· <strong>â† / â†’</strong> Navigate</div>
+        <div class="shortcuts-hint">Shortcuts: <strong>Space</strong> Flip &#183; <strong>1</strong> Still Learning &#183; <strong>2</strong> Got It &#183; <strong>&#8592; / &#8594;</strong> Navigate</div>
       </div>
 
       <!-- CLICK-NEXT MODE -->
@@ -1152,13 +1152,13 @@
           </div>
           <div class="quiz-footer">
             <div style="display:flex; gap:8px;">
-              <button class="btn" id="cnPrevBtn">â† Prev</button>
+              <button class="btn" id="cnPrevBtn">&#8592; Prev</button>
               <button class="btn" id="cnSkipBtn">Skip</button>
             </div>
-            <button class="btn btn-primary" id="cnNextBtn" disabled>Next â†’</button>
+            <button class="btn btn-primary" id="cnNextBtn" disabled>Next &#8594;</button>
           </div>
         </div>
-        <div class="shortcuts-hint">Shortcuts: <strong>Aâ€“D</strong> or <strong>1â€“4</strong> Answer Â· <strong>Enter / â†’</strong> Next Â· <strong>â†</strong> Prev</div>
+        <div class="shortcuts-hint">Shortcuts: <strong>A&#8211;D</strong> or <strong>1&#8211;4</strong> Answer &#183; <strong>Enter / &#8594;</strong> Next &#183; <strong>&#8592;</strong> Prev</div>
       </div>
 
       <!-- SESSION SUMMARY -->
@@ -1195,7 +1195,7 @@
           <label class="field-label" for="importPathInput">Folder Path</label>
           <input type="text" id="importPathInput" class="input" list="existingPathsList" placeholder="e.g. Machine Design > Prime Review > Shafts > Elements01">
           <datalist id="existingPathsList"></datalist>
-          <div class="soft" id="importBreadcrumbPreview" style="margin-top:5px;">Preview: â€”</div>
+          <div class="soft" id="importBreadcrumbPreview" style="margin-top:5px;">Preview: &#8212;</div>
           <div class="chip-row" id="recentPathChips"></div>
         </div>
 
@@ -1224,7 +1224,7 @@
 
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-primary" id="importValidBtn" disabled>Import 0 Valid Cards</button>
-            <button class="btn btn-green hidden" id="studyImportedFolderBtn">Study This Folder â†’</button>
+            <button class="btn btn-green hidden" id="studyImportedFolderBtn">Study This Folder &#8594;</button>
             <span class="soft" id="parseSummaryText"></span>
           </div>
 
@@ -1235,7 +1235,7 @@
         <div id="importSinglePane" class="hidden">
           <div class="field-group">
             <label class="field-label" for="singleQ">Question</label>
-            <textarea id="singleQ" class="textarea" rows="3" placeholder="Enter the multiple-choice questionâ€¦"></textarea>
+            <textarea id="singleQ" class="textarea" rows="3" placeholder="Enter the multiple-choice question&#8230;"></textarea>
           </div>
           <div class="grid-2">
             <div class="field-group"><label class="field-label" for="singleA">Option A</label><input id="singleA" class="input" type="text"></div>
@@ -1282,7 +1282,7 @@
         <div class="field-group">
           <label class="field-label" for="gasUrlInput">Google Apps Script Web App URL</label>
           <div style="display:flex; gap:8px;">
-            <input type="password" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/â€¦/exec" autocomplete="off">
+            <input type="password" id="gasUrlInput" class="input" placeholder="https://script.google.com/macros/s/&#8230;/exec" autocomplete="off">
             <button class="btn btn-sm" id="toggleUrlVisBtn" aria-label="Show or hide URL">Show</button>
           </div>
         </div>
@@ -1341,7 +1341,7 @@
           <span class="soft" id="manageCountLabel">0 cards</span>
         </div>
         <div class="grid-2" style="margin-bottom:10px;">
-          <input type="search" id="manageSearchInput" class="input" placeholder="Search question or choice textâ€¦">
+          <input type="search" id="manageSearchInput" class="input" placeholder="Search question or choice text&#8230;">
           <div style="display:flex; gap:8px;">
             <select id="manageFolderFilter" class="select" aria-label="Filter by folder"></select>
             <select id="manageStatusFilter" class="select" style="max-width:140px;" aria-label="Filter by status">
@@ -1394,7 +1394,7 @@
     <div class="modal-box">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
         <h3 id="modalTitle" style="font-size:1.08rem; font-weight:800;">Modal</h3>
-        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">âœ•</button>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">&#10005;</button>
       </div>
       <div id="modalBody"></div>
       <div class="modal-actions" id="modalActions"></div>
@@ -1435,10 +1435,10 @@ ANS: [A, B, C, or D]
       id: 'sample-md-1',
       path: 'Machine Design > Prime Review > Shafts > Elements01',
       q: 'What is the maximum torsional shear stress in a solid circular shaft of diameter d subjected to torque T?',
-      a: '8T / (Ï€ dÂ³)',
-      b: '16T / (Ï€ dÂ³)',
-      c: '32T / (Ï€ dâ´)',
-      d: '16T / (Ï€ dÂ²)',
+      a: '8T / (\u03c0 d\xb3)',
+      b: '16T / (\u03c0 d\xb3)',
+      c: '32T / (\u03c0 d\u2074)',
+      d: '16T / (\u03c0 d\xb2)',
       ans: 'B',
       status: 'unseen'
     },
@@ -1446,10 +1446,10 @@ ANS: [A, B, C, or D]
       id: 'sample-md-2',
       path: 'Machine Design > Prime Review > Shafts > Elements01',
       q: 'What is the polar moment of inertia J of a solid circular shaft with diameter d?',
-      a: 'Ï€ dâ´ / 64',
-      b: 'Ï€ dÂ³ / 16',
-      c: 'Ï€ dâ´ / 32',
-      d: 'Ï€ dÂ² / 4',
+      a: '\u03c0 d\u2074 / 64',
+      b: '\u03c0 d\xb3 / 16',
+      c: '\u03c0 d\u2074 / 32',
+      d: '\u03c0 d\xb2 / 4',
       ans: 'C',
       status: 'unseen'
     },
@@ -1467,7 +1467,7 @@ ANS: [A, B, C, or D]
     {
       id: 'sample-pipe-1',
       path: 'PIPE > Capote & Mandawe > Boilers > Set 01',
-      q: 'What is the definition of a boilerâ€™s factor of evaporation?',
+      q: 'What is the definition of a boiler\u2019s factor of evaporation?',
       a: 'Actual steam generated divided by fuel burned',
       b: 'Heat actually absorbed per kg of steam divided by 2257 kJ/kg (970.3 Btu/lb)',
       c: 'Boiler horsepower multiplied by 34.5',
@@ -1512,10 +1512,10 @@ ANS: [A, B, C, or D]
       id: 'sample-mesl-2',
       path: 'MESL > Thermo & Cycles > Basics > Set 01',
       q: 'Which formula gives the thermal efficiency of a Carnot heat engine operating between absolute temperatures T_H and T_L?',
-      a: '1 âˆ’ (T_H / T_L)',
-      b: 'T_L / (T_H âˆ’ T_L)',
-      c: '1 âˆ’ (T_L / T_H)',
-      d: 'T_H / (T_H âˆ’ T_L)',
+      a: '1 \u2212 (T_H / T_L)',
+      b: 'T_L / (T_H \u2212 T_L)',
+      c: '1 \u2212 (T_L / T_H)',
+      d: 'T_H / (T_H \u2212 T_L)',
       ans: 'C',
       status: 'unseen'
     }
@@ -1528,7 +1528,7 @@ ANS: [A, B, C, or D]
 
   function normalizePath(raw) {
     return String(raw || '')
-      .replace(/[â€º/]+/g, '>')
+      .replace(/[\u203a/]+/g, '>')
       .split('>')
       .map(s => s.trim())
       .filter(Boolean)
@@ -1536,7 +1536,7 @@ ANS: [A, B, C, or D]
   }
   function displayPath(path) {
     if (!path || path === ALL_PATH) return 'All Cards';
-    return path.split(' > ').join(' â€º ');
+    return path.split(' > ').join(' \u203a ');
   }
   function isPathUnder(cardPath, prefix) {
     if (!prefix || prefix === ALL_PATH) return true;
@@ -1553,7 +1553,67 @@ ANS: [A, B, C, or D]
       return v ? JSON.parse(v) : fallback;
     } catch { return fallback; }
   }
+  // Restore only exact matches for corrupted built-in question and choice text.
+  const sampleRepairs = new Map([
+  [
+    "8T / (\u00cf\u20ac d\u00c2\u00b3)",
+    "8T / (\u03c0 d\u00b3)"
+  ],
+  [
+    "16T / (\u00cf\u20ac d\u00c2\u00b3)",
+    "16T / (\u03c0 d\u00b3)"
+  ],
+  [
+    "32T / (\u00cf\u20ac d\u00e2\u0081\u00b4)",
+    "32T / (\u03c0 d\u2074)"
+  ],
+  [
+    "16T / (\u00cf\u20ac d\u00c2\u00b2)",
+    "16T / (\u03c0 d\u00b2)"
+  ],
+  [
+    "\u00cf\u20ac d\u00e2\u0081\u00b4 / 64",
+    "\u03c0 d\u2074 / 64"
+  ],
+  [
+    "\u00cf\u20ac d\u00c2\u00b3 / 16",
+    "\u03c0 d\u00b3 / 16"
+  ],
+  [
+    "\u00cf\u20ac d\u00e2\u0081\u00b4 / 32",
+    "\u03c0 d\u2074 / 32"
+  ],
+  [
+    "\u00cf\u20ac d\u00c2\u00b2 / 4",
+    "\u03c0 d\u00b2 / 4"
+  ],
+  [
+    "What is the definition of a boiler\u00e2\u20ac\u2122s factor of evaporation?",
+    "What is the definition of a boiler\u2019s factor of evaporation?"
+  ],
+  [
+    "1 \u00e2\u02c6\u2019 (T_H / T_L)",
+    "1 \u2212 (T_H / T_L)"
+  ],
+  [
+    "T_L / (T_H \u00e2\u02c6\u2019 T_L)",
+    "T_L / (T_H \u2212 T_L)"
+  ],
+  [
+    "1 \u00e2\u02c6\u2019 (T_L / T_H)",
+    "1 \u2212 (T_L / T_H)"
+  ],
+  [
+    "T_H / (T_H \u00e2\u02c6\u2019 T_L)",
+    "T_H / (T_H \u2212 T_L)"
+  ]
+]);
   function sanitizeCard(c) {
+    c = {...c};
+    for (const key of ['q','question','a','b','c','d','optA','optB','optC','optD']) {
+      if (sampleRepairs.has(c[key])) c[key] = sampleRepairs.get(c[key]);
+    }
+    if (Array.isArray(c.options)) c.options = c.options.map(x => sampleRepairs.get(x) ?? x);
     const ans = String(c.ans || c.answer || 'A').trim().toUpperCase().charAt(0);
     return {
       id: String(c.id || uid()),
@@ -1747,8 +1807,8 @@ ANS: [A, B, C, or D]
     } else if (state.syncInFlight) {
       pill.classList.add('syncing');
       badge.classList.add('badge-primary');
-      lbl.textContent = 'Syncingâ€¦';
-      badge.textContent = 'Syncingâ€¦';
+      lbl.textContent = 'Syncing\u2026';
+      badge.textContent = 'Syncing\u2026';
     } else if (state.syncState === 'error') {
       pill.classList.add('error');
       badge.classList.add('badge-red');
@@ -1763,8 +1823,8 @@ ANS: [A, B, C, or D]
       pill.classList.add('synced');
       badge.classList.add('badge-green');
       const t = fmtTime(state.lastSync);
-      lbl.textContent = state.lastSync ? `Synced Â· ${t}` : 'Connected';
-      badge.textContent = state.lastSync ? `Synced Â· ${t}` : 'Connected';
+      lbl.textContent = state.lastSync ? `Synced \xb7 ${t}` : 'Connected';
+      badge.textContent = state.lastSync ? `Synced \xb7 ${t}` : 'Connected';
     }
 
     $('syncCardCount').textContent = state.cards.length;
@@ -2349,13 +2409,13 @@ ANS: [A, B, C, or D]
       verdict.classList.remove('hidden', 'correct', 'wrong', 'skipped');
       if (sessionAns.picked === 'SKIP') {
         verdict.classList.add('skipped');
-        $('cnVerdictText').textContent = `Skipped â€” Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
+        $('cnVerdictText').textContent = `Skipped \u2014 Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
       } else if (sessionAns.correct) {
         verdict.classList.add('correct');
         $('cnVerdictText').textContent = 'Correct!';
       } else {
         verdict.classList.add('wrong');
-        $('cnVerdictText').textContent = `Incorrect â€” Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
+        $('cnVerdictText').textContent = `Incorrect \u2014 Correct Answer: ${card.ans}. ${card[card.ans.toLowerCase()]}`;
       }
       const ovBtn = $('cnOverrideBtn');
       ovBtn.textContent = card.status === 'mastered' ? 'Mark as Still Learning' : 'Mark as Got It';
@@ -2365,12 +2425,12 @@ ANS: [A, B, C, or D]
       };
       $('cnSkipBtn').disabled = true;
       $('cnNextBtn').disabled = false;
-      $('cnNextBtn').textContent = state.studyIndex >= state.studyDeckIds.length - 1 ? 'Finish Session â†’' : 'Next â†’';
+      $('cnNextBtn').textContent = state.studyIndex >= state.studyDeckIds.length - 1 ? 'Finish Session \u2192' : 'Next \u2192';
     } else {
       verdict.classList.add('hidden');
       $('cnSkipBtn').disabled = false;
       $('cnNextBtn').disabled = true;
-      $('cnNextBtn').textContent = 'Next â†’';
+      $('cnNextBtn').textContent = 'Next \u2192';
     }
     $('cnPrevBtn').disabled = state.studyIndex === 0;
   }
@@ -2592,7 +2652,7 @@ ANS: [A, B, C, or D]
   }
   function updateBreadcrumbPreview() {
     const norm = normalizePath($('importPathInput').value);
-    $('importBreadcrumbPreview').textContent = norm ? 'Preview: ' + displayPath(norm) : 'Preview: â€”';
+    $('importBreadcrumbPreview').textContent = norm ? 'Preview: ' + displayPath(norm) : 'Preview: \u2014';
   }
   $('importPathInput').addEventListener('input', () => {
     updateBreadcrumbPreview();
@@ -2651,7 +2711,7 @@ ANS: [A, B, C, or D]
             const q = String(item.q ?? item.question ?? '').trim();
             const ans = ansMatch ? ansMatch[0] : '';
             const valid = !!(q && a && b && c && d && ans);
-            return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing question, options Aâ€“D, or valid ANS (Aâ€“D)' };
+            return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing question, options A\u2013D, or valid ANS (A\u2013D)' };
           });
         }
       } catch { /* fall through to plain text parser */ }
@@ -2721,7 +2781,7 @@ ANS: [A, B, C, or D]
       const d = opts.D.join(' ').trim();
       const missing = [];
       if (!q) missing.push('question');
-      if (!a || !b || !c || !d) missing.push('options Aâ€“D');
+      if (!a || !b || !c || !d) missing.push('options A\u2013D');
       if (!['A', 'B', 'C', 'D'].includes(ans)) missing.push('valid ANS');
       const valid = missing.length === 0;
       return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing ' + missing.join(', ') };
@@ -2752,7 +2812,7 @@ ANS: [A, B, C, or D]
     $('importValidBtn').disabled = validCount === 0;
     $('importValidBtn').textContent = `Import ${validCount} Valid Card${validCount === 1 ? '' : 's'}`;
     $('parseSummaryText').textContent = parsed.length
-      ? `${validCount} ready Â· ${flaggedCount} flagged Â· ${dupeCount} duplicate`
+      ? `${validCount} ready \xb7 ${flaggedCount} flagged \xb7 ${dupeCount} duplicate`
       : '';
 
     const list = $('previewList');
@@ -2843,7 +2903,7 @@ ANS: [A, B, C, or D]
     const c = $('singleC').value.trim();
     const d = $('singleD').value.trim();
     if (!q || !a || !b || !c || !d) {
-      showToast('Please fill the question and all options Aâ€“D', 'error');
+      showToast('Please fill the question and all options A\u2013D', 'error');
       return;
     }
     const card = sanitizeCard({
@@ -3085,7 +3145,7 @@ ANS: [A, B, C, or D]
     try {
       if (testOnly) {
         const data = await gasPost({action:'ping'},url,pin);
-        return showToast('PIN accepted Â· ' + data.cardCount + ' cards');
+        return showToast('PIN accepted \xb7 ' + data.cardCount + ' cards');
       }
       const data = await gasPost({action:'pull'},url,pin);
       data.cards.forEach(sanitizeCard);
@@ -3125,7 +3185,7 @@ ANS: [A, B, C, or D]
     state.cards.forEach(c => queueUpsertCard(c));
     Object.values(state.progress).forEach(p => queueProgress(p));
     scheduleSync(true);
-    showToast('Pushing all local cards to Sheetâ€¦');
+    showToast('Pushing all local cards to Sheet\u2026');
   });
 
   // Backup & Reset
