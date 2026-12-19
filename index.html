@@ -1010,6 +1010,63 @@ body.locked {background:#0a1225}
 @media(min-width:681px) and (max-width:860px){.desktop-nav{display:none}.mobile-nav{display:flex}}
 #fcFrontOpts .ro-opt{overflow-wrap:anywhere;min-width:0}
 #flipCardEl:focus-visible{outline:3px solid var(--primary);outline-offset:5px;border-radius:18px}
+.plan-box {margin-bottom:18px;overflow:hidden;border-radius:19px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-sm)}
+.daily{display:flex;align-items:center;justify-content:space-between;padding:26px 30px;gap:18px;background:radial-gradient(ellipse at 86% 0%,#385bb8,transparent 65%),linear-gradient(115deg,#132b65,#193f9e);color:white;position:relative;isolation:isolate}
+.daily:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 69% 135%,transparent 0 17px,#b8e7ff22 18px,transparent 19px);mask-image:linear-gradient(90deg,transparent 22%,black 70%,transparent)}
+.eyebrow,.kicker{font-size:11px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;color:#bed3ff}
+.daily h1{font-size:clamp(25px,3.5vw,34px);letter-spacing:-1.2px;margin:5px 0 0;line-height:1.25}
+.daily p{font-size:14px;color:#d0deff;margin:5px 0 18px}
+#dueBtn{border:none;background:white;color:#153678;padding:12px 20px}
+#planBtn{border-radius:16px;display:flex;align-items:center;gap:18px;background:#081b4c60;border:1px solid #ffffff30;padding:20px 23px;text-align:left;line-height:1.65}
+#planBtn span span,#planBtn u{display:block;color:#d4e3ff;font-size:13px}
+#planBtn u{text-underline-offset:3px;margin-top:5px}
+.goalDial{display:grid;place-items:center;background:conic-gradient(#78f4d1 var(--pct),#ffffff30 0);border-radius:50%;height:79px;width:79px;flex-shrink:0}
+.goalDial strong{background:#193676;display:grid;place-items:center;width:67px;height:67px;border-radius:50%;font-size:22px}
+.tools{display:grid;grid-template-columns:repeat(4,1fr)}
+.tools button{display:flex;gap:12px;padding:18px 14px;align-items:center;border:none;background:none;text-align:left;font-size:14px;font-weight:700;transition:background .15s}
+.tools button:hover{background:var(--surface-2)}
+.tools svg{stroke:var(--primary);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:36px;height:36px;padding:7px;background:var(--primary-soft);border-radius:11px;flex-shrink:0}
+#mistakeBtn svg{stroke:var(--amber);background:var(--amber-bg)}
+#formulaBtn svg{stroke:var(--green);background:var(--green-bg)}
+#statsBtn svg{stroke:#9671ed;background:#9969fa1a}
+.tools small{display:block;font-size:12px;font-weight:450;color:var(--text-muted);margin-top:4px}
+#studio{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:20px;max-width:calc(100% - 20px);width:690px;padding:0;max-height:90svh;overflow-wrap:anywhere;box-shadow:0 28px 100px #0004}
+#studio[open]{animation:arrive .2s ease-out}
+#studio::backdrop{background:#030c21ab;backdrop-filter:blur(5px)}
+body:has(#studio[open]){overflow:hidden}
+.studio-head,.spread,.studio-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.studio-head{padding:18px 22px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1;background:var(--surface)}
+.studio-head h2{letter-spacing:-.5px;font-size:20px}
+#studioBody{padding:22px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#studioBody p,.study-note{white-space:pre-line;font-size:14px;line-height:1.65}
+.study-note{padding:14px;background:var(--surface-2);color:var(--text);border-radius:12px;overflow-wrap:anywhere;text-align:left}
+.study-note:empty{display:none}
+#quizNote{margin:0 16px 12px}
+#studio label{font-size:13px;font-weight:650;display:block}
+#studio input,#studio select{margin-top:6px}
+#studio form{display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr)}
+#studio .kicker{color:var(--text-muted)}
+#studio .metric{font-size:26px;font-weight:800;letter-spacing:-1px}
+.studio-row{border:1px solid var(--border);padding:14px;border-radius:14px;display:grid;gap:10px;min-width:0}
+.studio-row summary{cursor:pointer;font-weight:600}
+#studio summary+div{margin-top:12px}
+.track{height:7px;background:var(--surface-3);border-radius:6px;overflow:hidden}
+.track div{height:100%;background:var(--primary);border-radius:inherit}
+#timer{font-variant-numeric:tabular-nums;font-weight:750;color:var(--primary);font-size:20px}
+#studio .chosen{background:var(--primary-soft);border-color:var(--primary)}
+#studio .chosen .opt-letter{background:var(--primary);color:white}
+#studio .quiz-opt{min-width:0;overflow-wrap:anywhere}
+#studio .jump{display:flex;gap:6px;flex-wrap:wrap}
+.jump button{padding:6px;min-width:34px}
+.jump button[aria-current=true]{outline:2px solid var(--primary);outline-offset:1px}
+#studio .good{color:var(--green)}
+#studio .bad{color:var(--red)}
+#collectionBar{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px;font-weight:700;color:var(--primary)}
+#formulaScratch{margin-bottom:12px}
+#formulaScratch textarea{margin-top:6px;min-height:70px}
+#fcNote{max-height:220px;overflow:auto}
+#studio .feedback{color:var(--text-muted);white-space:pre-wrap}
+@media(max-width:740px){.tools{grid-template-columns:1fr 1fr}.tools button{padding:14px 10px;gap:8px}.daily{padding:20px;flex-wrap:wrap}.daily-copy{width:100%}#planBtn{padding:12px 14px;gap:14px;width:100%}.goalDial{width:64px;height:64px}.goalDial strong{width:54px;height:54px;font-size:18px}#planBtn u{margin-top:0}#studioBody,.studio-head{padding:15px}#studio .studio-actions .btn{padding:9px 11px}.studio-head h2{font-size:18px}.tools svg{width:31px;height:31px;padding:5px}.tools button{font-size:13px}.tools small{font-size:11px}}
 </style>
 </head>
 <body class="locked">
@@ -1102,7 +1159,27 @@ body.locked {background:#0a1225}
     </div>
 
     <!-- ==================== TAB 1: DECKS ==================== -->
-    <section id="tab-decks" class="tab-panel" aria-label="Decks and Folders">
+    <section id="tab-decks" class="tab-panel" aria-label="Decks and Folders"><div class="plan-box">
+  <div class="daily">
+    <div class="daily-copy">
+      <div class="eyebrow" id="todayStamp"></div>
+      <h1 id="todayCount">Today's review</h1>
+      <p id="nextDue"></p>
+      <button class="btn" id="dueBtn">Review now &#8594;</button>
+    </div>
+    <button id="planBtn" title="Change study goal and exam date">
+      <span class="goalDial" id="dial"><strong id="dailyN"></strong></span>
+      <span><b id="goalLabel"></b><span id="streak"></span><span id="countdown"></span><u>Study settings</u></span>
+    </button>
+  </div>
+  <div class="tools">
+    <button id="mockBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M12 14V9M9 2h6M18 8l2-2"/></svg><span>Mock exam<small>Timed practice</small></span></button>
+    <button id="mistakeBtn"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4M3 12h4M3 16h4M13 8v5m0 3v.1"/></svg><span>Mistakes<small id="errorCount"></small></span></button>
+    <button id="formulaBtn"><svg viewBox="0 0 24 24"><path d="M14 5C8 1 11 23 4 20M6 10h7m1 3 6 6m0-6-6 6"/></svg><span>Formulas<small id="formulaCount"></small></span></button>
+    <button id="statsBtn"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"/></svg><span>Insights<small>By topic</small></span></button>
+  </div>
+</div>
+
       <!-- Pick Up Where You Left Off -->
       <div id="resumeCard" class="card-box resume-card hidden">
         <div class="resume-meta">
@@ -1171,7 +1248,7 @@ body.locked {background:#0a1225}
         </div>
       </div>
 
-      <div class="study-controls-row">
+      <div class="hidden" id="collectionBar"><span id="collectionTitle"></span><button class="btn btn-sm" id="exitCollection">All cards</button></div><div class="study-controls-row">
         <div class="segmented" role="tablist" aria-label="Study mode">
           <button id="modeFlashcardBtn" role="tab" aria-selected="true" class="active">Flashcard</button>
           <button id="modeClickBtn" role="tab" aria-selected="false">Click-Next</button>
@@ -1219,12 +1296,12 @@ body.locked {background:#0a1225}
                   <span id="fcBackText"></span>
                 </div>
               </div>
-              <div class="soft" style="text-align:center;">Tap card to flip back</div>
+              <div class="study-note" id="fcNote"></div><div class="soft" style="text-align:center;">Tap card to flip back</div>
             </div>
           </div>
         </div>
 
-        <button class="btn btn-sm" id="choicesToggle" aria-controls="fcFrontOpts" aria-expanded="false">Show choices</button>
+        <label class="field-group hidden" id="formulaScratch">Write your formula from memory<textarea class="textarea" rows="2" id="scratch" placeholder="Compare your work after flipping. Self-rated, not saved."></textarea></label><button class="btn btn-sm" id="choicesToggle" aria-controls="fcFrontOpts" aria-expanded="false">Show choices</button>
         <div class="fc-actions-bar">
           <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">&#8592; Prev</button>
           <button class="btn btn-amber" id="fcLearningBtn" aria-label="Mark Still Learning">Still Learning</button>
@@ -1251,7 +1328,7 @@ body.locked {background:#0a1225}
             <span id="cnVerdictText" role="status"></span>
             <button class="btn btn-sm" id="cnOverrideBtn"></button>
           </div>
-          <div class="quiz-footer">
+          <div id="quizNote" class="study-note"></div><div class="quiz-footer">
             <div style="display:flex; gap:8px;">
               <button class="btn" id="cnPrevBtn">&#8592; Prev</button>
               <button class="btn" id="cnSkipBtn">Skip</button>
@@ -1312,7 +1389,7 @@ body.locked {background:#0a1225}
 
           <div class="field-group">
             <label class="field-label" for="pasteTextarea">Paste AI Output Here</label>
-            <textarea id="pasteTextarea" class="textarea" rows="8" placeholder="1. Your question here?&#10;A) Option A&#10;B) Option B&#10;C) Option C&#10;D) Option D&#10;ANS: B&#10;---"></textarea>
+            <textarea id="pasteTextarea" class="textarea" rows="8" placeholder="1. Your question here?&#10;A) Option A&#10;B) Option B&#10;C) Option C&#10;D) Option D&#10;ANS: B&#10;SOLUTION: Optional steps&#10;FORMULA: yes&#10;---"></textarea>
           </div>
 
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
@@ -1333,7 +1410,7 @@ body.locked {background:#0a1225}
         </div>
 
         <!-- ADD SINGLE CARD -->
-        <div id="importSinglePane" class="hidden">
+        <div id="importSinglePane" class="hidden"><div class="field-group"><label for="singleNote" class="field-label">Worked solution (optional)</label><textarea maxlength="12000" rows="2" id="singleNote" class="textarea" placeholder="Explain the steps after the answer"></textarea><label><input id="singleFormula" type="checkbox"> Formula card</label></div>
           <div class="field-group">
             <label class="field-label" for="singleQ">Question</label>
             <textarea id="singleQ" class="textarea" rows="3" placeholder="Enter the multiple-choice question&#8230;"></textarea>
@@ -1403,7 +1480,7 @@ body.locked {background:#0a1225}
 
         <div class="sync-stats">
           <div class="stat-tile"><div class="stat-num" id="syncCardCount">0</div><div class="stat-lbl">Cards</div></div>
-          <div class="stat-tile"><div class="stat-num" id="syncProgCount">0</div><div class="stat-lbl">Progress Rows</div></div>
+          <div class="stat-tile"><div class="stat-num" id="syncProgCount">0</div><div class="stat-lbl">Progress &amp; study records</div></div>
           <div class="stat-tile"><div class="stat-num" id="syncPendingCount">0</div><div class="stat-lbl">Pending Outbox</div></div>
         </div>
         <div class="soft" id="lastSyncedText">Last synced: Never</div>
@@ -1503,6 +1580,7 @@ body.locked {background:#0a1225}
   </div>
 
   <!-- Toast Container -->
+  <dialog id="studio" aria-labelledby="studioTitle"><div class="studio-head"><h2 id="studioTitle"></h2><button id="studioClose" aria-label="Close" class="icon-btn">&#10005;</button></div><div id="studioBody"></div></dialog>
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 
 <script>
@@ -1521,7 +1599,7 @@ body.locked {background:#0a1225}
   const LS_INIT = 'boardflip_initialized';
   const ALL_PATH = '__ALL__';
 
-  const AI_PROMPT = `Convert the multiple-choice questions below into plain text using this exact format for every item. Do not include explanations, intros, or closing text.
+  const AI_PROMPT = `Convert the multiple-choice questions below into plain text using this exact format for every item. Include a brief worked solution when supported. Omit intros and closing text.
 
 1. [Question text]
 A) [Option A]
@@ -1529,6 +1607,8 @@ B) [Option B]
 C) [Option C]
 D) [Option D]
 ANS: [A, B, C, or D]
+SOLUTION: [Explain the steps on one line]
+FORMULA: [yes or no]
 ---`;
 
   const SAMPLE_CARDS = [
@@ -2095,6 +2175,9 @@ ANS: [A, B, C, or D]
       const payload = syncPayload(snap);
       const data = await gasPost(payload);
       const returned = new Map(data.cards.map(c => [c.id,c]));
+      const confirmed=new Map(data.progress.map(p=>[p.topicPath??p.path,p]));
+      if (snap.progress.some(p=>!confirmed.has(p.path)||new Date(confirmed.get(p.path).updatedAt).getTime()<Date.parse(p.updatedAt)))
+        throw new Error('Study updates pending. Your Sheet did not confirm progress.');
       if (payload.cards.some(c => !returned.has(c.id) || Number(returned.get(c.id).updatedAt) < Date.parse(c.updatedAt)) ||
           payload.deletedIds.some(id => returned.has(id) && !returned.get(id).deleted))
         throw new Error('Sheet did not confirm card changes. Check the deployed script.');
@@ -2109,6 +2192,7 @@ ANS: [A, B, C, or D]
       saveLocalData();
       refreshActiveViews();
       if (opts.toastOnDone) showToast('Synced with Google Sheets', 'success');
+      if(outboxCount())scheduleSync();
     } catch (err) {
       state.syncState = 'error';
       state.syncError = err.message || 'Sync failed';
@@ -2143,6 +2227,7 @@ ANS: [A, B, C, or D]
   /* ==================== TAB SWITCHING ==================== */
   function switchTab(tab) {
     state.activeTab = tab;
+    window.scrollTo(0,0);
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
     $('tab-' + tab).classList.remove('hidden');
     document.querySelectorAll('[data-tab]').forEach(b => {
@@ -2198,6 +2283,7 @@ ANS: [A, B, C, or D]
   }
 
   function renderDecks() {
+    updateToday();
     const total = state.cards.length;
     const mastered = state.cards.filter(c => c.status === 'mastered').length;
     const learning = state.cards.filter(c => c.status === 'learning').length;
@@ -2212,7 +2298,7 @@ ANS: [A, B, C, or D]
 
     // Pick Up Where You Left Off
     const progs = Object.values(state.progress)
-      .filter(p => state.cards.some(c => isPathUnder(c.path, p.path)))
+      .filter(p => !p.path.startsWith(PREFIX) && state.cards.some(c => isPathUnder(c.path, p.path)))
       .sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
 
     if (progs.length > 0) {
@@ -2329,7 +2415,7 @@ ANS: [A, B, C, or D]
   }
 
   function buildStudyDeck(preserveCardId = null) {
-    const scope = getScopeCards(state.studyPath);
+    const scope = collection ? collection.ids.map(id=>state.cards.find(c=>c.id===id)).filter(Boolean) : getScopeCards(state.studyPath);
     let filtered = scope;
     if (state.studyFilter !== 'all') filtered = scope.filter(c => c.status === state.studyFilter);
     let ids = filtered.map(c => c.id);
@@ -2349,12 +2435,13 @@ ANS: [A, B, C, or D]
   }
 
   function startStudy(path) {
+    collection=null;ratings={};state.studyIndex=0;setHints(false);
     state.studyPath = path || ALL_PATH;
     const saved = state.progress[state.studyPath];
     state.studyMode = saved ? saved.lastMode : 'flashcard';
     state.studyFilter = saved ? saved.statusFilter : 'all';
     state.studyShuffled = false;
-    state.clickSession = {};
+    state.clickSession = {}; ratings={};
     state.isFlipped = false;
     state.summaryOpen = false;
 
@@ -2366,6 +2453,7 @@ ANS: [A, B, C, or D]
   }
 
   function persistCurrentProgress() {
+    if(collection) return;
     if (state.studyDeckIds.length === 0) return;
     const cardId = state.studyDeckIds[state.studyIndex] || '';
     const prog = {
@@ -2387,8 +2475,18 @@ ANS: [A, B, C, or D]
   }
 
   function renderStudy() {
-    $('studyBreadcrumb').textContent = displayPath(state.studyPath);
-    const scope = getScopeCards(state.studyPath);
+    $('collectionBar').classList.toggle('hidden', !collection);
+    $('collectionTitle').textContent=collection?.title||'';
+    $('studyFilterPills').classList.toggle('hidden', !!collection);
+    $('modeClickBtn').classList.toggle('hidden', !!collection?.formula);
+    $('choicesToggle').classList.toggle('hidden', !!collection?.formula);
+    $('formulaScratch').classList.toggle('hidden', !collection?.formula);
+    if(collection?.formula)setHints(false);
+    const ids=new Set(state.cards.map(c=>c.id));
+    state.studyDeckIds=state.studyDeckIds.filter(id=>ids.has(id));
+    state.studyIndex=Math.min(state.studyIndex, Math.max(0,state.studyDeckIds.length-1));
+    $('studyBreadcrumb').textContent = collection ? 'Decks' : displayPath(state.studyPath);
+    const scope = collection ? collection.ids.map(id=>state.cards.find(c=>c.id===id)).filter(Boolean) : getScopeCards(state.studyPath);
     const counts = {
       all: scope.length,
       learning: scope.filter(c => c.status === 'learning').length,
@@ -2434,7 +2532,7 @@ ANS: [A, B, C, or D]
     }
     $('studyEmptyState').classList.add('hidden');
     $('studyCounter').textContent = `${state.studyIndex + 1} / ${state.studyDeckIds.length}`;
-    $('studySavedHint').textContent = state.pin ? "Progress auto-syncs online" : 'Progress saved locally';
+    $('studySavedHint').textContent = !navigator.onLine ? 'Offline - saved locally' : state.pin ? "Progress auto-syncs online" : 'Progress saved locally';
 
     if (state.studyMode === 'flashcard') {
       $('flashcardView').classList.remove('hidden');
@@ -2466,6 +2564,9 @@ ANS: [A, B, C, or D]
     $('flipCardEl').setAttribute('aria-label',state.isFlipped ? 'Answer ' + $('fcBackLetter').textContent + '. ' + $('fcBackText').textContent + '. Flip back.' : $('fcFrontQ').textContent + '. Flip to reveal answer.');
   }
   function renderFlashcard(card) {
+    $('fcNote').textContent=solution(card);
+    $('fcBackLetter').classList.toggle('hidden',!!collection?.formula);
+    if ($('flipCardEl').dataset.card!==card.id)$('scratch').value='';
     if ($('flipCardEl').dataset.card !== card.id) {
       setHints(false);
       // Reset before painting the next card so its answer never flashes.
@@ -2504,6 +2605,7 @@ ANS: [A, B, C, or D]
     $('cnQuestion').textContent = card.q;
 
     const sessionAns = state.clickSession[card.id];
+    $('quizNote').textContent=sessionAns?solution(card):'';
     const optsWrap = $('cnOptions');
     optsWrap.innerHTML = '';
 
@@ -2575,22 +2677,26 @@ ANS: [A, B, C, or D]
     if (state.clickSession[card.id]) return;
     const isCorrect = letter === card.ans;
     state.clickSession[card.id] = { picked: letter, correct: isCorrect };
-    setCardStatus(card, isCorrect ? 'mastered' : 'learning');
+    record(card,isCorrect,'quiz',letter);
     persistCurrentProgress();
     renderStudy();
   }
 
   function renderSummary() {
+    const flash=state.studyMode==='flashcard';
+    $('sumCorrect').nextElementSibling.textContent=flash?'Got It':'Correct';
+    $('sumIncorrect').nextElementSibling.textContent=flash?'Still Learning':'Incorrect';
+    $('sumAccuracy').nextElementSibling.textContent=flash?'Recall':'Accuracy';
     let correct = 0, incorrect = 0, skipped = 0;
     state.studyDeckIds.forEach(id => {
-      const r = state.clickSession[id];
+      const r = (state.studyMode==='flashcard'?ratings:state.clickSession)[id];
       if (!r || r.picked === 'SKIP') skipped++;
       else if (r.correct) correct++;
       else incorrect++;
     });
     const answered = correct + incorrect;
     const acc = answered ? Math.round((correct / answered) * 100) : 0;
-    $('summarySub').textContent = displayPath(state.studyPath);
+    $('summarySub').textContent = (collection?.title || displayPath(state.studyPath)) + (state.studyMode==='flashcard'?' (self-rated)':'');
     $('sumCorrect').textContent = correct;
     $('sumIncorrect').textContent = incorrect;
     $('sumSkipped').textContent = skipped;
@@ -2620,6 +2726,7 @@ ANS: [A, B, C, or D]
 
   $('studyBackBtn').addEventListener('click', () => switchTab('decks'));
   $('modeFlashcardBtn').addEventListener('click', () => {
+    state.summaryOpen=false;
     state.studyMode = 'flashcard';
     state.isFlipped = false;
     persistCurrentProgress();
@@ -2641,7 +2748,7 @@ ANS: [A, B, C, or D]
   $('restartTopicBtn').addEventListener('click', () => {
     state.studyIndex = 0;
     state.isFlipped = false;
-    state.clickSession = {};
+    state.clickSession = {}; ratings={};
     state.summaryOpen = false;
     persistCurrentProgress();
     renderStudy();
@@ -2676,14 +2783,12 @@ ANS: [A, B, C, or D]
   $('fcLearningBtn').addEventListener('click', () => {
     const c = getCurrentCard();
     if (!c) return;
-    setCardStatus(c, 'learning');
-    goNextCard();
+    rated(c,false);
   });
   $('fcGotItBtn').addEventListener('click', () => {
     const c = getCurrentCard();
     if (!c) return;
-    setCardStatus(c, 'mastered');
-    goNextCard();
+    rated(c,true);
   });
 
   // Click-Next controls
@@ -2693,24 +2798,26 @@ ANS: [A, B, C, or D]
     const c = getCurrentCard();
     if (!c || state.clickSession[c.id]) return;
     state.clickSession[c.id] = { picked: 'SKIP', correct: false };
+    record(c,false,'quiz','SKIP');
     persistCurrentProgress();
     renderStudy();
   });
 
   // Summary controls
   $('sumRetryMissedBtn').addEventListener('click', () => {
+    state.isFlipped=false;
     state.studyDeckIds = state.studyDeckIds.filter(id => {
-      const r = state.clickSession[id];
+      const r = (state.studyMode==='flashcard'?ratings:state.clickSession)[id];
       return !r || !r.correct;
     });
     state.studyIndex = 0;
-    state.clickSession = {};
+    state.clickSession = {}; ratings={};
     state.summaryOpen = false;
     renderStudy();
   });
   $('sumStudyAgainBtn').addEventListener('click', () => {
     state.studyIndex = 0;
-    state.clickSession = {};
+    state.clickSession = {}; ratings={};
     state.summaryOpen = false;
     state.isFlipped = false;
     renderStudy();
@@ -2719,7 +2826,7 @@ ANS: [A, B, C, or D]
 
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
-    if (document.body.classList.contains('locked') || state.activeTab !== 'study') return;
+    if (studio.open || document.body.classList.contains('locked') || state.activeTab !== 'study') return;
     if (e.key === 'Enter' && e.target === $('flipCardEl')) { e.preventDefault(); $('flipCardEl').click(); return; }
     if (e.target.closest('#lockApp,#choicesToggle,#themeToggleBtn,#headerSyncPill')) return;
     const tag = (e.target && e.target.tagName) || '';
@@ -2734,11 +2841,9 @@ ANS: [A, B, C, or D]
         state.isFlipped = !state.isFlipped;
         updateFlip();
       } else if (e.key === '1') {
-        setCardStatus(card, 'learning');
-        goNextCard();
+        rated(card,false);
       } else if (e.key === '2') {
-        setCardStatus(card, 'mastered');
-        goNextCard();
+        rated(card,true);
       } else if (e.key === 'ArrowRight') {
         goNextCard();
       } else if (e.key === 'ArrowLeft') {
@@ -2826,7 +2931,7 @@ ANS: [A, B, C, or D]
     // Strip markdown code fences
     text = text.replace(/```[a-zA-Z]*\n?/g, '').replace(/```/g, '').trim();
 
-    // Silent JSON array fallback (ignores any explanation/exp fields)
+    // Silent JSON array fallback with optional solution and formula tag
     if (text.startsWith('[')) {
       try {
         const arr = JSON.parse(text);
@@ -2842,7 +2947,7 @@ ANS: [A, B, C, or D]
             const q = String(item.q ?? item.question ?? '').trim();
             const ans = ansMatch ? ansMatch[0] : '';
             const valid = !!(q && a && b && c && d && ans);
-            return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing question, options A\u2013D, or valid ANS (A\u2013D)' };
+            return { q, a, b, c, d, ans, valid, note:item.solution??item.explanation??item.exp??'', formula:item.formula, issue: valid ? '' : 'Missing question, options A\u2013D, or valid ANS (A\u2013D)' };
           });
         }
       } catch { /* fall through to plain text parser */ }
@@ -2879,12 +2984,17 @@ ANS: [A, B, C, or D]
 
     return blocks.map(bLines => {
       let qLines = [], opts = { A: [], B: [], C: [], D: [] }, ans = '';
-      let mode = 'q';
+      let mode = 'q',note='',formula;
 
       bLines.forEach(rawLine => {
         const line = rawLine.trim();
         if (!line) return;
 
+        const sol=line.match(/^(?:SOLUTION|EXPLANATION|EXP)\s*:\s*(.*)$/i);
+        if(sol){note=sol[1];mode='solution';return}
+        const tag=line.match(/^FORMULA\s*:\s*(yes|no|true|false)$/i);
+        if(tag){formula=/^(yes|true)$/i.test(tag[1]);mode='done';return}
+        if(mode==='solution'){note+='\n'+line;return}
         const ansMatch = line.match(/^(?:ANS|ANSWER|KEY)\s*[:\-]\s*\(?([A-Da-d])\)?(?:[\.\)\s].*)?$/i);
         if (ansMatch) {
           ans = ansMatch[1].toUpperCase();
@@ -2915,7 +3025,7 @@ ANS: [A, B, C, or D]
       if (!a || !b || !c || !d) missing.push('options A\u2013D');
       if (!['A', 'B', 'C', 'D'].includes(ans)) missing.push('valid ANS');
       const valid = missing.length === 0;
-      return { q, a, b, c, d, ans, valid, issue: valid ? '' : 'Missing ' + missing.join(', ') };
+      return { q, a, b, c, d, ans, valid, note, formula, issue: valid ? '' : 'Missing ' + missing.join(', ') };
     });
   }
 
@@ -3003,6 +3113,7 @@ ANS: [A, B, C, or D]
       });
       state.cards.push(card);
       queueUpsertCard(card);
+      if(item.note || item.formula!==undefined)saveExtra(card,item.note,item.formula===undefined?extra(card).formula:/^(yes|true|1)$/i.test(String(item.formula)));
     });
     rememberRecentPath(path);
     state.lastImportedPath = path;
@@ -3045,6 +3156,8 @@ ANS: [A, B, C, or D]
     });
     state.cards.push(card);
     queueUpsertCard(card);
+    saveExtra(card,$('singleNote').value,$('singleFormula').checked);
+    $('singleNote').value='';$('singleFormula').checked=false;
     rememberRecentPath(path);
     scheduleSync(false);
     showToast('Card saved!', 'success');
@@ -3151,7 +3264,7 @@ ANS: [A, B, C, or D]
         <div class="field-group"><label class="field-label">Option C</label><input id="edC" class="input" value="${escapeHtml(card.c)}"></div>
         <div class="field-group"><label class="field-label">Option D</label><input id="edD" class="input" value="${escapeHtml(card.d)}"></div>
       </div>
-      <div class="field-group"><label class="field-label">Correct Answer</label>
+      <div class="field-group"><label for="edNote" class="field-label">Worked solution</label><textarea maxlength="12000" class="textarea" id="edNote" rows="3">${escapeHtml(extra(card).note)}</textarea><label><input type="checkbox" id="edFormula" ${extra(card).formula?'checked':''}> Formula card</label></div><div class="field-group"><label class="field-label">Correct Answer</label>
         <div class="ans-selector" id="edAnsSel">
           ${['A','B','C','D'].map(L => `<button type="button" data-ans="${L}" class="${L === pickedAns ? 'active' : ''}">${L}</button>`).join('')}
         </div>
@@ -3163,6 +3276,7 @@ ANS: [A, B, C, or D]
         label: 'Save Changes',
         className: 'btn-primary',
         onClick: () => {
+          card=state.cards.find(c=>c.id===card.id)||card;
           card.path = normalizePath($('edPath').value) || 'General';
           card.q = $('edQ').value.trim();
           card.a = $('edA').value.trim();
@@ -3170,6 +3284,7 @@ ANS: [A, B, C, or D]
           card.c = $('edC').value.trim();
           card.d = $('edD').value.trim();
           card.ans = pickedAns;
+          saveExtra(card,$('edNote').value,$('edFormula').checked);
           card.updatedAt = nowIso();
           queueUpsertCard(card);
           scheduleSync(false);
@@ -3206,7 +3321,7 @@ ANS: [A, B, C, or D]
     });
     // Move matching progress keys
     Object.keys({ ...state.progress }).forEach(pKey => {
-      if (pKey !== ALL_PATH && isPathUnder(pKey, oldPrefix)) {
+      if (!pKey.startsWith(PREFIX) && pKey !== ALL_PATH && isPathUnder(pKey, oldPrefix)) {
         const newKey = newPrefix + pKey.slice(oldPrefix.length);
         const moved = { ...state.progress[pKey], path: newKey, updatedAt: ts };
         delete state.progress[pKey];
@@ -3239,7 +3354,7 @@ ANS: [A, B, C, or D]
           targets.forEach(c => queueDeleteCard(c.id));
           state.cards = state.cards.filter(c => !isPathUnder(c.path, prefix));
           Object.keys({ ...state.progress }).forEach(k => {
-            if (k !== ALL_PATH && isPathUnder(k, prefix)) {
+            if (!k.startsWith(PREFIX) && k !== ALL_PATH && isPathUnder(k, prefix)) {
               delete state.progress[k];
               queueDeleteProgress(k);
             }
@@ -3323,7 +3438,7 @@ ANS: [A, B, C, or D]
 
   // Backup & Reset
   $('exportJsonBtn').addEventListener('click', () => {
-    const payload = { version: 1, exportedAt: nowIso(), cards: state.cards, progress: state.progress };
+    const payload = { version: 2, exportedAt: nowIso(), cards: state.cards, progress: state.progress };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -3350,6 +3465,7 @@ ANS: [A, B, C, or D]
             className: 'btn-primary',
             onClick: () => {
               const map = new Map(state.cards.map(c => [c.id, c]));
+              restoreProgress(data.progress);
               incoming.forEach(r => {
                 const sc = sanitizeCard(r);
                 map.set(sc.id, sc);
@@ -3366,6 +3482,7 @@ ANS: [A, B, C, or D]
             className: 'btn-red',
             onClick: () => {
               state.cards.forEach(c => queueDeleteCard(c.id));
+              restoreProgress(data.progress);
               state.cards = incoming.map(r => {
                 const sc = sanitizeCard(r);
                 queueUpsertCard(sc);
@@ -3407,7 +3524,7 @@ ANS: [A, B, C, or D]
   });
 
   $('resetMasteryBtn').addEventListener('click', () => {
-    openModal('Reset All Mastery Progress?', '<p class="muted">Sets every card back to Unseen. Cards and folders remain untouched.</p>', [
+    openModal('Reset All Mastery Progress?', '<p class="muted">Sets every card back to Unseen and makes it due now. Your review history, solutions and mistakes stay saved.</p>', [
       { label: 'Cancel' },
       {
         label: 'Reset All',
@@ -3416,6 +3533,7 @@ ANS: [A, B, C, or D]
           const ts = nowIso();
           state.cards.forEach(c => {
             c.status = 'unseen';
+            writeMeta('review:'+cardKey(c),{...stats(c),level:0,due:0});
             c.updatedAt = ts;
             queueCardStatus(c);
           });
@@ -3428,6 +3546,304 @@ ANS: [A, B, C, or D]
   });
 
   /* ==================== INIT ==================== */
+
+  // Reserved Progress rows keep the existing Apps Script contract.
+  const PREFIX = '__bf2__:', E = escapeHtml, dayMs=86400000;
+  function readMeta(key) {
+    try {
+      const obj=JSON.parse(state.progress[PREFIX+key]?.lastCardId || '{}');
+      return obj && typeof obj==='object' ? obj : {};
+    } catch {return {}}
+  }
+  function writeMeta(key,value) {
+    const path=PREFIX+key;
+    const updatedAt=new Date(Math.max(Date.now(),(Date.parse(state.progress[path]?.updatedAt)||0)+1)).toISOString();
+    const row=sanitizeProgress({path,lastCardId:JSON.stringify(value),updatedAt});
+    state.progress[path]=row;
+    queueProgress(row);
+  }
+  function restoreProgress(rows) {
+    for (const r of Object.values(rows || {})) {
+      if (!r || !r.path || ['__proto__','constructor','prototype'].includes(r.path)) continue;
+      const p=sanitizeProgress(r);
+      if(state.progress[p.path]?.updatedAt >= p.updatedAt) continue;
+      state.progress[p.path]=p;
+      queueProgress(p);
+    }
+  }
+  function dayKey(d=new Date()){
+    return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  }
+  const cardKey=c=>encodeURIComponent(c.id);
+  const stats=c=>readMeta('review:'+cardKey(c));
+  const plan=()=>({goal:20,date:'',...readMeta('plan')});
+  const dayStats=k=>readMeta('day:'+k);
+  const sampleNotes=[
+    '1. The shear stress at radius r is Tr/J. It is greatest at r = d/2.\n2. Substitute J = \u03c0d\u2074/32 for a solid shaft.\n3. Simplify T(d/2)/J to 16T/(\u03c0d\u00b3).',
+    '1. For a circle, the two centroidal area moments are equal, each \u03c0d\u2074/64.\n2. The polar moment is their sum, J = \u03c0d\u2074/32.',
+    '1. Torque produces a tangential force at the shaft surface.\n2. Check shear across the key section and bearing pressure on its loaded side.',
+    '1. Find the enthalpy rise from feedwater to steam in kJ/kg.\n2. Divide by the latent heat of evaporation at 100 \u00b0C, approximately 2257 kJ/kg.',
+    '1. Flue gas still contains useful heat after leaving the boiler.\n2. The economizer transfers it to feedwater, reducing the heat required in the boiler.',
+    '1. Saturated vapor enters the superheater.\n2. Further heating at nearly constant pressure raises its temperature above saturation.',
+    '1. Mechanical horsepower is about 745.7 J/s.\n2. Multiply by 60 s/min and divide by 1055 J/Btu to get about 42.4 Btu/min.',
+    '1. Efficiency is 1 minus rejected heat divided by absorbed heat.\n2. For a reversible Carnot cycle this ratio is T_L/T_H. Use absolute temperatures.\n3. Efficiency = 1 \u2212 T_L/T_H.'
+  ];
+  function extra(c) {
+    const i=SAMPLE_CARDS.findIndex(s=>s.q===c.q && s.ans===c.ans && s[s.ans.toLowerCase()]===c[c.ans.toLowerCase()]);
+    const x=readMeta('note:'+cardKey(c));
+    return {note:String(x.note ?? sampleNotes[i] ?? ''),formula:x.formula ?? ([0,1,7].includes(i)||/\b(formula|equation|expression)\b/i.test(c.q))};
+  }
+  function saveExtra(c,note,formula) {
+    writeMeta('note:'+cardKey(c),{note:String(note||'').trim().slice(0,12000),formula:!!formula});
+  }
+  function solution(c) {
+    const text=extra(c).note;
+    return text ? 'Solution\n'+text : '';
+  }
+  function record(c,ok,kind,picked='',defer=false) {
+    const s=stats(c), at=Date.now(), today=dayKey(), d=dayStats(today);
+    const intervals=[1,3,7,14,30,60];
+    const level=ok ? Math.min(intervals.length,(s.level||0)+(s.due>at && s.level ? 0:1)) : 0;
+    const due=new Date(at);
+    if(level) due.setDate(due.getDate()+intervals[level-1]);
+    else due.setMinutes(due.getMinutes()+10);
+    const scored=kind==='quiz'||kind==='exam';
+    const r={...s,level,due:+due,at,attempts:(s.attempts||0)+1,
+      graded:(s.graded||0)+Number(scored),correct:(s.correct||0)+Number(scored&&ok)};
+    if(!ok){
+      r.missed=true; r.lastMiss=at; r.wrong=picked; r.source=kind;
+      r.misses=(s.misses||0)+1;
+    }else if(scored || !s.wrong) r.missed=false;
+    writeMeta('review:'+cardKey(c),r);
+    writeMeta('day:'+today,{count:(d.count||0)+1,graded:(d.graded||0)+Number(scored),correct:(d.correct||0)+Number(scored&&ok)});
+    if(!defer) setCardStatus(c,ok?'mastered':'learning');
+  }
+  const dueCards=()=>state.cards.filter(c=>(stats(c).due||0)<=Date.now()).sort((a,b)=>(stats(a).due||Infinity)-(stats(b).due||Infinity));
+  const errors=()=>state.cards.filter(c=>stats(c).missed).sort((a,b)=>stats(b).lastMiss-stats(a).lastMiss);
+  const formulaCards=()=>state.cards.filter(c=>extra(c).formula);
+  function updateToday(){
+    const p=plan(), today=dayKey(), count=dayStats(today).count||0, due=dueCards();
+    const fresh=due.filter(c=>!stats(c).due).length;
+    const date=new Date();
+    let streak=0;
+    if(!count)date.setDate(date.getDate()-1);
+    while(dayStats(dayKey(date)).count>0 && streak<36500){streak++;date.setDate(date.getDate()-1)}
+    $('todayStamp').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+    $('todayCount').textContent=due.length ? due.length+' card'+(due.length===1?'':'s')+' to review' : state.cards.length?'All caught up':'Build your first deck';
+    const next=state.cards.reduce((n,c)=>Math.min(n,stats(c).due||Infinity),Infinity);
+    $('nextDue').textContent=due.length? (due.length-fresh)+' due  \u00b7  '+fresh+' new' : isFinite(next)?'Next review '+new Date(next).toLocaleString():'Import questions to start practicing.';
+    $('dueBtn').disabled=!due.length && !!state.cards.length;
+    $('dueBtn').textContent=state.cards.length?'Review now \u2192':'Import cards \u2192';
+    $('dial').style.setProperty('--pct',Math.min(100,100*count/p.goal)+'%');
+    $('dailyN').textContent=count;
+    $('goalLabel').textContent='Daily goal \u00b7 '+p.goal+' reviews';
+    $('streak').textContent=streak+'-day study streak';
+    const days=Math.round((Date.parse(p.date)-Date.parse(today))/dayMs);
+    $('countdown').textContent=!p.date?'Set your exam date':days>0?days+' day'+(days===1?'':'s')+' until exam':days===0?'Exam day':'Exam date passed';
+    $('errorCount').textContent=errors().length+' to retry';
+    $('formulaCount').textContent=formulaCards().length+' cards';
+  }
+  const studio=$('studio'), body=$('studioBody');
+  function panel(title,html,testing=false){
+    $('studioTitle').textContent=title;
+    $('studioClose').classList.toggle('hidden',testing);
+    body.innerHTML=html;
+    if(!studio.open)studio.showModal();
+    studio.scrollTop=0;
+  }
+  $('studioClose').onclick=()=>studio.close();
+  $('planBtn').onclick=()=>{
+    const p=plan();
+    panel('Study settings',`<form id="planner">
+    <label>Daily target in reviews<input class="input" id="target" type="number" required min="1" max="999" value="${E(p.goal)}"></label>
+    <label>Board exam date (optional)<input class="input" id="examDate" type="date" value="${E(p.date)}"></label>
+    <p class="muted">Each rated or answered card counts toward your goal, including skipped quiz questions. Study at least once a day to keep your streak. Days use this device's local time.</p>
+    <div class="study-note">Review schedule\nMissed cards return in 10 minutes. Successful reviews move to 1, 3, 7, 14, 30 and 60 days. Early practice does not advance the interval.</div>
+    <button class="btn btn-primary">Save settings</button></form>`);
+    $('planner').onsubmit=e=>{
+      e.preventDefault();
+      writeMeta('plan',{goal:Number($('target').value),date:$('examDate').value});
+      scheduleSync();studio.close();updateToday();
+    };
+  };
+  let collection=null, ratings={};
+  function customStudy(title,cards,mode='flashcard',formula=false) {
+    if(!cards.length)return;
+    studio.close();
+    collection={title,ids:cards.map(c=>c.id),formula};
+    ratings={};
+    state.studyPath=ALL_PATH;state.studyDeckIds=[...collection.ids];state.studyIndex=0;
+    state.studyFilter='all';state.studyMode=mode;state.clickSession={};state.studyShuffled=false;
+    state.isFlipped=state.summaryOpen=false;
+    setHints(false);
+    $('scratch').value='';
+    switchTab('study'); window.scrollTo(0,0);
+  }
+  $('dueBtn').onclick=()=>state.cards.length?customStudy('Scheduled review',dueCards()):switchTab('import');
+  $('exitCollection').onclick=()=>{collection=null;startStudy(ALL_PATH)};
+  $('formulaBtn').onclick=()=>{
+    const cards=formulaCards();
+    if(cards.length)customStudy('Formula recall',cards,'flashcard',true);
+    else panel('Formula recall','<p>Open Manage &amp; Sync, edit a card and select Formula card. You can also mark a new card during import.</p>');
+  };
+  function rated(c,ok){
+    ratings[c.id]={correct:ok,picked:ok?'Known':'Again'};
+    record(c,ok,collection?.formula?'formula':'recall');
+    goNextCard();
+  }
+  function reviewLine(c,picked){
+    const answer=c[c.ans.toLowerCase()];
+    const your=/^[ABCD]$/.test(picked)?picked+'  '+c[picked.toLowerCase()]:picked==='SKIP'?'Skipped':'Marked still learning';
+    return `<div class="feedback">Your response: ${E(your)}</div><div class="good">Answer: ${E(c.ans)}  ${E(answer)}</div>${solution(c)?'<p class="study-note">'+E(solution(c))+'</p>':''}`;
+  }
+  $('mistakeBtn').onclick=()=>{
+    const cards=errors();
+    panel('Mistake notebook',`<p class="muted">Wrong answers, skips and cards marked Still Learning appear here. Answer correctly in a quiz to clear a mistake.</p>
+    ${cards.length?'<button class="btn btn-primary" id="retryAll">Retry all ('+cards.length+')</button>':'<p class="study-note">No mistakes waiting for review.</p>'}
+    ${cards.map((c,i)=>`<article class="studio-row"><div class="spread"><small class="muted">${E(displayPath(c.path))}</small><span class="badge">${stats(c).misses} missed</span></div><strong>${E(c.q)}</strong>
+    <details><summary>Review answer</summary><div>${reviewLine(c,stats(c).wrong)}</div></details>
+    <div class="studio-actions"><button class="btn btn-sm" data-resolve="${i}">Mark resolved</button><button class="btn btn-sm" data-retry="${i}">Retry</button></div></article>`).join('')}`);
+    if(cards.length)$('retryAll').onclick=()=>customStudy('Mistake review',cards,'click');
+    body.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>customStudy('Mistake review',[cards[b.dataset.retry]],'click'));
+    body.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=()=>{
+      const c=cards[b.dataset.resolve];
+      writeMeta('review:'+cardKey(c),{...stats(c),missed:false});scheduleSync();updateToday();$('mistakeBtn').click();
+    });
+  };
+  function percent(n,t){return t?Math.round(n/t*100)+'%':'No attempts'}
+  function bar(n,t){return `<div class="track"><div style="width:${t?Math.min(n/t*100,100):0}%"></div></div>`}
+  $('statsBtn').onclick=()=>{
+    const groups=new Map();
+    let right=0,total=0;
+    for(const c of state.cards){
+      const s=stats(c), g=groups.get(c.path)||{name:c.path,right:0,n:0,cards:[]};
+      g.right+=s.correct||0;g.n+=s.graded||0;g.cards.push(c);groups.set(c.path,g);
+      right+=s.correct||0;total+=s.graded||0;
+    }
+    const rows=[...groups.values()].sort((a,b)=>(a.n?a.right/a.n:2)-(b.n?b.right/b.n:2));
+    const history=Object.keys(state.progress).filter(k=>k.startsWith(PREFIX+'exam:')).map(k=>readMeta(k.slice(PREFIX.length))).sort((a,b)=>b.at-a.at);
+    panel('Performance insights',`<div class="spread"><div><div class="kicker">Quiz &amp; exam accuracy</div><div class="metric">${percent(right,total)}</div></div><b>${right} / ${total} correct</b></div>
+    <p class="muted">Lowest accuracy first. Skipped questions count as misses. Self-rated flashcards and formula practice affect your goal and schedule, not quiz accuracy.</p>
+    ${rows.map((g,i)=>`<div class="studio-row"><strong>${E(displayPath(g.name))}</strong>${bar(g.right,g.n)}<div class="spread"><span>${percent(g.right,g.n)} &middot; ${g.right}/${g.n}</span><button class="btn btn-sm" data-drill="${i}">Practice</button></div></div>`).join('')}
+    <h3>Last 7 days</h3>${Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);const n=dayStats(dayKey(d)).count||0;return `<div><div class="spread"><small>${d.toLocaleDateString()}</small><small>${n} reviews</small></div>${bar(n,plan().goal)}</div>`}).join('')}
+    <h3>Mock exam history</h3>${history.map(x=>`<div class="spread"><span>${new Date(x.at).toLocaleDateString()} &middot; ${E(x.topic)}</span><b>${Number(x.right)}/${Number(x.total)} &middot; ${percent(+x.right,+x.total)}</b></div>`).join('')||'<p>No completed exams yet.</p>'}`);
+    body.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>customStudy(rows[b.dataset.drill].name,rows[b.dataset.drill].cards,'click'));
+  };
+
+
+  const EXAM_KEY='boardflip_exam_v2';
+  let exam=null,clock=null;
+  function saveExam(){localStorage.setItem(EXAM_KEY,JSON.stringify(exam))}
+  studio.addEventListener('cancel',e=>{if(exam)e.preventDefault()});
+  $('mockBtn').onclick=()=>{
+    if(exam)return drawExam();
+    if(!state.cards.length)return panel('Mock exam','<p>Import some cards to create an exam.</p>');
+    const paths=[...new Set(state.cards.flatMap(c=>c.path.split(' > ').map((_,i)=>c.path.split(' > ').slice(0,i+1).join(' > '))))].sort();
+    panel('Mock exam',`<form id="examSetup">
+      <label>Question pool<select class="select" id="pool"><option value="">All decks</option>${paths.map(p=>`<option value="${E(p)}">${E(displayPath(p))}</option>`).join('')}</select></label>
+      <div class="grid-2"><label>Questions<input class="input" type="number" id="amount" min="1" required></label>
+      <label>Minutes<input class="input" type="number" id="minutes" min="1" max="300" required value="30"></label></div>
+      <div id="poolSize" class="muted"></div>
+      <p class="study-note">Questions are randomized without repeats. Change answers until you submit. The timer continues during a refresh. Unanswered questions count as incorrect. Solutions appear after submission.</p>
+      <button class="btn btn-primary">Start timed exam</button></form>`);
+    const pool=()=>getScopeCards($('pool').value || ALL_PATH);
+    $('pool').onchange=()=>{const size=pool().length;$('amount').max=size;$('amount').value=Math.min(size,50);$('poolSize').textContent=size+' cards available'};
+    $('pool').onchange();
+    $('examSetup').onsubmit=e=>{
+      e.preventDefault();
+      const cards=pool();
+      for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]]}
+      const items=cards.slice(0,+$('amount').value);
+      exam={id:uid(),url:state.gasUrl,topic:$('pool').value||'All decks',items,answers:items.map(()=>''),pos:0,end:Date.now()+60000*Number($('minutes').value)};
+      saveExam();runExam();
+    };
+  };
+  function resumeExam(){
+    const old=parseJson(EXAM_KEY,null);
+    if(old?.items?.length && old.url===state.gasUrl && Array.isArray(old.answers)){
+      exam=old;runExam();
+    }
+  }
+  function runExam(){
+    clearInterval(clock);
+    clock=setInterval(tick,250);
+    drawExam();
+  }
+  function tick(){
+    if(!exam)return;
+    const left=Math.ceil((exam.end-Date.now())/1000);
+    if(left<=0)return finishExam(true);
+    if($('timer')){
+      $('timer').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+      if(left<=60)$('timer').style.color='var(--red)';
+    }
+  }
+  function drawExam(){
+    if(!exam)return;
+    if(Date.now()>=exam.end)return finishExam(true);
+    const {items,answers,pos}=exam,c=items[pos],n=items.length,done=answers.filter(Boolean).length;
+    panel('Mock exam',`<div class="spread"><b>Question ${pos+1} of ${n}</b><span id="timer" role="timer"></span></div>
+      ${bar(done,n)}
+      <h3>${E(c.q)}</h3>
+      <div class="quiz-options">${['A','B','C','D'].map(l=>`<button data-pick="${l}" aria-pressed="${answers[pos]===l}" class="quiz-opt ${answers[pos]===l?'chosen':''}"><span class="opt-letter">${l}</span><span>${E(c[l.toLowerCase()])}</span></button>`).join('')}</div>
+      <div class="studio-actions"><button class="btn" id="before" ${pos===0?'disabled':''}>Previous</button><button class="btn btn-primary" id="after">${pos===n-1?'Review':'Next'} &rarr;</button></div>
+      <div class="spread"><span class="muted">${done} answered &middot; ${n-done} left</span><button class="btn btn-sm" id="submitExam">Submit exam</button></div>
+      <div class="jump">${answers.map((a,i)=>`<button class="btn ${a?'btn-primary':''}" aria-current="${i===pos}" data-jump="${i}">${i+1}</button>`).join('')}</div>`,true);
+    tick();
+    body.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+      if(Date.now()>=exam.end)return finishExam(true);
+      exam.answers[pos]=b.dataset.pick;saveExam();drawExam();
+      body.querySelector('[data-pick="'+b.dataset.pick+'"]')?.focus({preventScroll:true});
+    });
+    function jump(i){exam.pos=i;saveExam();drawExam()}
+    body.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jump(+b.dataset.jump));
+    $('before').onclick=()=>jump(pos-1);
+    $('after').onclick=()=>pos<n-1?jump(pos+1):check();
+    $('submitExam').onclick=check;
+    function check(){
+      panel('Submit exam?',`<div class="spread"><strong>${done} of ${n} answered</strong><span id="timer"></span></div>
+      <p>${done<n?'Unanswered questions will count as incorrect. Select a number to return to it.':'You can still change your answers before submitting.'}</p>
+      <div class="jump">${answers.map((a,i)=>`<button class="btn ${a?'btn-primary':''}" data-back="${i}">${i+1} &middot; ${a||'?'}</button>`).join('')}</div>
+      <div class="studio-actions"><button class="btn" id="backExam">Go back</button><button class="btn btn-primary" id="grade">Submit and score</button></div><button class="btn btn-sm" id="abandon">Discard attempt without scoring</button>`,true);
+      body.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>jump(+b.dataset.back));
+      $('backExam').onclick=drawExam;
+      $('abandon').onclick=()=>{
+        if(!confirm('Discard these answers and exit the exam?') || !exam)return;
+        clearInterval(clock);exam=null;localStorage.removeItem(EXAM_KEY);studio.close();
+      };
+      $('grade').onclick=()=>finishExam(false);
+      tick();
+    }
+  }
+  function finishExam(timeout){
+    if(!exam)return;
+    clearInterval(clock);
+    const {items,answers,topic,id}=exam;
+    exam=null;
+    const missed=[], lookup=new Map(state.cards.map(c=>[c.id,c]));
+    let right=0;
+    const graded=!!readMeta('exam:'+id).at;
+    items.forEach((snapshot,i)=>{
+      const ok=answers[i]===snapshot.ans;
+      if(ok)right++;
+      const c=lookup.get(snapshot.id);
+      if(!c||graded)return;
+      if(!ok)missed.push(c);
+      record(c,ok,'exam',answers[i]||'SKIP',true);
+      c.status=ok?'mastered':'learning';c.updatedAt=nowIso();queueCardStatus(c);
+    });
+    if(!graded)writeMeta('exam:'+id,{topic,right,total:items.length,at:Date.now()});
+    scheduleSync();
+    localStorage.removeItem(EXAM_KEY);
+    renderDecks();
+    panel(timeout?'Time is up':'Exam results',`<div class="spread"><div class="metric">${percent(right,items.length)}</div><b>${right} of ${items.length} correct</b></div>${bar(right,items.length)}
+    <p>${answers.filter(a=>!a).length} unanswered &middot; ${items.length-right} missed</p>
+    ${missed.length?'<button id="retryExam" class="btn btn-primary">Practice missed questions</button>':''}
+    ${items.map((c,i)=>`<details class="studio-row" ${answers[i]!==c.ans?'open':''}><summary><span class="${answers[i]===c.ans?'good':'bad'}">${i+1}. ${answers[i]===c.ans?'Correct':'Missed'}</span> &middot; ${E(c.q)}</summary><div>${reviewLine(c,answers[i]||'SKIP')}</div></details>`).join('')}`);
+    if(missed.length)$('retryExam').onclick=()=>customStudy('Exam review',missed,'click');
+  }
+  setInterval(()=>{if(state.pin && state.activeTab==='decks' && !studio.open)updateToday()},30000);
+
   const sessionKey = 'boardflip_tab_login_v1';
   function forgetPin() {
     try { sessionStorage.removeItem(sessionKey); } catch {}
@@ -3485,6 +3901,7 @@ ANS: [A, B, C, or D]
       $('brandBtn').focus({preventScroll:true});
       window.scrollTo(0,0);
       if (outboxCount()) runFullSync();
+      resumeExam();
     } catch (err) {
       forgetPin();
       state.pin = '';
