@@ -1067,6 +1067,43 @@ body:has(#studio[open]){overflow:hidden}
 #fcNote{max-height:220px;overflow:auto}
 #studio .feedback{color:var(--text-muted);white-space:pre-wrap}
 @media(max-width:740px){.tools{grid-template-columns:1fr 1fr}.tools button{padding:14px 10px;gap:8px}.daily{padding:20px;flex-wrap:wrap}.daily-copy{width:100%}#planBtn{padding:12px 14px;gap:14px;width:100%}.goalDial{width:64px;height:64px}.goalDial strong{width:54px;height:54px;font-size:18px}#planBtn u{margin-top:0}#studioBody,.studio-head{padding:15px}#studio .studio-actions .btn{padding:9px 11px}.studio-head h2{font-size:18px}.tools svg{width:31px;height:31px;padding:5px}.tools button{font-size:13px}.tools small{font-size:11px}}
+#destination{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#destination .field-label{margin:0}
+.branch-box{border:1px solid var(--border-strong);border-radius:14px;overflow:hidden;min-width:0}
+.branch-tools,.branch-input,.path-row,.path-name,.choice-tools,.auto-label{display:flex;align-items:center;gap:10px}
+.branch-tools{padding:10px 12px;border-bottom:1px solid var(--border)}
+.branch-tools .input,.branch-input .input{min-width:0;flex:1;padding:9px 12px}
+#branches{max-height:265px;overflow:auto;overscroll-behavior:contain;padding:8px 10px;scrollbar-width:thin}
+.path-row{gap:0;position:relative;border-radius:8px;min-height:39px}
+.path-row:hover{background:var(--surface-2)}
+.path-row.selected{background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary);color:var(--primary)}
+.path-indent{margin-left:16px;padding-left:12px;border-left:1px solid var(--border-strong)}
+.path-indent>.path-row:before{position:absolute;left:-12px;top:50%;content:"";width:12px;border-top:1px solid var(--border-strong)}
+.path-toggle,.path-name{border:0;background:none;color:inherit;text-align:left}
+.path-toggle{padding:0;width:32px;flex-shrink:0;height:38px;display:grid;place-items:center;color:var(--text-muted)}
+.path-toggle svg{transition:transform .16s}
+.path-toggle[aria-expanded=true] svg{transform:rotate(90deg)}
+.path-name{min-width:0;flex:1;font-size:14px;font-weight:600;min-height:39px;padding:7px 10px 7px 2px}
+.path-name span{overflow-wrap:anywhere}
+.path-name svg{flex-shrink:0;color:var(--primary)}
+.path-name small{margin-left:auto;font-size:12px;color:var(--text-muted);font-weight:500}
+.path-name[aria-pressed=true] small{color:var(--primary);font-weight:750}
+.branch-footer{background:var(--surface-2);padding:14px;border-top:1px solid var(--border)}
+.chosen-path{flex:1 1 240px;min-width:0}
+#importBreadcrumbPreview{font-weight:650;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+#branchForm{border-top:1px solid var(--border-strong);padding-top:12px;margin-top:12px;overflow-wrap:anywhere}
+.branch-input{margin-top:6px;flex-wrap:wrap}
+#branchError{color:var(--red);font-size:13px;margin-top:4px}
+#typePath summary{color:var(--text-muted);font-size:13px;cursor:pointer;width:fit-content}
+#typePath input{margin-top:7px}
+.choice-tools{justify-content:center;gap:18px;flex-wrap:wrap;margin:0 auto 16px}
+.choice-tools #choicesToggle{margin:0}
+.auto-label{gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+#autoChoices{appearance:none;cursor:pointer;width:38px;height:23px;border:1px solid var(--border-strong);border-radius:20px;background:var(--surface-3);padding:2px;margin:0;transition:background .17s}
+#autoChoices:before{content:"";display:block;width:17px;height:17px;background:var(--text-muted);border-radius:50%;transition:transform .17s}
+#autoChoices:checked{background:var(--primary);border-color:var(--primary)}
+#autoChoices:checked:before{transform:translateX(15px);background:white}
+@media(max-width:520px){.path-indent{margin-left:9px;padding-left:7px}.path-indent>.path-row:before{left:-7px;width:7px}.path-name{gap:6px;font-size:13px}.path-toggle{width:25px}.branch-input .input{flex-basis:100%}.branch-tools{padding:8px;gap:5px}.branch-tools .input{padding-inline:7px;font-size:13px}.choice-tools{gap:10px}.auto-label{font-size:13px}#branches{padding:6px}.path-row{min-height:43px}}
 </style>
 </head>
 <body class="locked">
@@ -1301,7 +1338,7 @@ body:has(#studio[open]){overflow:hidden}
           </div>
         </div>
 
-        <label class="field-group hidden" id="formulaScratch">Write your formula from memory<textarea class="textarea" rows="2" id="scratch" placeholder="Compare your work after flipping. Self-rated, not saved."></textarea></label><button class="btn btn-sm" id="choicesToggle" aria-controls="fcFrontOpts" aria-expanded="false">Show choices</button>
+        <label class="field-group hidden" id="formulaScratch">Write your formula from memory<textarea class="textarea" rows="2" id="scratch" placeholder="Compare your work after flipping. Self-rated, not saved."></textarea></label><div class="choice-tools" id="choiceTools"><label class="auto-label"><input type="checkbox" role="switch" id="autoChoices"> Auto-show choices</label><button class="btn btn-sm" id="choicesToggle" aria-controls="fcFrontOpts" aria-expanded="false">Show choices</button></div>
         <div class="fc-actions-bar">
           <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">&#8592; Prev</button>
           <button class="btn btn-amber" id="fcLearningBtn" aria-label="Mark Still Learning">Still Learning</button>
@@ -1368,14 +1405,36 @@ body:has(#studio[open]){overflow:hidden}
           </div>
         </div>
 
-        <!-- Shared Folder Path Input -->
-        <div class="field-group">
-          <label class="field-label" for="importPathInput">Folder Path</label>
-          <input type="text" id="importPathInput" class="input" list="existingPathsList" placeholder="e.g. Machine Design > Prime Review > Shafts > Elements01">
-          <datalist id="existingPathsList"></datalist>
-          <div class="soft" id="importBreadcrumbPreview" style="margin-top:5px;">Preview: &#8212;</div>
-          <div class="chip-row" id="recentPathChips"></div>
+<div class="field-group" id="destination">
+  <div class="spread"><span class="field-label">Folder path</span>
+    <button class="btn btn-sm" id="newRoot">+ New folder</button>
+  </div>
+  <div class="branch-box">
+    <div class="branch-tools">
+      <input class="input" type="search" id="branchFind" placeholder="Find a folder or subtopic" aria-label="Search destination folders">
+      <button class="btn btn-sm" id="expandPaths">Expand all</button>
+    </div>
+    <div id="branches" role="group" aria-label="Choose a destination"></div>
+    <div class="branch-footer">
+      <div class="spread">
+        <div class="chosen-path"><div class="field-label">Adding MCQs to</div>
+          <div id="importBreadcrumbPreview" aria-live="polite"></div>
         </div>
+        <button class="btn btn-sm btn-primary" id="newBranch">+ Add subtopic</button>
+      </div>
+      <form id="branchForm" class="hidden">
+        <label class="field-label" for="branchName" id="branchLabel"></label>
+        <div class="branch-input"><input id="branchName" class="input" maxlength="120" required autocomplete="off" placeholder="Enter a name">
+        <button class="btn btn-sm btn-primary">Create</button><button class="btn btn-sm" type="button" id="branchCancel">Cancel</button></div>
+        <div role="alert" id="branchError"></div>
+      </form>
+    </div>
+  </div>
+  <details id="typePath"><summary>Enter a path manually</summary>
+    <input type="text" aria-label="Folder path" id="importPathInput" class="input" list="existingPathsList" placeholder="Machine Design > Shafts > Set 1">
+    <datalist id="existingPathsList"></datalist>
+  </details>
+</div>
 
         <!-- PASTE AI FORMAT -->
         <div id="importPastePane">
@@ -2253,7 +2312,7 @@ FORMULA: [yes or no]
   /* ==================== DECKS & FOLDER TREE ==================== */
   function getAllUniquePaths() {
     const set = new Set();
-    state.cards.forEach(c => {
+    state.cards.concat(storedFolders().map(path=>({path}))).forEach(c => {
       const parts = c.path.split(' > ');
       let acc = '';
       parts.forEach(p => {
@@ -2264,9 +2323,9 @@ FORMULA: [yes or no]
     return [...set].sort((a, b) => a.localeCompare(b));
   }
 
-  function buildFolderTree(cards) {
+  function buildFolderTree(cards,folders=[]) {
     const root = { children: new Map(), cards: [] };
-    cards.forEach(c => {
+    cards.concat(folders.map(path=>({path,emptyFolder:true}))).forEach(c => {
       const parts = c.path.split(' > ');
       let node = root;
       let acc = '';
@@ -2276,7 +2335,7 @@ FORMULA: [yes or no]
           node.children.set(seg, { name: seg, fullPath: acc, children: new Map(), cards: [] });
         }
         node = node.children.get(seg);
-        node.cards.push(c);
+        if(!c.emptyFolder)node.cards.push(c);
       });
     });
     return root;
@@ -2323,18 +2382,20 @@ FORMULA: [yes or no]
     const treeEl = $('folderTree');
     treeEl.innerHTML = '';
 
-    if (state.cards.length === 0) {
+    const extraFolders=storedFolders();
+    const matches=extraFolders.filter(p=>p.toLowerCase().includes(query));
+    if (!state.cards.length && !extraFolders.length) {
       $('emptyDecksMsg').classList.remove('hidden');
       return;
     }
     $('emptyDecksMsg').classList.add('hidden');
 
-    if (filteredCards.length === 0) {
+    if (!filteredCards.length && !matches.length) {
       treeEl.innerHTML = `<div class="muted" style="text-align:center; padding:18px;">No folders match "${escapeHtml(query)}".</div>`;
       return;
     }
 
-    const root = buildFolderTree(filteredCards);
+    const root = buildFolderTree(filteredCards,matches);
     function renderNode(node, container) {
       const keys = [...node.children.keys()].sort((a, b) => a.localeCompare(b));
       keys.forEach(k => {
@@ -2381,7 +2442,17 @@ FORMULA: [yes or no]
             renderDecks();
           });
         }
-        row.querySelector('.tree-main').addEventListener('click', () => startStudy(child.fullPath));
+        const main=row.querySelector('.tree-main');
+        if(!tot){
+          main.querySelector('.tree-right').textContent='+ Add MCQs';
+          main.setAttribute('aria-label','Add MCQs to '+child.fullPath);
+          main.querySelector('.prog-track').classList.add('hidden');
+        }
+        main.onclick=()=>{
+          if(tot)return startStudy(child.fullPath);
+          switchTab('import');
+          selectBranch(child.fullPath);
+        };
         container.appendChild(row);
 
         if (hasKids && isOpen) {
@@ -2435,7 +2506,7 @@ FORMULA: [yes or no]
   }
 
   function startStudy(path) {
-    collection=null;ratings={};state.studyIndex=0;setHints(false);
+    collection=null;ratings={};state.studyIndex=0;resetChoices();
     state.studyPath = path || ALL_PATH;
     const saved = state.progress[state.studyPath];
     state.studyMode = saved ? saved.lastMode : 'flashcard';
@@ -2479,7 +2550,7 @@ FORMULA: [yes or no]
     $('collectionTitle').textContent=collection?.title||'';
     $('studyFilterPills').classList.toggle('hidden', !!collection);
     $('modeClickBtn').classList.toggle('hidden', !!collection?.formula);
-    $('choicesToggle').classList.toggle('hidden', !!collection?.formula);
+    $('choiceTools').classList.toggle('hidden', !!collection?.formula);
     $('formulaScratch').classList.toggle('hidden', !collection?.formula);
     if(collection?.formula)setHints(false);
     const ids=new Set(state.cards.map(c=>c.id));
@@ -2552,6 +2623,15 @@ FORMULA: [yes or no]
     else { el.textContent = 'Unseen'; }
   }
 
+  const autoKey='boardflip_auto_choices';
+  $('autoChoices').checked=localStorage.getItem(autoKey)==='1';
+  function resetChoices(){
+    setHints(!collection?.formula && $('autoChoices').checked);
+  }
+  $('autoChoices').onchange=()=>{
+    localStorage.setItem(autoKey,$('autoChoices').checked?'1':'0');
+    resetChoices();
+  };
   function setHints(on) {
     $('fcFrontOpts').classList.toggle('hidden', !on);
     $('choicesToggle').setAttribute('aria-expanded',String(on));
@@ -2568,7 +2648,7 @@ FORMULA: [yes or no]
     $('fcBackLetter').classList.toggle('hidden',!!collection?.formula);
     if ($('flipCardEl').dataset.card!==card.id)$('scratch').value='';
     if ($('flipCardEl').dataset.card !== card.id) {
-      setHints(false);
+      resetChoices();
       // Reset before painting the next card so its answer never flashes.
       const flip = $('flipCardEl');
       flip.style.transition = 'none';
@@ -2727,6 +2807,7 @@ FORMULA: [yes or no]
   $('studyBackBtn').addEventListener('click', () => switchTab('decks'));
   $('modeFlashcardBtn').addEventListener('click', () => {
     state.summaryOpen=false;
+    resetChoices();
     state.studyMode = 'flashcard';
     state.isFlipped = false;
     persistCurrentProgress();
@@ -2746,6 +2827,7 @@ FORMULA: [yes or no]
     showToast(state.studyShuffled ? 'Cards shuffled' : 'Shuffle off');
   });
   $('restartTopicBtn').addEventListener('click', () => {
+    resetChoices();
     state.studyIndex = 0;
     state.isFlipped = false;
     state.clickSession = {}; ratings={};
@@ -2805,6 +2887,7 @@ FORMULA: [yes or no]
 
   // Summary controls
   $('sumRetryMissedBtn').addEventListener('click', () => {
+    resetChoices();
     state.isFlipped=false;
     state.studyDeckIds = state.studyDeckIds.filter(id => {
       const r = (state.studyMode==='flashcard'?ratings:state.clickSession)[id];
@@ -2816,6 +2899,7 @@ FORMULA: [yes or no]
     renderStudy();
   });
   $('sumStudyAgainBtn').addEventListener('click', () => {
+    resetChoices();
     state.studyIndex = 0;
     state.clickSession = {}; ratings={};
     state.summaryOpen = false;
@@ -2828,7 +2912,7 @@ FORMULA: [yes or no]
   document.addEventListener('keydown', e => {
     if (studio.open || document.body.classList.contains('locked') || state.activeTab !== 'study') return;
     if (e.key === 'Enter' && e.target === $('flipCardEl')) { e.preventDefault(); $('flipCardEl').click(); return; }
-    if (e.target.closest('#lockApp,#choicesToggle,#themeToggleBtn,#headerSyncPill')) return;
+    if (e.target.closest('#lockApp,#choiceTools,#themeToggleBtn,#headerSyncPill')) return;
     const tag = (e.target && e.target.tagName) || '';
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
     if (state.summaryOpen) return;
@@ -2866,34 +2950,156 @@ FORMULA: [yes or no]
   /* ==================== IMPORT TAB ==================== */
   $('aiPromptText').textContent = AI_PROMPT;
 
-  function renderImportMeta() {
-    const paths = getAllUniquePaths();
-    $('existingPathsList').innerHTML = paths.map(p => `<option value="${escapeHtml(p)}"></option>`).join('');
-    updateBreadcrumbPreview();
-    const recent = [...new Set([...state.recentPaths, ...paths])].slice(0, 6);
-    const chips = $('recentPathChips');
-    chips.innerHTML = '';
-    recent.forEach(p => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.textContent = displayPath(p);
-      btn.onclick = () => {
-        $('importPathInput').value = p;
-        updateBreadcrumbPreview();
-        runImportPreview();
-      };
-      chips.appendChild(btn);
-    });
+  const openBranches=new Set();
+  let branchParent='', firstTree=true;
+  const pathField=$('importPathInput');
+  const selectedPath=()=>normalizePath(pathField.value)||'General';
+  const folderKey=p=>'folder:'+encodeURIComponent(p);
+  function storedFolders(){
+    return Object.keys(state.progress).filter(k=>k.startsWith(PREFIX+'folder:'))
+      .map(k=>readMeta(k.slice(PREFIX.length)).folder).filter(p=>typeof p==='string' && p);
   }
-  function updateBreadcrumbPreview() {
-    const norm = normalizePath($('importPathInput').value);
-    $('importBreadcrumbPreview').textContent = norm ? 'Preview: ' + displayPath(norm) : 'Preview: \u2014';
+  function validPath(p) {
+    return p && !p.startsWith(PREFIX) && ![ALL_PATH,'__proto__','constructor','prototype'].includes(p);
   }
-  $('importPathInput').addEventListener('input', () => {
-    updateBreadcrumbPreview();
+  function shiftFolders(from,to){
+    const move=p=>to?to+p.slice(from.length):'';
+    const old=storedFolders().filter(p=>isPathUnder(p,from));
+    old.forEach(p=>writeMeta(folderKey(p),{folder:null}));
+    if(to)old.forEach(p=>writeMeta(folderKey(move(p)),{folder:move(p)}));
+    if(isPathUnder(selectedPath(),from)){
+      pathField.value=move(selectedPath());
+      revealBranch(selectedPath());
+      runImportPreview();
+    }
+    closeBranch();
+    $('branchFind').value='';
+  }
+  function revealBranch(p){
+    const parts=p.split(' > ');
+    parts.forEach((_,i)=>openBranches.add(parts.slice(0,i+1).join(' > ')));
+  }
+  function renderImportMeta(){
+    const paths=getAllUniquePaths();
+    $('existingPathsList').replaceChildren(...paths.map(p=>new Option(p,p)));
+    if(firstTree){
+      paths.filter(p=>!p.includes(' > ')).slice(0,3).forEach(p=>openBranches.add(p));
+      firstTree=false;
+    }
+    drawBranches();
+  }
+  function drawBranches(){
+    const box=$('branches'),query=$('branchFind').value.trim().toLowerCase();
+    const chosen=selectedPath(), scroll=box.scrollTop;
+    $('importBreadcrumbPreview').textContent=displayPath(chosen);
+    const extras=storedFolders();
+    if(!query)extras.push(chosen);
+    const match=p=>p.toLowerCase().includes(query);
+    const tree=buildFolderTree(state.cards.filter(c=>match(c.path)),extras.filter(match));
+    const frag=document.createDocumentFragment();
+    let all=true, expandable=false;
+    function walk(node,host,depth){
+      for(const child of [...node.children.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))){
+        const p=child.fullPath, selected=p===chosen, kids=child.children.size>0;
+        const open=!!query||openBranches.has(p);
+        const row=document.createElement('div');
+        row.className='path-row'+(selected?' selected':'');
+        const arrow=document.createElement(kids?'button':'span');
+        arrow.className='path-toggle';
+        if(kids){
+          expandable=true;
+          if(!open)all=false;
+          arrow.setAttribute('aria-expanded',String(open));
+          arrow.setAttribute('aria-label',(open?'Collapse ':'Expand ')+p);
+          arrow.innerHTML='<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg>';
+          arrow.onclick=()=>{
+            if(query){$('branchFind').value='';revealBranch(p)}
+            if(open)openBranches.delete(p);else openBranches.add(p);
+            drawBranches();
+            box.querySelectorAll('.path-toggle').forEach(b=>{if(b.dataset.path===p)b.focus({preventScroll:true})});
+          };
+          arrow.dataset.path=p;
+        }
+        const name=document.createElement('button');
+        name.className='path-name';
+        name.title=p;
+        name.setAttribute('aria-label','Select '+p);
+        name.setAttribute('aria-pressed',String(selected));
+        name.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M2 5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path d="M2 9h20"/></svg><span></span><small></small>';
+        name.querySelector('span').textContent=child.name;
+        name.querySelector('small').textContent=selected?'\u2713':child.cards.length;
+        name.onclick=()=>selectBranch(p);
+        row.append(arrow,name);host.appendChild(row);
+        if(open&&kids){
+          const group=document.createElement('div');
+          if(depth<6)group.className='path-indent';
+          host.appendChild(group);walk(child,group,depth+1);
+        }
+      }
+    }
+    walk(tree,frag,0);
+    if(!tree.children.size)frag.append('No matching folders.');
+    box.replaceChildren(frag);
+    box.scrollTop=scroll;
+    $('expandPaths').textContent=all?'Collapse all':'Expand all';
+    $('expandPaths').disabled=!expandable||!!query;
+  }
+  function selectBranch(p){
+    closeBranch();
+    pathField.value=p;
+    $('branchFind').value='';
+    $('typePath').open=false;
+    revealBranch(p);
+    drawBranches();
     runImportPreview();
-  });
+    const active=$('branches').querySelector('[aria-pressed=true]');
+    active?.focus({preventScroll:true});
+    active?.scrollIntoView({block:'nearest'});
+  }
+  $('branchFind').oninput=drawBranches;
+  $('expandPaths').onclick=()=>{
+    if($('expandPaths').textContent==='Expand all')getAllUniquePaths().concat(selectedPath()).forEach(revealBranch);
+    else openBranches.clear();
+    drawBranches();
+  };
+  pathField.oninput=()=>{
+    closeBranch();$('branchFind').value='';revealBranch(selectedPath());drawBranches();runImportPreview();
+  };
+  function closeBranch(){
+    $('branchForm').classList.add('hidden');
+    $('branchError').textContent='';
+    $('branchName').value='';
+  }
+  function beginBranch(parent){
+    closeBranch();
+    branchParent=parent;
+    $('branchLabel').textContent=parent?'New subtopic under '+displayPath(parent):'New top-level folder';
+    $('branchForm').classList.remove('hidden');
+    $('branchName').focus();
+  }
+  $('newRoot').onclick=()=>beginBranch('');
+  $('newBranch').onclick=()=>beginBranch(selectedPath());
+  $('branchCancel').onclick=closeBranch;
+  $('branchName').onkeydown=e=>{if(e.key==='Escape')closeBranch()};
+  $('branchForm').onsubmit=e=>{
+    e.preventDefault();
+    const name=$('branchName').value.trim();
+    const p=branchParent?branchParent+' > '+name:name;
+    if(!name || /[>\u203a/]/.test(name) || !validPath(p)){
+      $('branchError').textContent='Enter one folder name without > or /.';
+      return;
+    }
+    const existing=getAllUniquePaths().find(x=>x.toLowerCase()===p.toLowerCase());
+    if(!existing){
+      writeMeta(folderKey(p),{folder:p});
+      revealBranch(p);
+      p.split(' > ').forEach((_,i,parts)=>state.expandedPaths.add(parts.slice(0,i+1).join(' > ')));
+      scheduleSync();
+    }
+    renderImportMeta();
+    selectBranch(existing||p);
+    showToast(existing?'Existing folder selected':'Folder created and selected','success');
+  };
 
   $('impModePasteBtn').addEventListener('click', () => {
     $('impModePasteBtn').classList.add('active');
@@ -3031,7 +3237,7 @@ FORMULA: [yes or no]
 
   function runImportPreview() {
     const raw = $('pasteTextarea').value;
-    const normPath = normalizePath($('importPathInput').value);
+    const normPath = selectedPath();
     const skipDupes = $('skipDupesCheckbox').checked;
     const parsed = parsePlainOrJson(raw);
 
@@ -3099,7 +3305,9 @@ FORMULA: [yes or no]
   });
 
   $('importValidBtn').addEventListener('click', () => {
-    const path = normalizePath($('importPathInput').value) || 'General';
+    const path = selectedPath();
+    if(!validPath(path))return showToast('Choose a different folder name.','error');
+    if(!$('branchForm').classList.contains('hidden'))return showToast('Create or cancel the new folder first.','error');
     const toImport = state.parsedCards.filter(c => c.valid && !c.isDupe);
     if (!toImport.length) return;
     const ts = nowIso();
@@ -3138,7 +3346,9 @@ FORMULA: [yes or no]
   });
 
   function saveSingleCard(stayOnTab) {
-    const path = normalizePath($('importPathInput').value) || 'General';
+    const path = selectedPath();
+    if(!validPath(path))return showToast('Choose a different folder name.','error');
+    if(!$('branchForm').classList.contains('hidden'))return showToast('Create or cancel the new folder first.','error');
     const q = $('singleQ').value.trim();
     const a = $('singleA').value.trim();
     const b = $('singleB').value.trim();
@@ -3178,12 +3388,14 @@ FORMULA: [yes or no]
     const paths = getAllUniquePaths();
     const renameSel = $('renameOldSelect');
     const filterSel = $('manageFolderFilter');
+    const prevFolder=renameSel.value;
     const prevFilter = filterSel.value || ALL_PATH;
 
     renameSel.innerHTML = paths.length
       ? paths.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(displayPath(p))}</option>`).join('')
       : `<option value="">No folders</option>`;
 
+    if(paths.includes(prevFolder))renameSel.value=prevFolder;
     filterSel.innerHTML = `<option value="${ALL_PATH}">All Folders</option>` +
       paths.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(displayPath(p))}</option>`).join('');
     if ([...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
@@ -3305,7 +3517,7 @@ FORMULA: [yes or no]
   $('renameFolderBtn').addEventListener('click', async () => {
     const oldPrefix = normalizePath($('renameOldSelect').value);
     const newPrefix = normalizePath($('renameNewInput').value);
-    if (!oldPrefix || !newPrefix || oldPrefix === newPrefix) {
+    if (!oldPrefix || !validPath(newPrefix) || oldPrefix === newPrefix) {
       showToast('Enter a different new folder prefix', 'error');
       return;
     }
@@ -3319,6 +3531,7 @@ FORMULA: [yes or no]
         count++;
       }
     });
+    shiftFolders(oldPrefix,newPrefix);
     // Move matching progress keys
     Object.keys({ ...state.progress }).forEach(pKey => {
       if (!pKey.startsWith(PREFIX) && pKey !== ALL_PATH && isPathUnder(pKey, oldPrefix)) {
@@ -3338,7 +3551,7 @@ FORMULA: [yes or no]
     if (state.gasUrl && navigator.onLine) {
       runFullSync({ toastOnDone: false });
     }
-    showToast(`Renamed ${count} card(s)`, 'success');
+    showToast(`Folder updated. Cards moved: ${count}`, 'success');
   });
 
   $('deleteFolderBtn').addEventListener('click', () => {
@@ -3351,6 +3564,7 @@ FORMULA: [yes or no]
         label: 'Delete Branch',
         className: 'btn-red',
         onClick: () => {
+          shiftFolders(prefix, null);
           targets.forEach(c => queueDeleteCard(c.id));
           state.cards = state.cards.filter(c => !isPathUnder(c.path, prefix));
           Object.keys({ ...state.progress }).forEach(k => {
@@ -3675,7 +3889,7 @@ FORMULA: [yes or no]
     state.studyPath=ALL_PATH;state.studyDeckIds=[...collection.ids];state.studyIndex=0;
     state.studyFilter='all';state.studyMode=mode;state.clickSession={};state.studyShuffled=false;
     state.isFlipped=state.summaryOpen=false;
-    setHints(false);
+    resetChoices();
     $('scratch').value='';
     switchTab('study'); window.scrollTo(0,0);
   }
