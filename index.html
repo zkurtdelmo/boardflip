@@ -1208,8 +1208,6 @@ math{font-size:1.18em}
     </svg>
     <h1 id="gateTitle">BoardFlip <small>by Zkurt</small></h1>
     <p id="gateIntro">Enter your PIN to open your study decks.</p>
-    <div id="setupUrl" class="hidden"><label for="gateUrl">Apps Script web app URL</label>
-    <input id="gateUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
     <label for="gatePin">Study PIN</label>
     <div class="pin-line">
       <input id="gatePin" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter PIN">
@@ -1760,6 +1758,7 @@ SOFTWARE.
   const LS_CARDS = 'boardflip_cards';
   const LS_PROGRESS = 'boardflip_progress';
   const LS_OUTBOX = 'boardflip_outbox';
+  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwMtX7JfIOr_q4XnuZDOYu9-MqVCtHuXimcnS-EHn3S8NLiGMT6shhT4WHIT9-1R--u-w/exec';
   const LS_GAS_URL = 'boardflip_gas_url';
   const LS_THEME = 'boardflip_theme';
   const LS_EXPANDED = 'boardflip_expanded';
@@ -3737,7 +3736,7 @@ FORMULA: [yes or no]
   }
   $('syncSettings').ontoggle=()=>{if(!$('syncSettings').open)resetSyncForm()};
   $('disconnectSync').onclick=()=>{
-    if(state.syncInFlight || !confirm('Disconnect this browser? Your cards will stay here. You will need your Apps Script URL and PIN to reconnect.'))return;
+    if(state.syncInFlight || !confirm('Disconnect this browser? Your cards will stay here. Next time you open BoardFlip, your PIN will connect to the default Sheet.'))return;
     clearTimeout(state.syncTimer);
     state.gasUrl=state.pin=state.syncError=state.lastSync='';
     state.syncState='local';
@@ -4487,7 +4486,7 @@ FORMULA: [yes or no]
   let checking = false;
   async function unlockDecks(pin, remember) {
     if (checking) return;
-    const url = state.gasUrl || $('gateUrl').value.trim();
+    const url = state.gasUrl || DEFAULT_GAS_URL;
     checking = true;
     $('gateMsg').textContent = '';
     $('unlock').textContent = 'Opening your decks...';
@@ -4517,7 +4516,6 @@ FORMULA: [yes or no]
         catch { showToast('Tab storage unavailable. Enter the PIN again on refresh.'); }
       }
       $('gatePin').value = '';
-      $('gateUrl').value = '';
       updateSyncIndicator();
       document.body.classList.remove('locked');
       $('brandBtn').focus({preventScroll:true});
@@ -4545,13 +4543,6 @@ FORMULA: [yes or no]
   function startLocked() {
     $('gatePin').value = '';
     $('rememberPin').checked = false;
-    if (!state.gasUrl) {
-      $('setupUrl').classList.remove('hidden');
-      $('gateUrl').required = true;
-      $('gateIntro').textContent = 'Connect your Google Sheet on this device.';
-      $('gateUrl').focus();
-      return;
-    }
     let saved;
     try { saved = JSON.parse(sessionStorage.getItem(sessionKey)); } catch {}
     if (saved?.url === state.gasUrl && saved.pin) {
@@ -4564,5 +4555,5 @@ FORMULA: [yes or no]
   startLocked();
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c454ad4a9b4e13',t:'MTc5NzY2MTUzNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c454ad4a9b4e13',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
