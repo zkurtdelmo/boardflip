@@ -951,9 +951,102 @@
     .fc-actions-bar .fc-nav-next { order: 4; }
     .shortcuts-hint { display: none; }
   }
+body.locked > :not(#gate) {display:none!important}
+body:not(.locked) #gate {display:none}
+body.locked {background:#0a1225}
+#gate {min-height:100vh; min-height:100svh; display:grid; place-items:center; padding:24px 20px; color:#f5f8ff; background:radial-gradient(ellipse at 50% 30%,#15336a88,transparent 62%),radial-gradient(#89afff1a .85px,transparent 1px) 50% 50%/23px 23px,#0a1225}
+#loginForm {width:min(360px,100%);min-width:0;animation:arrive .32s ease-out}
+.gate-art {display:block;width:265px;max-width:85%;margin:0 auto 9px;filter:drop-shadow(0 18px 28px #06163655)}
+#gateTitle {font-size:40px;letter-spacing:-2px;text-align:center;font-weight:850;line-height:1.12}
+#gateIntro {color:#afc0dc;text-align:center;margin:12px 0 28px}
+#gate label {display:block;font-size:14px;font-weight:600;margin:14px 0 7px}
+#gate input:not([type=checkbox]) {background:#152440;border:1px solid #395071;border-radius:13px;padding:15px 46px 15px 16px;width:100%;font-size:16px;color:white}
+#gate input:focus-visible,#gate button:focus-visible {outline:3px solid #87b1ff;outline-offset:2px}
+#gate input::placeholder {color:#91a4c4;letter-spacing:0}
+#gatePin[type=password] {letter-spacing:4px}
+.pin-line{position:relative}
+#seePin {position:absolute;inset:0 0 0 auto;width:50px;border:none;background:transparent;color:#adc3e5;display:grid;place-items:center}
+#seePin[aria-pressed=true]{color:#72e5cc}
+#gate .remember{display:flex;align-items:center;gap:9px;font-weight:400;color:#bacbe4;font-size:13px;margin:16px 0 21px;cursor:pointer}
+.remember input{accent-color:#477aff;margin:0;width:16px;height:16px}
+#unlock {display:block;width:100%;padding:15px;background:#386bee;border:1px solid #6794fc;color:white;border-radius:13px;font-weight:700;font-size:16px;box-shadow:0 8px 30px #124acc38;transition:background .2s,transform .18s}
+#unlock:hover{background:#295bdf;transform:translateY(-1px)}
+#unlock:disabled {opacity:.72;cursor:wait}
+#gateMsg{text-align:center;color:#ffc3bf;font-size:14px;margin:14px 0;min-height:1.5em}
+.gate-foot{text-align:center;font:600 10px/1.6 monospace;color:#879fc7;letter-spacing:2px}
+@keyframes arrive {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.tab-panel:not(.hidden),#flashcardView:not(.hidden),#clickModeView:not(.hidden),#cnVerdict:not(.hidden){animation:arrive .21s ease-out}
+#flashcardView{max-width:720px;margin:auto;padding:6px 0}
+.flip-card{display:grid;transition-duration:.38s}
+.flip-face{grid-area:1/1;position:relative;min-width:0;overflow-wrap:anywhere;background:linear-gradient(150deg,var(--primary-soft),transparent 62%),var(--surface);border-top:4px solid var(--primary);box-shadow:0 5px 0 -1px var(--surface-3),0 10px 0 -3px var(--border-strong),var(--shadow-md)}
+.flip-back{background:linear-gradient(150deg,var(--green-bg),transparent),var(--surface);border-color:var(--green-border);border-top-color:var(--green)}
+#fcFrontQ {font-size:clamp(21px,3vw,29px);text-align:center;letter-spacing:-.55px;line-height:1.4;max-width:580px;margin:auto;padding:20px 0;text-wrap:balance}
+#fcBackText{font-size:clamp(19px,3vw,27px)}
+.fc-meta .badge{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#flashcardView .flip-scene{margin-bottom:24px}
+.flip-help{text-align:center;font-size:14px;color:var(--text-muted);font-weight:600}
+#choicesToggle{display:block;margin:0 auto 15px}
+#clickModeView .quiz-card{padding:0;overflow:hidden;gap:0;border-radius:16px}
+.quiz-grid{display:grid;grid-template-columns:1fr 1.05fr}
+.quiz-prompt{padding:26px;display:flex;flex-direction:column;gap:22px;background:var(--surface-2);min-width:0}
+#cnQuestion{font-size:clamp(18px,2vw,22px);overflow-wrap:anywhere;line-height:1.45}
+.quiz-answers{padding:24px;min-width:0}
+.quiz-answers .quiz-opt{min-height:58px;background-color:var(--surface);overflow-wrap:anywhere}
+.quiz-answers .quiz-opt.correct{background:var(--green-bg)}
+.quiz-answers .quiz-opt.wrong{background:var(--red-bg)}
+.quiz-answers .quiz-opt:not(:disabled):hover{background:var(--primary-soft);transform:translateX(2px)}
+.quiz-answers .opt-letter{border-radius:50%}
+.quiz-cap{font:700 11px/1.4 monospace;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:14px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;padding:15px 23px;font-weight:700}
+#quizScore{color:var(--green)}
+.quiz-meter{background:var(--surface-3);height:4px}
+#quizBar{height:100%;background:var(--primary);transition:width .24s}
+#clickModeView .quiz-footer{border-top:1px solid var(--border);padding:16px 22px;flex-wrap:wrap}
+#cnVerdict{margin:12px 16px;overflow-wrap:anywhere;flex-wrap:wrap}
+@media(max-width:710px){.quiz-grid{grid-template-columns:100%}.quiz-prompt,.quiz-answers{padding:16px;gap:12px}#clickModeView .quiz-footer{padding:12px}.quiz-answers .quiz-opt{min-height:48px;padding:10px}.flip-face{padding:16px}.header-actions{gap:4px}.header-inner{gap:6px}.brand{font-size:17px}.sync-pill{max-width:100px;white-space:normal;line-height:1.2}.quiz-top{padding:12px 16px}}
+@media(max-width:410px){.brand-badge{display:none}.header-inner{padding-inline:8px}.sync-pill{max-width:90px}.fc-actions-bar .btn{padding-inline:6px}}
+@media(max-height:660px){.gate-art{width:155px}#gateTitle{font-size:32px}#gateIntro{margin:8px 0 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(min-width:681px) and (max-width:860px){.desktop-nav{display:none}.mobile-nav{display:flex}}
+#fcFrontOpts .ro-opt{overflow-wrap:anywhere;min-width:0}
+#flipCardEl:focus-visible{outline:3px solid var(--primary);outline-offset:5px;border-radius:18px}
 </style>
 </head>
-<body>
+<body class="locked">
+<section id="gate" aria-labelledby="gateTitle">
+  <form id="loginForm">
+    <svg class="gate-art" viewBox="0 0 320 170" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="blueInk" x2=".8" y2="1"><stop stop-color="#709fff"/><stop offset="1" stop-color="#2354e4"/></linearGradient>
+        <pattern id="draft" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M13 0H0V13" stroke="#fff" stroke-opacity=".22"/></pattern>
+      </defs>
+      <g stroke="#759ff5" opacity=".58"><ellipse cx="160" cy="92" rx="134" ry="51" transform="rotate(-13 160 92)" stroke-dasharray="3 5"/><path d="M54 45h10m-5-5v10M257 122h10m-5-5v10"/></g>
+      <g transform="rotate(-15 150 90)"><rect x="89" y="26" width="107" height="111" rx="14" fill="#173982" stroke="#7198eb"/><rect x="98" y="35" width="89" height="93" rx="8" stroke="#739df5" stroke-dasharray="3 4"/></g>
+      <g transform="rotate(-4 160 90)"><rect x="106" y="25" width="108" height="116" rx="14" fill="#e0edff" stroke="#fff"/></g>
+      <g transform="rotate(11 175 90)">
+        <rect x="124" y="28" width="107" height="116" rx="14" fill="url(#blueInk)" stroke="#aacaff"/>
+        <rect x="124" y="28" width="107" height="116" rx="14" fill="url(#draft)"/>
+        <g transform="translate(177 86)" stroke="white"><circle r="22" stroke-width="9"/><circle r="8" stroke-width="3"/>
+        <path d="M0-32v10M0 32V22M-32 0h10M32 0H22M-23-23l8 8M23 23l-8-8M23-23l-8 8M-23 23l8-8" stroke-width="9"/></g>
+      </g>
+      <path fill="#91e6e2" d="M252 24q1 12 12 13-11 1-12 13-1-12-12-13 11-1 12-13"/><path fill="#9dbeff" d="M68 110q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9"/>
+    </svg>
+    <h1 id="gateTitle">BoardFlip</h1>
+    <p id="gateIntro">Enter your PIN to open your study decks.</p>
+    <div id="setupUrl" class="hidden"><label for="gateUrl">Apps Script web app URL</label>
+    <input id="gateUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
+    <label for="gatePin">Study PIN</label>
+    <div class="pin-line">
+      <input id="gatePin" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter PIN">
+      <button id="seePin" type="button" aria-label="Show PIN" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+    <label class="remember"><input type="checkbox" id="rememberPin"> Remember PIN in this tab until closed</label>
+    <button id="unlock">Unlock decks &nbsp; &#8594;</button>
+    <p role="status" id="gateMsg"></p>
+    <div class="gate-foot">ME BOARD EXAM &nbsp; / &nbsp; REVIEW</div>
+  </form>
+</section>
+
 
   <!-- ==================== STICKY HEADER ==================== -->
   <header class="app-header">
@@ -976,6 +1069,9 @@
       </nav>
 
       <div class="header-actions">
+        <button class="icon-btn" id="lockApp" title="Lock BoardFlip" aria-label="Lock BoardFlip">
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        </button>
         <button class="sync-pill" id="headerSyncPill" aria-label="Cloud sync status">
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="headerSyncLabel">Local Only</span>
@@ -1108,8 +1204,8 @@
                 <span class="badge" id="fcFrontStatus">Unseen</span>
               </div>
               <div class="fc-question" id="fcFrontQ"></div>
-              <div class="fc-options-ro" id="fcFrontOpts"></div>
-              <div class="soft" style="text-align:center;">Tap anywhere on card to flip and reveal answer</div>
+              <div class="fc-options-ro hidden" id="fcFrontOpts"></div>
+              <div class="flip-help">Try to recall the answer &nbsp; &#183; &nbsp; Tap to flip</div>
             </div>
             <!-- Back Face -->
             <div class="flip-face flip-back">
@@ -1128,6 +1224,7 @@
           </div>
         </div>
 
+        <button class="btn btn-sm" id="choicesToggle" aria-controls="fcFrontOpts" aria-expanded="false">Show choices</button>
         <div class="fc-actions-bar">
           <button class="btn fc-nav-prev" id="fcPrevBtn" aria-label="Previous card">&#8592; Prev</button>
           <button class="btn btn-amber" id="fcLearningBtn" aria-label="Mark Still Learning">Still Learning</button>
@@ -1140,14 +1237,18 @@
       <!-- CLICK-NEXT MODE -->
       <div id="clickModeView" class="hidden">
         <div class="quiz-card">
+          <div class="quiz-top"><span id="quizNumber"></span><span id="quizScore" aria-live="polite"></span></div>
+          <div class="quiz-meter"><div id="quizBar"></div></div>
+          <div class="quiz-grid"><div class="quiz-prompt">
           <div class="fc-meta">
             <span class="badge badge-primary" id="cnPath"></span>
             <span class="badge" id="cnStatus">Unseen</span>
           </div>
           <div class="fc-question" id="cnQuestion"></div>
-          <div class="quiz-options" id="cnOptions"></div>
+          </div><div class="quiz-answers"><div class="quiz-cap">CHOOSE ONE ANSWER</div>
+          <div class="quiz-options" id="cnOptions"></div></div></div>
           <div id="cnVerdict" class="verdict-banner hidden">
-            <span id="cnVerdictText"></span>
+            <span id="cnVerdictText" role="status"></span>
             <button class="btn btn-sm" id="cnOverrideBtn"></button>
           </div>
           <div class="quiz-footer">
@@ -1291,7 +1392,7 @@
           <div class="field-group" style="width:100%">
             <label class="field-label" for="syncPin">BoardFlip sync PIN</label>
             <input type="password" class="input" id="syncPin" autocomplete="off" placeholder="Enter the PIN from Apps Script">
-            <div class="soft">Enter again after reloading. Only the URL is saved.</div>
+            <div class="soft">Enter your PIN here only to test or change the connection.</div>
             <div role="status" id="syncDetail" style="overflow-wrap:anywhere"></div>
           </div>
           <button class="btn btn-primary btn-sm" id="saveUrlBtn">Save &amp; Connect</button>
@@ -1311,7 +1412,7 @@
           Use only your own Google Apps Script deployment. Clear the URL and save to disconnect.</div>
         <details class="notice-box" style="cursor:pointer;">
           <summary style="font-weight:600; color:var(--text);">Device Check</summary>
-          <p style="margin-top:6px;">Use the same deployment on each device. Enter your PIN and select Save &amp; Connect before syncing.</p>
+          <p style="margin-top:6px;">Use the same deployment on each device. The lock button ends this tab session. A network connection is required to unlock.</p>
         </details>
       </div>
 
@@ -1876,6 +1977,7 @@ ANS: [A, B, C, or D]
       throw new Error('Paste the Google Apps Script web app URL ending in /exec.');
     if (!pin) throw new Error('Enter the BoardFlip PIN.');
     const res = await fetch(url, {
+      ...(typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? {signal:AbortSignal.timeout(45000)} : {}),
       method: 'POST', redirect: 'follow', credentials: 'omit',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ ...payload, pin })
@@ -2026,7 +2128,7 @@ ANS: [A, B, C, or D]
   });
   $('btnStartEmptyOnConnect').addEventListener('click', () => {
     $('firstConnectBanner').classList.add('hidden');
-    showToast('Local cards kept on this device.');
+    localStorage.setItem('boardflip_keep_local','1');
   });
 
   window.addEventListener('online', () => {
@@ -2352,7 +2454,30 @@ ANS: [A, B, C, or D]
     else { el.textContent = 'Unseen'; }
   }
 
+  function setHints(on) {
+    $('fcFrontOpts').classList.toggle('hidden', !on);
+    $('choicesToggle').setAttribute('aria-expanded',String(on));
+    $('choicesToggle').textContent = on ? 'Hide choices' : 'Show choices';
+  }
+  $('choicesToggle').onclick = () => setHints($('fcFrontOpts').classList.contains('hidden'));
+  function updateFlip() {
+    $('flipCardEl').classList.toggle('flipped', state.isFlipped);
+    $('choicesToggle').disabled = state.isFlipped;
+    $('flipCardEl').setAttribute('aria-label',state.isFlipped ? 'Answer ' + $('fcBackLetter').textContent + '. ' + $('fcBackText').textContent + '. Flip back.' : $('fcFrontQ').textContent + '. Flip to reveal answer.');
+  }
   function renderFlashcard(card) {
+    if ($('flipCardEl').dataset.card !== card.id) {
+      setHints(false);
+      // Reset before painting the next card so its answer never flashes.
+      const flip = $('flipCardEl');
+      flip.style.transition = 'none';
+      flip.classList.remove('flipped');
+      void flip.offsetWidth;
+      flip.style.transition = '';
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && flip.parentElement.animate)
+        flip.parentElement.animate([{opacity:.5,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+    }
+    $('flipCardEl').dataset.card = card.id;
     $('fcFrontPath').textContent = displayPath(card.path);
     statusBadge($('fcFrontStatus'), card.status);
     $('fcFrontQ').textContent = card.q;
@@ -2365,11 +2490,15 @@ ANS: [A, B, C, or D]
     $('fcBackNum').textContent = `Card ${state.studyIndex + 1}`;
     $('fcBackLetter').textContent = card.ans;
     $('fcBackText').textContent = card[card.ans.toLowerCase()] || '';
-    $('flipCardEl').classList.toggle('flipped', state.isFlipped);
+    updateFlip();
     $('fcPrevBtn').disabled = state.studyIndex === 0;
   }
 
   function renderClickCard(card) {
+    const results = state.studyDeckIds.map(id => state.clickSession[id]).filter(Boolean);
+    $('quizNumber').textContent = 'Question ' + (state.studyIndex + 1) + ' of ' + state.studyDeckIds.length;
+    $('quizScore').textContent = results.filter(r=>r.correct).length + ' correct';
+    $('quizBar').style.width = (100 * results.length / state.studyDeckIds.length) + '%';
     $('cnPath').textContent = displayPath(card.path);
     statusBadge($('cnStatus'), card.status);
     $('cnQuestion').textContent = card.q;
@@ -2540,7 +2669,7 @@ ANS: [A, B, C, or D]
   // Flashcard controls
   $('flipCardEl').addEventListener('click', () => {
     state.isFlipped = !state.isFlipped;
-    $('flipCardEl').classList.toggle('flipped', state.isFlipped);
+    updateFlip();
   });
   $('fcPrevBtn').addEventListener('click', goPrevCard);
   $('fcNextBtn').addEventListener('click', goNextCard);
@@ -2590,7 +2719,9 @@ ANS: [A, B, C, or D]
 
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
-    if (state.activeTab !== 'study') return;
+    if (document.body.classList.contains('locked') || state.activeTab !== 'study') return;
+    if (e.key === 'Enter' && e.target === $('flipCardEl')) { e.preventDefault(); $('flipCardEl').click(); return; }
+    if (e.target.closest('#lockApp,#choicesToggle,#themeToggleBtn,#headerSyncPill')) return;
     const tag = (e.target && e.target.tagName) || '';
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
     if (state.summaryOpen) return;
@@ -2601,7 +2732,7 @@ ANS: [A, B, C, or D]
       if (e.code === 'Space') {
         e.preventDefault();
         state.isFlipped = !state.isFlipped;
-        $('flipCardEl').classList.toggle('flipped', state.isFlipped);
+        updateFlip();
       } else if (e.key === '1') {
         setCardStatus(card, 'learning');
         goNextCard();
@@ -3135,6 +3266,7 @@ ANS: [A, B, C, or D]
     const pin = $('syncPin').value.trim();
     if (!url && !testOnly) {
       state.gasUrl = state.pin = state.syncError = $('syncPin').value = '';
+      forgetPin();
       localStorage.removeItem(LS_GAS_URL);
       updateSyncIndicator();
       return showToast('Disconnected');
@@ -3154,6 +3286,7 @@ ANS: [A, B, C, or D]
       if (changed && state.gasUrl && outboxCount() &&
           !confirm('Send pending local changes to this different Google Sheet?')) return;
       localStorage.setItem(LS_GAS_URL,url);
+      forgetPin();
       state.gasUrl = url;
       state.pin = pin;
       $('syncPin').value = '';
@@ -3295,12 +3428,101 @@ ANS: [A, B, C, or D]
   });
 
   /* ==================== INIT ==================== */
-  initTheme();
-  loadLocalData();
-  renderDecks();
-  if (state.gasUrl && navigator.onLine) {
-    runFullSync();
+  const sessionKey = 'boardflip_tab_login_v1';
+  function forgetPin() {
+    try { sessionStorage.removeItem(sessionKey); } catch {}
   }
+  function lockApp() {
+    forgetPin();
+    state.pin = '';
+    clearTimeout(state.syncTimer);
+    document.body.classList.add('locked');
+    location.reload();
+  }
+  $('lockApp').onclick = lockApp;
+  $('seePin').onclick = () => {
+    const reveal = $('gatePin').type === 'password';
+    $('gatePin').type = reveal ? 'text' : 'password';
+    $('seePin').setAttribute('aria-pressed',String(reveal));
+    $('seePin').setAttribute('aria-label',reveal ? 'Hide PIN' : 'Show PIN');
+  };
+  let checking = false;
+  async function unlockDecks(pin, remember) {
+    if (checking) return;
+    const url = state.gasUrl || $('gateUrl').value.trim();
+    checking = true;
+    $('gateMsg').textContent = '';
+    $('unlock').textContent = 'Opening your decks...';
+    for (const el of $('loginForm').elements) el.disabled = true;
+    try {
+      if (!navigator.onLine) throw new Error('Connect to the internet to verify your PIN.');
+      const data = await gasPost({action:'pull'},url,pin);
+      data.cards.forEach(sanitizeCard);
+      data.progress.forEach(sanitizeProgress);
+      const first = !localStorage.getItem(LS_INIT);
+      loadLocalData();
+      if (first && data.cards.length) state.cards = [];
+      if (!state.gasUrl && outboxCount() && !confirm('Sync your pending local changes to this Sheet?')) throw new Error('Connection canceled. Your changes are still on this device.');
+      mergeServerData(data.cards,data.progress);
+      saveLocalData();
+      localStorage.setItem(LS_GAS_URL,url);
+      state.gasUrl = url;
+      state.syncState = 'synced';
+      state.lastSync = new Date(data.serverTime || nowIso()).toISOString();
+      localStorage.setItem(LS_LAST_SYNC,state.lastSync);
+      $('firstConnectBanner').classList.toggle('hidden',!!(localStorage.getItem('boardflip_keep_local') || data.cards.length || !state.cards.length || outboxCount()));
+      renderDecks();
+      state.pin = pin;
+      forgetPin();
+      if (remember) {
+        try { sessionStorage.setItem(sessionKey, JSON.stringify({url,pin})); }
+        catch { showToast('Tab storage unavailable. Enter the PIN again on refresh.'); }
+      }
+      $('gatePin').value = '';
+      $('gateUrl').value = '';
+      updateSyncIndicator();
+      document.body.classList.remove('locked');
+      $('brandBtn').focus({preventScroll:true});
+      window.scrollTo(0,0);
+      if (outboxCount()) runFullSync();
+    } catch (err) {
+      forgetPin();
+      state.pin = '';
+      $('gatePin').value = '';
+      $('gateMsg').textContent = err.name === 'TypeError' || err.name === 'TimeoutError'
+        ? 'Could not reach Google Sheets. Check your connection and try again.'
+        : err.message.includes('Invalid BoardFlip PIN') ? 'Incorrect PIN. Please try again.' : err.message;
+    } finally {
+      checking = false;
+      for (const el of $('loginForm').elements) el.disabled = false;
+      $('unlock').textContent = 'Unlock decks  \u2192';
+      if (document.body.classList.contains('locked')) $('gatePin').focus();
+    }
+  }
+  $('loginForm').onsubmit = e => {
+    e.preventDefault();
+    unlockDecks($('gatePin').value.trim(),$('rememberPin').checked);
+  };
+  function startLocked() {
+    $('gatePin').value = '';
+    $('rememberPin').checked = false;
+    if (!state.gasUrl) {
+      $('setupUrl').classList.remove('hidden');
+      $('gateUrl').required = true;
+      $('gateIntro').textContent = 'Connect your Google Sheet on this device.';
+      $('gateUrl').focus();
+      return;
+    }
+    let saved;
+    try { saved = JSON.parse(sessionStorage.getItem(sessionKey)); } catch {}
+    if (saved?.url === state.gasUrl && saved.pin) {
+      $('rememberPin').checked = true;
+      unlockDecks(saved.pin,true);
+    } else $('gatePin').focus();
+  }
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+  initTheme();
+  startLocked();
 })();
 </script>
 </body>
