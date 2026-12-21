@@ -1178,6 +1178,10 @@ math{font-size:1.18em}
 .study-note,.quiz-opt-text,.ans-hero span,.fc-question,.ro-opt span{min-width:0}
 #fcFrontQ,.quiz-prompt{max-width:100%}
 #fcFrontQ{width:min(100%,600px)}
+.bf-pages{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;scroll-margin-top:96px}
+.bf-pages select.select{min-width:0;width:110px;max-width:39%;height:38px;padding:4px 8px;font-size:14px;text-align:center}
+.bf-pages .btn{min-height:38px;white-space:nowrap;padding-inline:10px}
+.bf-pages .btn:disabled{opacity:.45}
 #tab-decks .card-box{margin-bottom:14px}
 #tab-decks .manage-card-row>div{min-width:0!important;overflow-wrap:anywhere}
 #tab-decks .manage-card-row{flex-wrap:wrap}
@@ -1395,7 +1399,17 @@ math{font-size:1.18em}
             </select>
           </div>
         </div>
+        <div class="bf-pages hidden" id="topPager" role="group" aria-label="Card pages">
+          <button type="button" class="btn btn-sm" aria-label="Previous page">&#8592; Prev</button>
+          <select class="select" aria-label="Card page"></select>
+          <button type="button" class="btn btn-sm" aria-label="Next page">Next &#8594;</button>
+        </div>
         <div id="manageCardList" class="card-list"></div>
+        <div class="bf-pages hidden" id="bottomPager" role="group" aria-label="Card pages">
+          <button type="button" class="btn btn-sm" aria-label="Previous page">&#8592; Prev</button>
+          <select class="select" aria-label="Card page"></select>
+          <button type="button" class="btn btn-sm" aria-label="Next page">Next &#8594;</button>
+        </div>
       </div>
 
     </section>
@@ -2500,7 +2514,9 @@ FORMULA: [yes or no]
       $('resumeCard').classList.add('hidden');
     }
 
-    // Folder Tree
+  }
+
+  function renderFolderTree(){
     const query = ($('treeSearchInput').value || '').trim().toLowerCase();
     const filteredCards = query
       ? state.cards.filter(c => c.path.toLowerCase().includes(query))
@@ -2565,8 +2581,7 @@ FORMULA: [yes or no]
             e.stopPropagation();
             if (state.expandedPaths.has(child.fullPath)) state.expandedPaths.delete(child.fullPath);
             else state.expandedPaths.add(child.fullPath);
-            saveLocalData();
-            renderDecks();
+            saveExpansion();
           });
         }
         const main=row.querySelector('.tree-main');
@@ -2595,16 +2610,18 @@ FORMULA: [yes or no]
 
   $('studyAllBtn').addEventListener('click', () => startStudy(ALL_PATH));
   $('emptyGoImportBtn').addEventListener('click', () => switchTab('import'));
-  $('treeSearchInput').addEventListener('input', renderDecks);
+  function saveExpansion(){
+    localStorage.setItem(LS_EXPANDED,JSON.stringify([...state.expandedPaths]));
+    renderFolderTree();
+  }
+  $('treeSearchInput').addEventListener('input',renderFolderTree);
   $('expandAllBtn').addEventListener('click', () => {
     state.expandedPaths = new Set(getAllUniquePaths());
-    saveLocalData();
-    renderDecks();
+    saveExpansion();
   });
   $('collapseAllBtn').addEventListener('click', () => {
     state.expandedPaths.clear();
-    saveLocalData();
-    renderDecks();
+    saveExpansion();
   });
 
   /* ==================== STUDY ENGINE ==================== */
@@ -2613,7 +2630,8 @@ FORMULA: [yes or no]
   }
 
   function buildStudyDeck(preserveCardId = null) {
-    const scope = collection ? collection.ids.map(id=>state.cards.find(c=>c.id===id)).filter(Boolean) : getScopeCards(state.studyPath);
+    const byId=collection && new Map(state.cards.map(c=>[c.id,c]));
+    const scope = collection ? collection.ids.map(id=>byId.get(id)).filter(Boolean) : getScopeCards(state.studyPath);
     let filtered = scope;
     if (state.studyFilter !== 'all') filtered = scope.filter(c => c.status === state.studyFilter);
     let ids = filtered.map(c => c.id);
@@ -2688,7 +2706,8 @@ FORMULA: [yes or no]
     state.studyDeckIds=state.studyDeckIds.filter(id=>ids.has(id));
     state.studyIndex=Math.min(state.studyIndex, Math.max(0,state.studyDeckIds.length-1));
     $('studyBreadcrumb').textContent = collection ? 'Decks' : displayPath(state.studyPath);
-    const scope = collection ? collection.ids.map(id=>state.cards.find(c=>c.id===id)).filter(Boolean) : getScopeCards(state.studyPath);
+    const byId=collection && new Map(state.cards.map(c=>[c.id,c]));
+    const scope = collection ? collection.ids.map(id=>byId.get(id)).filter(Boolean) : getScopeCards(state.studyPath);
     const counts = {
       all: scope.length,
       learning: scope.filter(c => c.status === 'learning').length,
@@ -3524,11 +3543,13 @@ FORMULA: [yes or no]
 
   /* ==================== MANAGE & SYNC TAB ==================== */
   function renderManage() {
-    updateLibrary();
-    if(state.activeTab==='decks')renderDecks();
-    if (!$('syncSettings').open) $('gasUrlInput').value = state.gasUrl;
-    updateSyncIndicator();
-
+    if(state.activeTab!=='decks'){
+      if (!$('syncSettings').open) $('gasUrlInput').value = state.gasUrl;
+      updateSyncIndicator();
+      return;
+    }
+    $('trashCount').textContent=trashed().length;
+    renderFolderTree();
     const paths = getAllUniquePaths();
     const renameSel = $('renameOldSelect');
     const filterSel = $('manageFolderFilter');
@@ -3547,7 +3568,31 @@ FORMULA: [yes or no]
     renderManageCardList();
   }
 
+  const PAGE_SIZE=25;
+  let cardPage=0, lastFilters='', searchTimer;
+  function movePage(page){
+    cardPage=page;
+    renderManageCardList();
+    $('topPager').scrollIntoView({block:'start'});
+  }
+  function updatePager(id,pages){
+    const bar=$(id);
+    bar.classList.toggle('hidden',pages<2);
+    if(pages<2)return;
+    const select=bar.querySelector('select');
+    if(select.length!==pages){
+      select.replaceChildren(...Array.from({length:pages},(_,i)=>new Option((i+1)+' / '+pages,i)));
+    }
+    select.value=String(cardPage);
+    select.onchange=()=>movePage(Number(select.value));
+    const [prev,next]=bar.querySelectorAll('button');
+    prev.disabled=cardPage===0;
+    next.disabled=cardPage===pages-1;
+    prev.onclick=()=>movePage(cardPage-1);
+    next.onclick=()=>movePage(cardPage+1);
+  }
   function renderManageCardList() {
+    clearTimeout(searchTimer);
     const q = ($('manageSearchInput').value || '').trim().toLowerCase();
     const fPath = $('manageFolderFilter').value || ALL_PATH;
     const fStatus = $('manageStatusFilter').value || 'all';
@@ -3559,7 +3604,15 @@ FORMULA: [yes or no]
       return true;
     });
 
-    $('manageCountLabel').textContent = `${list.length} card${list.length === 1 ? '' : 's'}`;
+    const filters=JSON.stringify([q,fPath,fStatus]);
+    if(lastFilters!==filters)cardPage=0;
+    lastFilters=filters;
+    const pages=Math.ceil(list.length/PAGE_SIZE);
+    cardPage=Math.max(0,Math.min(cardPage,pages-1));
+    const start=cardPage*PAGE_SIZE,end=Math.min(start+PAGE_SIZE,list.length);
+    $('manageCountLabel').textContent=pages>1 ? (start+1)+'\u2013'+end+' of '+list.length : list.length+(list.length===1?' card':' cards');
+    updatePager('topPager',pages);
+    updatePager('bottomPager',pages);
     const wrap = $('manageCardList');
     wrap.innerHTML = '';
 
@@ -3568,7 +3621,8 @@ FORMULA: [yes or no]
       return;
     }
 
-    list.forEach(c => {
+    const batch=document.createDocumentFragment();
+    list.slice(start,end).forEach(c => {
       const row = document.createElement('div');
       row.className = 'manage-card-row';
       row.innerHTML = `
@@ -3601,12 +3655,16 @@ FORMULA: [yes or no]
           }
         ]);
       });
-      wrap.appendChild(row);
-      mathText(row);
+      if(/[$\\]/.test(c.q+c.path))mathText(row);
+      batch.appendChild(row);
     });
+    wrap.appendChild(batch);
   }
 
-  $('manageSearchInput').addEventListener('input', renderManageCardList);
+  $('manageSearchInput').addEventListener('input', ()=>{
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(()=>{if(state.activeTab==='decks')renderManageCardList()},120);
+  });
   $('manageFolderFilter').addEventListener('change', renderManageCardList);
   $('manageStatusFilter').addEventListener('change', renderManageCardList);
 
@@ -3925,7 +3983,9 @@ FORMULA: [yes or no]
   const PREFIX = '__bf2__:', E = escapeHtml, dayMs=86400000;
   function readMeta(key) {
     try {
-      const obj=JSON.parse(state.progress[PREFIX+key]?.lastCardId || '{}');
+      const raw=state.progress[PREFIX+key]?.lastCardId;
+      if(!raw)return {};
+      const obj=JSON.parse(raw);
       return obj && typeof obj==='object' ? obj : {};
     } catch {return {}}
   }
@@ -3997,17 +4057,25 @@ FORMULA: [yes or no]
   const formulaCards=()=>state.cards.filter(c=>extra(c).formula);
   function updateToday(){
     drawHeat();updateLibrary();
-    const p=plan(), today=dayKey(), count=dayStats(today).count||0, due=dueCards();
-    const fresh=due.filter(c=>!stats(c).due).length;
+    const p=plan(), today=dayKey(), count=dayStats(today).count||0, now=Date.now();
+    let dueCount=0, fresh=0, missed=0, formulas=0, next=Infinity;
+    for(const c of state.cards){
+      const r=stats(c);
+      if(!r.due)fresh++;
+      if((r.due||0)<=now)dueCount++;
+      if(r.missed)missed++;
+      if(extra(c).formula)formulas++;
+      next=Math.min(next,r.due||Infinity);
+    }
     const date=new Date();
     let streak=0;
     if(!count)date.setDate(date.getDate()-1);
     while(dayStats(dayKey(date)).count>0 && streak<36500){streak++;date.setDate(date.getDate()-1)}
     $('todayStamp').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
-    $('todayCount').textContent=due.length ? due.length+' card'+(due.length===1?'':'s')+' to review' : state.cards.length?'All caught up':'Build your first deck';
-    const next=state.cards.reduce((n,c)=>Math.min(n,stats(c).due||Infinity),Infinity);
-    $('nextDue').textContent=due.length? (due.length-fresh)+' due  \u00b7  '+fresh+' new' : isFinite(next)?'Next review '+new Date(next).toLocaleString():'Import questions to start practicing.';
-    $('dueBtn').disabled=!due.length && !!state.cards.length;
+    $('todayCount').textContent=dueCount ? dueCount+' card'+(dueCount===1?'':'s')+' to review' : state.cards.length?'All caught up':'Build your first deck';
+
+    $('nextDue').textContent=dueCount? (dueCount-fresh)+' due  \u00b7  '+fresh+' new' : isFinite(next)?'Next review '+new Date(next).toLocaleString():'Import questions to start practicing.';
+    $('dueBtn').disabled=!dueCount && !!state.cards.length;
     $('dueBtn').textContent=state.cards.length?'Smart review \u2192':'Import cards \u2192';
     $('dial').style.setProperty('--pct',Math.min(100,100*count/p.goal)+'%');
     $('dailyN').textContent=count;
@@ -4015,8 +4083,8 @@ FORMULA: [yes or no]
     $('streak').textContent=streak+'-day study streak';
     const days=Math.round((Date.parse(p.date)-Date.parse(today))/dayMs);
     $('countdown').textContent=!p.date?'Set your exam date':days>0?days+' day'+(days===1?'':'s')+' until exam':days===0?'Exam day':'Exam date passed';
-    $('errorCount').textContent=errors().length+' to retry';
-    $('formulaCount').textContent=formulaCards().length+' cards';
+    $('errorCount').textContent=missed+' to retry';
+    $('formulaCount').textContent=formulas+' cards';
   }
   const studio=$('studio'), body=$('studioBody');
   function panel(title,html,testing=false){
@@ -4307,10 +4375,9 @@ FORMULA: [yes or no]
   const detailsKey=c=>'personal:'+cardKey(c);
   const personal=c=>readMeta(detailsKey(c));
   function updateLibrary(){
-    const ids=new Set(state.cards.map(c=>c.id));
     const favs=state.cards.filter(c=>personal(c).star);
     $('bookmarkCount').textContent=favs.length;
-    $('trashCount').textContent=trashed().filter(x=>!ids.has(x.id)).length;
+
   }
   function studyTools(c){
     const saved=personal(c);
