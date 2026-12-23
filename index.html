@@ -888,13 +888,20 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 60;
-    background: rgba(10, 15, 28, 0.55);
-    display: flex;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
     align-items: center;
     justify-content: center;
     padding: 16px;
   }
+  .modal-backdrop[open] { display: flex; }
+  .modal-backdrop::backdrop { background: rgba(10, 15, 28, 0.55); }
   .modal-box {
     width: 100%;
     max-width: 540px;
@@ -1600,7 +1607,7 @@ math{font-size:1.18em}
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
             <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.86rem; cursor:pointer;">
               <input type="checkbox" id="skipDupesCheckbox" checked>
-              Skip duplicates already in this folder
+              Skip duplicates in this paste and folder
             </label>
             <button class="btn btn-sm" id="clearPasteBtn">Clear</button>
           </div>
@@ -1608,7 +1615,7 @@ math{font-size:1.18em}
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-primary" id="importValidBtn" disabled>Import 0 Valid Cards</button>
             <button class="btn btn-green hidden" id="studyImportedFolderBtn">Study This Folder &#8594;</button>
-            <span class="soft" id="parseSummaryText"></span>
+            <span class="soft" id="parseSummaryText" role="status"></span>
           </div>
 
           <div id="previewList" class="preview-list"></div>
@@ -1725,16 +1732,16 @@ math{font-size:1.18em}
   </nav>
 
   <!-- Generic In-Page Modal -->
-  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <dialog id="modalBackdrop" class="modal-backdrop" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
         <h3 id="modalTitle" style="font-size:1.08rem; font-weight:800;">Modal</h3>
-        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">&#10005;</button>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal" autofocus>&#10005;</button>
       </div>
       <div id="modalBody"></div>
       <div class="modal-actions" id="modalActions"></div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Toast Container -->
   <dialog id="studio" aria-labelledby="studioTitle"><div class="studio-head"><h2 id="studioTitle"></h2><button id="studioClose" aria-label="Close" class="icon-btn">&#10005;</button></div><div id="studioBody"></div></dialog>
@@ -2044,14 +2051,20 @@ FORMULA: [yes or no]
       };
       actions.appendChild(btn);
     });
-    $('modalBackdrop').classList.remove('hidden');
+    const dialog = $('modalBackdrop');
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('.modal-box').scrollTop = 0;
   }
   function closeModal() {
-    $('modalBackdrop').classList.add('hidden');
-    $('modalBody').innerHTML = '';
-    $('modalActions').innerHTML = '';
+    $('modalBackdrop').close();
+    $('modalBody').replaceChildren();
+    $('modalActions').replaceChildren();
   }
   $('modalCloseBtn').addEventListener('click', closeModal);
+  $('modalBackdrop').addEventListener('cancel', e => {
+    e.preventDefault();
+    closeModal();
+  });
   $('modalBackdrop').addEventListener('click', e => {
     if (e.target === $('modalBackdrop')) closeModal();
   });
@@ -2080,7 +2093,6 @@ FORMULA: [yes or no]
     clickSession: {}, // { [cardId]: { picked: 'A'|'SKIP', correct: bool } }
     summaryOpen: false,
     // Import state
-    parsedCards: [],
     lastImportedPath: '',
     singleAns: 'A',
     syncTimer: null,
@@ -2349,6 +2361,19 @@ FORMULA: [yes or no]
     });
   }
 
+  function syncTimestamp(value) {
+    if (typeof value === 'number') return new Date(value).getTime();
+    if (typeof value !== 'string') return NaN;
+    const text = value.trim();
+    return /^\d{4}-\d{2}-\d{2}T/.test(text) ? Date.parse(text) : NaN;
+  }
+
+  function confirmsSyncWrite(returned, sent) {
+    const receivedAt = syncTimestamp(returned?.updatedAt);
+    const sentAt = syncTimestamp(sent.updatedAt);
+    return Number.isFinite(receivedAt) && Number.isFinite(sentAt) && receivedAt >= sentAt;
+  }
+
   async function runFullSync(opts = {}) {
     if (!state.pin) {
       if (opts.toastOnDone) showToast('Open Connection settings to reconnect.', 'error');
@@ -2371,11 +2396,17 @@ FORMULA: [yes or no]
       const data = await gasPost(payload);
       const returned = new Map(data.cards.map(c => [c.id,c]));
       const confirmed=new Map(data.progress.map(p=>[p.topicPath??p.path,p]));
-      if (snap.progress.some(p=>!confirmed.has(p.path)||new Date(confirmed.get(p.path).updatedAt).getTime()<Date.parse(p.updatedAt)))
+      if (payload.progress.some(p => !confirmsSyncWrite(confirmed.get(p.path), p))) {
         throw new Error('Study updates pending. Your Sheet did not confirm progress.');
-      if (payload.cards.some(c => !returned.has(c.id) || Number(returned.get(c.id).updatedAt) < Date.parse(c.updatedAt)) ||
-          payload.deletedIds.some(id => returned.has(id) && !returned.get(id).deleted))
+      }
+      const cardUnconfirmed = payload.cards.some(card => {
+        const response = returned.get(card.id);
+        return response?.deleted || !confirmsSyncWrite(response, card);
+      });
+      const deletionUnconfirmed = payload.deletedIds.some(id => returned.has(id) && !returned.get(id).deleted);
+      if (cardUnconfirmed || deletionUnconfirmed) {
         throw new Error('Sheet did not confirm card changes. Check the deployed script.');
+      }
       data.cards.forEach(sanitizeCard);
       data.progress.forEach(sanitizeProgress);
       clearAckedOutbox(snap);
@@ -2438,7 +2469,10 @@ FORMULA: [yes or no]
     if (state.activeTab === 'home') renderDecks();
     if (state.activeTab === 'decks') renderManage();
     if (state.activeTab === 'study') renderStudy();
-    if (state.activeTab === 'import') renderImportMeta();
+    if (state.activeTab === 'import') {
+      renderImportMeta();
+      runImportPreview();
+    }
     if (state.activeTab === 'manage') renderManage();
   }
   document.querySelectorAll('[data-tab]').forEach(btn => {
@@ -3069,7 +3103,7 @@ FORMULA: [yes or no]
 
   // Keyboard shortcuts
   document.addEventListener('keydown', e => {
-    if (studio.open || document.body.classList.contains('locked') || state.activeTab !== 'study') return;
+    if (studio.open || $('modalBackdrop').open || document.body.classList.contains('locked') || state.activeTab !== 'study') return;
     if (e.key === 'Enter' && e.target === $('flipCardEl')) { e.preventDefault(); $('flipCardEl').click(); return; }
     if (e.target.closest('#studyOptions,#lockApp,#choiceTools,#themeToggleBtn,#headerSyncPill')) return;
     const tag = (e.target && e.target.tagName) || '';
@@ -3394,48 +3428,82 @@ FORMULA: [yes or no]
     });
   }
 
-  function runImportPreview() {
+  let importSource = '';
+  let importRows = [];
+  const removedImportRows = new Set();
+
+  function importCardKey(card) {
+    return JSON.stringify([card.q, card.a, card.b, card.c, card.d, card.ans]
+      .map(text => text.trim().replace(/\s+/g, ' ')));
+  }
+
+  function classifyImportRows() {
     const raw = $('pasteTextarea').value;
-    const normPath = selectedPath();
+    if (raw !== importSource) {
+      importSource = raw;
+      importRows = parsePlainOrJson(raw);
+      removedImportRows.clear();
+    }
+
     const skipDupes = $('skipDupesCheckbox').checked;
-    const parsed = parsePlainOrJson(raw);
+    const path = selectedPath();
+    const byQuestion = new Map();
+    function remember(card) {
+      const stem = card.q.trim().replace(/\s+/g, ' ').toLowerCase();
+      const key = importCardKey(card);
+      if (!byQuestion.has(stem)) byQuestion.set(stem, new Set());
+      const versions = byQuestion.get(stem);
+      const seen = versions.has(key);
+      versions.add(key);
+      return { seen, versions };
+    }
 
-    const existingQSet = new Set(
-      state.cards
-        .filter(c => c.path === normPath)
-        .map(c => c.q.trim().toLowerCase())
-    );
-
-    state.parsedCards = parsed.map(item => {
-      const isDupe = skipDupes && item.valid && existingQSet.has(item.q.toLowerCase());
-      return { ...item, isDupe };
+    for (const card of state.cards) {
+      if (card.path === path) remember(card);
+    }
+    return importRows.flatMap((item, row) => {
+      if (removedImportRows.has(row)) return [];
+      const { seen, versions } = item.valid ? remember(item) : {};
+      return [{ ...item, row, isDupe: Boolean(seen && skipDupes), versions }];
     });
+  }
 
-    const validCount = state.parsedCards.filter(c => c.valid && !c.isDupe).length;
-    const flaggedCount = state.parsedCards.filter(c => !c.valid).length;
-    const dupeCount = state.parsedCards.filter(c => c.isDupe).length;
+  function runImportPreview(focusAfterRow) {
+    const rows = classifyImportRows();
+    const ready = rows.filter(item => item.valid && !item.isDupe).length;
+    const flagged = rows.filter(item => !item.valid).length;
+    const duplicates = rows.filter(item => item.isDupe).length;
+    const variants = rows.filter(item => item.valid && !item.isDupe && item.versions.size > 1).length;
 
-    $('importValidBtn').disabled = validCount === 0;
-    $('importValidBtn').textContent = `Import ${validCount} Valid Card${validCount === 1 ? '' : 's'}`;
-    $('parseSummaryText').textContent = parsed.length
-      ? `${validCount} ready \xb7 ${flaggedCount} flagged \xb7 ${dupeCount} duplicate`
+    $('importValidBtn').disabled = !ready;
+    $('importValidBtn').textContent = 'Import ' + ready + ' Valid Card' + (ready === 1 ? '' : 's');
+    $('parseSummaryText').textContent = importRows.length
+      ? [ready + ' ready', flagged + ' flagged', duplicates + ' duplicate',
+         ...(variants ? [variants + ' to review'] : []),
+         ...(removedImportRows.size ? [removedImportRows.size + ' removed'] : [])].join(' \u00b7 ')
       : '';
 
     const list = $('previewList');
-    list.innerHTML = '';
-    state.parsedCards.forEach((item, idx) => {
+    const fragment = document.createDocumentFragment();
+    rows.forEach(item => {
+      const row = item.row;
+      const variant = item.versions?.size > 1;
+      const answer = item.valid ? '<span class="badge">Answer: ' + escapeHtml(item.ans) + '</span>' : '';
       const el = document.createElement('div');
-      el.className = 'preview-item' + ((!item.valid || item.isDupe) ? ' flagged' : '');
-      const statusTxt = !item.valid
-        ? `<span class="badge badge-amber">Flagged: ${escapeHtml(item.issue)}</span>`
-        : item.isDupe
-          ? `<span class="badge badge-amber">Duplicate skipped</span>`
-          : `<span class="badge badge-green">ANS: ${escapeHtml(item.ans)}</span>`;
+      el.className = 'preview-item' + ((!item.valid || item.isDupe || variant) ? ' flagged' : '');
+      let statusTxt = '<span class="badge badge-green">Ready</span>';
+      if (!item.valid) {
+        statusTxt = '<span class="badge badge-amber">Flagged: ' + escapeHtml(item.issue) + '</span>';
+      } else if (item.isDupe) {
+        statusTxt = '<span class="badge badge-amber">Duplicate skipped</span>';
+      } else if (variant) {
+        statusTxt = '<span class="badge badge-amber">Similar question, review differences</span>';
+      }
 
       el.innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-          ${statusTxt}
-          <button class="btn btn-sm" data-rm="${idx}">Remove</button>
+          ${statusTxt}${answer}
+          <button class="btn btn-sm" data-rm="${row}">Remove</button>
         </div>
         <div class="preview-q">${escapeHtml(item.q || '(empty question)')}</div>
         <div class="preview-opts">
@@ -3445,14 +3513,17 @@ FORMULA: [yes or no]
           <div><strong>D)</strong> ${escapeHtml(item.d)}</div>
         </div>`;
       el.querySelector('[data-rm]').addEventListener('click', () => {
-        state.parsedCards.splice(idx, 1);
-        el.remove();
-        const vc = state.parsedCards.filter(c => c.valid && !c.isDupe).length;
-        $('importValidBtn').disabled = vc === 0;
-        $('importValidBtn').textContent = `Import ${vc} Valid Card${vc === 1 ? '' : 's'}`;
+        removedImportRows.add(row);
+        runImportPreview(row);
       });
-      list.appendChild(el);
+      fragment.appendChild(el);
     });
+    list.replaceChildren(fragment);
+    if (Number.isInteger(focusAfterRow)) {
+      const buttons = [...list.querySelectorAll('[data-rm]')];
+      const target = buttons.find(button => Number(button.dataset.rm) > focusAfterRow) || buttons.at(-1) || $('pasteTextarea');
+      target.focus({ preventScroll: true });
+    }
   }
 
   $('pasteTextarea').addEventListener('input', runImportPreview);
@@ -3467,7 +3538,7 @@ FORMULA: [yes or no]
     const path = selectedPath();
     if(!validPath(path))return showToast('Choose a different folder name.','error');
     if(!$('branchForm').classList.contains('hidden'))return showToast('Create or cancel the new folder first.','error');
-    const toImport = state.parsedCards.filter(c => c.valid && !c.isDupe);
+    const toImport = classifyImportRows().filter(c => c.valid && !c.isDupe);
     if (!toImport.length) return;
     const ts = nowIso();
     toImport.forEach(item => {
@@ -4457,7 +4528,7 @@ FORMULA: [yes or no]
   }
   $('fullBtn').onclick=()=>focusStudy(!document.body.classList.contains('studyFocus'));
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)focusStudy(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!studio.open&&document.body.classList.contains('studyFocus'))focusStudy(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!studio.open&&!$('modalBackdrop').open&&document.body.classList.contains('studyFocus'))focusStudy(false)});
   function mathText(root){
     if(!window.katex || !root)return;
     const nodes=[], walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
